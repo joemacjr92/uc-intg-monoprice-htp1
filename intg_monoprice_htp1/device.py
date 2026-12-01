@@ -1297,6 +1297,13 @@ class HTP1Device(WebSocketDevice):
             return False
 
         increment = spec["step"] if step is None else step
+        _LOG.info(
+            "[%s] Number adjustment entered: control=%s direction=%s step=%r",
+            self.log_id,
+            control,
+            "increment" if direction == 1 else "decrement",
+            increment,
+        )
         if not _is_finite_number(increment) or increment <= 0:
             return False
         step_multiple = increment / spec["step"]
@@ -1362,9 +1369,32 @@ class HTP1Device(WebSocketDevice):
                 minimum + round((target - minimum) / base_step) * base_step, 10
             )
             if math.isclose(target, current, rel_tol=0, abs_tol=1e-10):
+                _LOG.info(
+                    "[%s] Number adjustment is already at its limit: control=%s current=%s direction=%s",
+                    self.log_id,
+                    control,
+                    current,
+                    "increment" if direction == 1 else "decrement",
+                )
                 return True
 
-            return await self._write_number_value_locked(control, spec, target)
+            _LOG.info(
+                "[%s] Number adjustment calculated: control=%s current=%s target=%s step=%s",
+                self.log_id,
+                control,
+                current,
+                target,
+                increment,
+            )
+            success = await self._write_number_value_locked(control, spec, target)
+            _LOG.info(
+                "[%s] Number adjustment write finished: control=%s target=%s success=%s",
+                self.log_id,
+                control,
+                target,
+                success,
+            )
+            return success
 
     async def set_ss_trim(self, trim: int) -> bool:
         if (
