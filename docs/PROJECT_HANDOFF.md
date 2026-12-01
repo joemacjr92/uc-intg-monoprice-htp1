@@ -9,7 +9,7 @@
 1. Read this document before continuing project work.
 2. Verify the live GitHub state (branches, commits, open PRs, checks, and working changes) before assuming a task is complete or starting new work. This document records decisions and intended scope; live repository state is authoritative for implementation status.
 3. Preserve the agreed branch strategy below. Do not develop production code directly on `main` or `tests-and-docs`.
-4. Keep the approved development phases in order unless the user explicitly changes the plan. Phase 0 is complete; Phase 1.5 automated implementation and validation are complete. Limited physical HTP-1 testing has verified deferred volume handling during Dirac application. A separate five-second Remote volume-hold trace has been analyzed for cache freshness and transaction timing; it does not complete full Remote/HTP-1 hardware acceptance. Phase 2 is the next planned development phase. Preserve the complete approved Phase 2–6 roadmap in PROJECT_HANDOFF.md.
+4. Keep the approved development phases in order unless the user explicitly changes the plan. Phase 0 is complete; Phase 1.5 automated implementation and validation are complete. Limited physical HTP-1 testing has verified deferred volume handling during Dirac application. A separate five-second Remote volume-hold trace has been analyzed for cache freshness and transaction timing; it does not complete full Remote/HTP-1 hardware acceptance. Seat Shaker Pass 1 discovery is complete; the next task is the scoped Seat Shaker Number/Button implementation described below, beginning with a fresh check of published UC framework capability and current branch state. Preserve the complete approved Phase 2–6 roadmap.
 5. Do not silently add, remove, or reinterpret requirements. Ask before expanding scope.
 6. Preserve existing behavior unless a specific correction is required by the phase. Add regression coverage for each correction.
 7. Distinguish automated tests, CI results, remote connectivity checks, and actual HTP-1 hardware acceptance. Never claim one proves another.
@@ -178,19 +178,23 @@ The phases below are the approved plan. Phase 0 adds configurable-port support r
 
 ### Phase 2 — Dependency and Number entity support
 
-- Wait for compatible published `ucapi` and `ucapi-framework` releases.
-- Use Jack's official `NumberEntity`; don't recreate it.
-- Check Remote Number support at runtime and fail closed if capability is unknown.
-- Add a CI check keeping `pyproject.toml` and `requirements.txt` synchronized.
-- Investigate Center and LFE trims, Seat Shaker Trim and LFE Gain, and Mix Out Volume.
-- Verify each device's actual range, step, precision, and readback before exposing it.
+- Verify the currently published `ucapi` and `ucapi-framework` versions and the official `NumberEntity` API before implementation. Do not assume a feature is available because it exists on an unreleased branch or in documentation for a future release.
+- Use the official framework `NumberEntity`; do not recreate it.
+- Check Remote Number support at runtime and fail closed if capability is unknown or unsupported.
+- Keep `pyproject.toml` and `requirements.txt` synchronized; retain the planned CI consistency check.
+- Seat Shaker Pass 1 discovery is complete. The first implementation target is the two live Seat Shaker Number entities: Trim and LFE Gain. Their ranges, steps, precision, live-state paths, preset interactions, and Output Off behavior are recorded in the Seat Shaker Pass 1 section below.
+- Do not expand this work to Center/LFE trims or Mix Out Volume. Those remain separate investigations.
+- Preserve the existing Seat Shaker Trim, Mute, and Preset sensors for compatibility; Number entities supplement rather than replace them.
 
 ### Phase 3 — Hardware controls
 
-- Seat Shaker: finish the Preset Select, Trim and LFE Gain Numbers, and Mute Button.
-- Center and LFE channel trims, subject to confirmed device behavior.
-- Mix Out Volume Number and Mute Button.
-- WideSynth and Auro High Sides toggle commands.
+- Seat Shaker: retain the existing Preset Select (UI values 1–6 mapped to receiver indices 0–5); add Trim and LFE Gain Number entities; add a dedicated momentary Mute Button only if the official UC ButtonEntity capability is supported.
+- Route Number writes and mute toggles through fresh-state, serialized device-level operations. Do not derive writes from stale cached Remote/entity state.
+- Output availability is controlled by the receiver's `/shaker/output` field: `off` blocks writes; recognized active outputs permit writes; missing or unknown output fails closed. Keep retained live values visible while Output is Off.
+- Do not expose routing modes (Mix Out Mono, Differential Mix Out, or Sub Out) as separate controls; they are routing paths, not additional Seat Shaker controls.
+- Center and LFE channel trims, subject to confirmed device behavior, remain separate future work.
+- Mix Out Volume Number and Mute Button remain deferred.
+- WideSynth and Auro High Sides toggle commands remain separate future work.
 - Keep setup-only controls out of the Remote interface.
 - Do not introduce a custom stateful-button mechanism.
 
@@ -245,6 +249,7 @@ Update this section as work progresses. Record verified facts only.
 | Phase 0 | **Complete.** Configurable port setup and connection paths implemented; legacy config/backup defaults to port 80; backup preserves per-entry ports. Remote sensors confirmed working through the user's private reverse-proxy path. Endpoint and topology details are intentionally not recorded. See `docs/phase-0-validation.md`. |
 | Phase 1 | **Implementation and automated validation complete; hardware acceptance pending.** Feature branch `feature/phase-1-websocket-safety` at `d218f8a` merged into `feature-validation` via PR #3 (`f59e494`). QA: 91 regression tests passed, 1 skipped; 33 Phase 0 compatibility tests passed; 11 Phase 1 tests passed ([QA run](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/44977615939)). ARM64 2.4.2 artifact built successfully ([run](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/44977763697)). Remote/HTP-1 hardware validation is still pending. See `docs/phase-1-validation.md`. |
 | Phase 1.5 | **Automated implementation and validation complete; HTP-1 hardware acceptance pending.** Detailed results and remaining hardware checks: [docs/phase-1.5-validation.md](phase-1.5-validation.md). Existing fake-WebSocket lifecycle, connected-entity synchronization, command/state round trips, BEQ index, and browser-index tests remain on tests-and-docs. The seat-shaker trim readback correction from PR #4 was merged into feature-validation at 652f8c4; it reads current top-level /shaker/trim with saved-preset fallback. PEQ placement behavior is implemented on feature-validation: d45043e requires PEQ Pre without modifying placement; 6eb1d78 gates the browser and supplies the informational unavailable item while retaining Clear BEQ for an active filter. Transaction safety implementation is on feature-validation: 5b44cd4 adds full-operation serialization, fresh-state refresh, and post-write verification; d2bd00c refreshes source/preset/calibration selections; 58d93e1 and f44c4f4 validate absolute volume against fresh calibration bounds and fail safely if state is missing; 366fad4 bounds state refresh with a cancellable event waiter. QA-only regression and failure-injection coverage is on tests-and-docs (latest QA commit 49f59ff). Validation against feature-validation: 94 regression tests passed with 1 skipped, 33 Phase 0 compatibility tests passed, and 71 Phase 1 tests passed; coverage is 76% for device.py, 57% for browser.py, and 70% combined ([Phase 1 QA](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/44990210163), [Phase 0 QA](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/44990210207), [regular tests](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/44990210124)). ARM64 integration build succeeded ([run](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/44990201038)). Remaining work is real HTP-1 hardware acceptance of transaction behavior and BEQ/Dirac behavior; no merge, release, or deployment has been performed. QA-only work stays on tests-and-docs; production corrections stay on feature-validation or another explicitly approved production feature branch. |
+| Seat Shaker Pass 1 | **Discovery complete; implementation not started.** Real MSO evidence confirms live top-level Trim/LFE Gain are independent of saved preset values between preset selections, and selecting a preset updates the live values. Output Off retains live values but locks controls. Detailed evidence and approved scope are recorded below. The only new saved fixture is the Output Off snapshot on `tests-and-docs`, commit `d1826ec4a832ea3ece4a1e7f5f249812a9130b14`. No production code or tests were changed and no workflows were run. |
 | Phases 2–6 | Approved scope; implementation status must be verified against current commits, PRs, tests, and hardware checks before being marked complete. |
 | Handoff location | `docs/PROJECT_HANDOFF.md` on `tests-and-docs` only. |
 
@@ -740,3 +745,104 @@ The user completed the focused Dirac Slot sensor hardware check on the actual Re
 - Re-run the complete QA matrix and ARM64 artifact-only build against this exact production source before preparing the upstream PR.
 - Preserve the outstanding volume transaction observation: two earlier physical tests showed an immediate post-transaction mismatch warning followed by a later state event with the expected displayed volume. Its cause remains unresolved; do not add automatic retries or change transaction semantics without evidence.
 - The PR must be prepared from `main` using only approved production files. Exclude all tests, fixtures, QA-only workflows, handoff/validation docs, and the ARM64 test-build workflow. Do not open the PR, merge, release, or deploy without explicit user approval.
+
+
+## Seat Shaker Pass 1 — discovery, evidence, and implementation plan (2026-12-01)
+
+**Status:** Pass 1 discovery is complete. This is not an implementation completion. No production code was changed, no tests were added or run, and no workflow was triggered during this investigation.
+
+### Confirmed HTP-1 behavior and real-device evidence
+
+The official HTP-1 Seat Shaker guide is the reference for control semantics: [Seat Shaker user guide](https://docs.htp1.app/user-guide/seat-shaker/).
+
+- The Seat Shaker page exposes Output Off, Sub Out n, Mix Out, and Mix Out Diff. Output Off locks the other controls on that page. The settings remain visible and retained while the output is Off.
+- Mute is a separate control from output availability; it remains independently represented when the output is Off.
+- Presets store a full configuration, including content, LPF, delay, LFE Gain, Trim, polarity, band count, and PEQ.
+- Trim range: −24 to +6 dB, 1 dB step, default 0 dB.
+- LFE Gain range: 0 to +12 dB, 0.5 dB step, default +10 dB. LFE Gain is distinct from LFE Trim.
+- Seat Shaker is a dedicated signal path, routed to XLR or Mix Out. It is excluded from Dirac Live calibration and receives no Dirac filter correction while Dirac is enabled.
+
+The user supplied real full-MSO snapshots. They establish the following:
+
+1. **Output Off snapshot:** `shaker.output = "off"`, `enabled = false`, live top-level `trim = -3` and `lfegain = 10` remain present, mute remains independently `off`, and saved presets remain populated. This confirms that Output Off does not erase the live values.
+2. **Active output / mute on:** `output = "mono17"`, `enabled = true`, `mute = "on"`, live Trim −3, live LFE Gain 10, active preset index 0. The user confirmed `mono17` means Mix Out in Mono mode.
+3. **Live Trim changed in HTP-1 UI:** with preset index 0 still active, live top-level Trim changed from −3 to 0 while saved preset 0 retained Trim −3. This proves live Trim can differ from the saved preset's Trim.
+4. **Live LFE Gain changed in HTP-1 UI:** live top-level LFE Gain changed to 12 while saved preset 0 retained LFE Gain 10. The user also confirmed the half-step was visible in the HTP-1 UI; the supplied snapshot itself shows 12, not 10.5.
+5. **Preset selection:** the next snapshot reports `activePreset = 2`, live Trim −7 and LFE Gain 10, matching saved preset index 2. This confirms selecting a preset updates the live top-level values from that preset. The existing integration maps Remote/UI preset values 1–6 to receiver indices 0–5; index 2 is displayed as Preset 3.
+
+**Conclusion:** Number entities must read the live top-level `/shaker/trim` and `/shaker/lfegain` fields. They must not use saved-preset values as a writable-value fallback. Preset selection should continue to use the existing Select entity; after selection, the Number entities should reflect the receiver's resulting live values.
+
+### Confirmed implementation review
+
+Production source was reviewed on `feature-validation`, including:
+
+- `intg_monoprice_htp1/device.py`
+- `intg_monoprice_htp1/sensor.py`
+- `intg_monoprice_htp1/remote.py`
+- `intg_monoprice_htp1/selector.py`
+
+Findings and constraints:
+
+- A Trim parser already exists. Sensor presentation currently prefers live top-level `/shaker/trim` with saved-preset fallback. That fallback is acceptable only for the existing sensor's compatibility behavior; a writable Number must use the live top-level field and fail closed if it is missing or invalid.
+- `set_ss_trim()` already validates integer values (rejecting booleans and non-integers), enforces −24 to +6, writes `/shaker/trim`, and uses the shared `_send_transaction()` safety path.
+- `_send_transaction()` provides serialized transaction handling, fresh-state refresh, Dirac protection, and authoritative post-write verification. New controls must reuse this safety path rather than bypass it.
+- The existing Remote Trim +/- implementation derives the target from cached `self._device.ss_trim`. This can overwrite an external change made after the cache was populated. Add a device-level atomic `adjust_ss_trim(delta)` operation: acquire the transaction lock, refresh, read the live top-level Trim, calculate and clamp the target, then write and verify. Route both Remote +/- and Number INCREMENT/DECREMENT through this operation.
+- Existing Seat Shaker mute toggle receives a desired boolean, and the Remote derives that boolean from cached mute state. This has a stale-toggle race. Add a device-level atomic `toggle_ss_mute()`: lock, refresh, read live `/shaker/mute`, invert, write, and verify. Route Remote toggle and any future ButtonEntity through it.
+- The existing Seat Shaker Preset Select is already implemented (UI values 1–6 to indices 0–5). Keep it; do not duplicate it.
+- Existing Trim, Mute, and Preset sensors remain for compatibility. Proposed Numbers supplement them.
+- LFE Gain is parsed but currently has no setter or Number entity. Add a setter for live `/shaker/lfegain`, validating 0–12 dB in 0.5 dB steps, and using the existing serialized transaction/readback path.
+- `enabled` correlates with active/Off states in the supplied captures, but its semantics are not proven. Use `output` as the authoritative write-availability field.
+- Output availability must fail closed: `output == "off"` blocks writes; recognized active values (including `mono17`) permit writes; missing, malformed, or unknown values block writes. Keep the last valid live Trim/LFE Gain visible when Output is Off if the framework supports a read-only/unavailable state; do not replace the displayed values with saved preset values.
+- Do not create special routing behavior for Mix Out Mono, Differential Mix Out, or Sub Out. The user confirmed these are routing paths, not separate Seat Shaker controls. Do not expose routing choices in the Remote.
+- Keep Dirac transaction protection. Do not permit Seat Shaker writes while Dirac is applying.
+- Number state must refresh after preset selection and after external changes made through the HTP-1 UI. Number writes modify live settings only; they must not modify saved preset definitions.
+- Existing parser defaults that turn missing values into zero must not be used to claim a writable Number is valid. Validate presence, type, range, and output capability explicitly.
+
+### Agreed Pass 2 implementation scope
+
+1. First verify the current published `ucapi` and `ucapi-framework` releases and the official Number/Button entity APIs. Use the official framework entities only. Do not implement a custom Number or stateful button. Check Remote capability at runtime and fail closed if support is unknown or absent.
+2. Add Seat Shaker Trim Number:
+   - live path: `/shaker/trim`
+   - minimum −24 dB, maximum +6 dB, step 1 dB, zero decimal places
+   - writable only when `/shaker/output` is a recognized active output and Dirac is not applying
+3. Add Seat Shaker LFE Gain Number:
+   - live path: `/shaker/lfegain`
+   - minimum 0 dB, maximum +12 dB, step 0.5 dB, one decimal place
+   - writable only when `/shaker/output` is a recognized active output and Dirac is not applying
+4. Add device-level atomic Trim adjustment and mute-toggle operations, and route existing Remote commands through them to eliminate stale-cache read/modify/write behavior.
+5. Add a dedicated momentary Seat Shaker Mute ButtonEntity only if the official UC framework supports it in the currently published dependency set. It toggles mute atomically; the existing Mute sensor remains the state source. If official ButtonEntity support is unavailable, defer the button rather than inventing a custom stateful control.
+6. Preserve the existing Preset Select and all existing sensors/Remote commands. Ensure preset changes and external MSO updates refresh the Number entity values.
+7. Output Off retains displayed live values but blocks writes. Missing/unknown output fails closed. Do not use `enabled` as the availability gate.
+8. Reuse `_send_transaction()` and all existing Dirac protections. Never write preset definitions as a side effect of Number changes.
+9. Keep the production implementation narrowly scoped to Seat Shaker controls. Do not add Mix Out Volume, Center/LFE trims, routing selectors, or unrelated refactors.
+
+### QA plan — tests remain exclusively on `tests-and-docs`
+
+Add QA coverage on `tests-and-docs` and run it against the selected production branch. Do not place tests, fixtures, or QA workflows on `feature-validation` or any production feature branch.
+
+- Live Trim parser and Number values use top-level `/shaker/trim`; separately test the legacy sensor fallback to saved preset data.
+- Trim boundaries −24/+6, valid integer steps, and rejection of booleans, floats, out-of-range values, missing fields, and malformed values.
+- LFE Gain valid values 0, 10.5, and 12; reject 10.25, booleans, out-of-range values, missing fields, and malformed values.
+- Output Off retains visible live values but blocks Trim/LFE Gain writes; transition Off → active restores write availability. Unknown/missing output fails closed.
+- Preset selection updates live Number values; external HTP-1 UI changes are reflected; Number writes do not alter saved preset definitions.
+- Remote Trim +/- and Number increment/decrement use fresh live state, clamp at boundaries, and cannot overwrite an intervening external change.
+- Mute toggle reads fresh state atomically; test both Remote toggle and ButtonEntity action if supported.
+- Dirac applying rejects Seat Shaker writes; disconnected/failed refresh does not send a blind write; failed or mismatched readback is not reported as success.
+- Verify entity capability behavior when Number/Button support is unavailable or unknown.
+- Preserve the real Output Off fixture and use realistic active-state captures only where useful. Do not fabricate device snapshots.
+
+### Fixture and branch record
+
+- The full Output Off MSO snapshot is saved as `tests/fixtures/htp1_seat_shaker_output_off_mso.json` on `tests-and-docs`.
+- Fixture commit: `d1826ec4a832ea3ece4a1e7f5f249812a9130b14` — `test: add Seat Shaker output-off MSO fixture`.
+- That commit is the verified `tests-and-docs` branch head at the time this handoff update is being prepared. The handoff update must be committed on the same QA/docs branch.
+- The active mute-on, live Trim change, live LFE Gain change, and preset-selection snapshots were reviewed but were not saved as fixtures.
+- No test suite or workflow was run as part of Pass 1. No production code, production branch, upstream PR, release, or deployment was changed.
+
+### Immediate next-chat starting procedure
+
+1. Read this project handoff and verify the live branch heads and working tree before editing.
+2. Confirm `feature-validation` is still the intended production implementation base and `tests-and-docs` is still the QA/docs branch. Do not assume the branch head has not moved.
+3. Inspect the published UC framework versions and official Number/Button entity support before selecting the entity implementation.
+4. Present the proposed file-level implementation plan and confirm the production/QA branch split before making code changes.
+5. Keep all tests and fixtures on `tests-and-docs`; production code only on an explicitly approved production feature branch. Do not run workflows until the user asks.
