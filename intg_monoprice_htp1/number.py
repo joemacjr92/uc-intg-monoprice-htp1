@@ -87,6 +87,38 @@ class HTP1Number(NumberEntity):
         params: dict[str, Any] | None,
         websocket: Any | None = None,
     ) -> StatusCodes:
+        if cmd_id in (Commands.INCREMENT, Commands.DECREMENT):
+            if params is not None and not isinstance(params, dict):
+                return StatusCodes.BAD_REQUEST
+            step = params.get("step") if isinstance(params, dict) else None
+            if step is not None and (
+                not _is_finite_number(step)
+                or step <= 0
+                or not math.isclose(
+                    step / self._step,
+                    round(step / self._step),
+                    rel_tol=0,
+                    abs_tol=1e-8,
+                )
+            ):
+                return StatusCodes.BAD_REQUEST
+            if not self._device.is_connected:
+                return StatusCodes.SERVER_ERROR
+            try:
+                direction = 1 if cmd_id == Commands.INCREMENT else -1
+                success = await self._device.adjust_number_value(
+                    self._control, direction, step
+                )
+                return StatusCodes.OK if success else StatusCodes.SERVER_ERROR
+            except Exception as err:
+                _LOG.error(
+                    "[%s] Failed to adjust %s: %s",
+                    self._device.log_id,
+                    self.name,
+                    err,
+                )
+                return StatusCodes.SERVER_ERROR
+
         if cmd_id != Commands.SET_VALUE:
             return StatusCodes.NOT_IMPLEMENTED
         value = params.get("value") if isinstance(params, dict) else None
