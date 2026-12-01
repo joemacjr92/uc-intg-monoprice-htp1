@@ -1,0 +1,1000 @@
+2026-12-01 18:33:03.065594 +00:00	core	NOTICE	Setting rgb button backlight to: (0, 0, 0)
+2026-12-01 18:33:03.064383 +00:00	core	NOTICE	Enter low-power mode: standby in 170s
+2026-12-01 18:33:03.061003 +00:00	core	NOTICE	[power] emitting power_mode_change: mode=LOW_POWER, wakeup=false
+2026-12-01 18:33:02.223033 +00:00	core	ERROR	[requests] Error sending connect event: requests session not available
+2026-12-01 18:33:02.221947 +00:00	core	ERROR	[requests] Error sending get_driver_version request: requests session not available
+2026-12-01 18:33:02.219297 +00:00	core	NOTICE	[requests] Session state change: Disconnected
+2026-12-01 18:33:02.218009 +00:00	core	NOTICE	[requests] Reconnecting in 9.349s
+2026-12-01 18:33:02.217241 +00:00	core	NOTICE	[requests] Disconnected
+2026-12-01 18:33:02.209312 +00:00	core	NOTICE	[requests] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:33:02.207144 +00:00	core	NOTICE	[requests] SessionAuthenticated msg
+2026-12-01 18:33:02.206040 +00:00	core	NOTICE	[requests] Session state change: Authenticated
+2026-12-01 18:33:02.203959 +00:00	core	NOTICE	[requests] Session state change: Connected
+2026-12-01 18:33:02.202231 +00:00	core	NOTICE	[requests] Connected
+2026-12-01 18:33:00.739660 +00:00	core	NOTICE	[UCD3-0C69FC] Reconnecting in 4.988s
+2026-12-01 18:33:00.737848 +00:00	core	NOTICE	[UCD3-0C69FC] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:33:00.533911 +00:00	core	ERROR	[firetv] Error sending connect event: firetv session not available
+2026-12-01 18:33:00.532227 +00:00	core	ERROR	[firetv] Error sending get_driver_version request: firetv session not available
+2026-12-01 18:33:00.528155 +00:00	core	NOTICE	[firetv] Session state change: Disconnected
+2026-12-01 18:33:00.525655 +00:00	core	NOTICE	[firetv] Reconnecting in 9.824s
+2026-12-01 18:33:00.524858 +00:00	core	NOTICE	[firetv] Disconnected
+2026-12-01 18:33:00.520652 +00:00	core	NOTICE	[firetv] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:33:00.518992 +00:00	core	NOTICE	[firetv] SessionAuthenticated msg
+2026-12-01 18:33:00.518325 +00:00	core	NOTICE	[firetv] Session state change: Authenticated
+2026-12-01 18:33:00.516359 +00:00	core	NOTICE	[firetv] Session state change: Connected
+2026-12-01 18:33:00.514583 +00:00	core	NOTICE	[firetv] Connected
+2026-12-01 18:33:00.394488 +00:00	core	ERROR	[kodi_driver] Error sending connect event: kodi_driver session not available
+2026-12-01 18:33:00.392806 +00:00	core	ERROR	[kodi_driver] Error sending get_driver_version request: kodi_driver session not available
+2026-12-01 18:33:00.388223 +00:00	core	NOTICE	[kodi_driver] Session state change: Disconnected
+2026-12-01 18:33:00.386060 +00:00	core	NOTICE	[kodi_driver] Reconnecting in 8.765s
+2026-12-01 18:33:00.384990 +00:00	core	NOTICE	[kodi_driver] Disconnected
+2026-12-01 18:33:00.381593 +00:00	core	NOTICE	[kodi_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:33:00.379813 +00:00	core	NOTICE	[kodi_driver] SessionAuthenticated msg
+2026-12-01 18:33:00.378842 +00:00	core	NOTICE	[kodi_driver] Session state change: Authenticated
+2026-12-01 18:33:00.376478 +00:00	core	NOTICE	[kodi_driver] Session state change: Connected
+2026-12-01 18:33:00.374477 +00:00	core	NOTICE	[kodi_driver] Connected
+2026-12-01 18:32:59.301104 +00:00	core	ERROR	[sonyadcp] Error sending connect event: sonyadcp session not available
+2026-12-01 18:32:59.300157 +00:00	core	ERROR	[sonyadcp] Error sending get_driver_version request: sonyadcp session not available
+2026-12-01 18:32:59.296078 +00:00	core	NOTICE	[sonyadcp] Session state change: Disconnected
+2026-12-01 18:32:59.294979 +00:00	core	NOTICE	[sonyadcp] Reconnecting in 9.575s
+2026-12-01 18:32:59.294477 +00:00	core	NOTICE	[sonyadcp] Disconnected
+2026-12-01 18:32:59.291855 +00:00	core	NOTICE	[sonyadcp] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:59.288424 +00:00	core	NOTICE	[sonyadcp] SessionAuthenticated msg
+2026-12-01 18:32:59.287488 +00:00	core	NOTICE	[sonyadcp] Session state change: Authenticated
+2026-12-01 18:32:59.285629 +00:00	core	NOTICE	[sonyadcp] Session state change: Connected
+2026-12-01 18:32:59.284266 +00:00	core	NOTICE	[sonyadcp] Connected
+2026-12-01 18:32:59.039026 +00:00	core	NOTICE	[intg_manager_driver] Reconnecting in 9.804s
+2026-12-01 18:32:59.038467 +00:00	core	WARN	[intg_manager_driver] 10 consecutive connection failures: clearing resolved URL to trigger a fresh hostname lookup
+2026-12-01 18:32:59.037108 +00:00	core	NOTICE	[intg_manager_driver] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:32:58.660049 +00:00	core	ERROR	[panasonicbluray_driver] Error sending connect event: panasonicbluray_driver session not available
+2026-12-01 18:32:58.658199 +00:00	core	ERROR	[panasonicbluray_driver] Error sending get_driver_version request: panasonicbluray_driver session not available
+2026-12-01 18:32:58.653398 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Disconnected
+2026-12-01 18:32:58.651223 +00:00	core	NOTICE	[panasonicbluray_driver] Reconnecting in 8.789s
+2026-12-01 18:32:58.650553 +00:00	core	NOTICE	[panasonicbluray_driver] Disconnected
+2026-12-01 18:32:58.645974 +00:00	core	NOTICE	[panasonicbluray_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:58.644060 +00:00	core	NOTICE	[panasonicbluray_driver] SessionAuthenticated msg
+2026-12-01 18:32:58.643076 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Authenticated
+2026-12-01 18:32:58.640577 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Connected
+2026-12-01 18:32:58.638629 +00:00	core	NOTICE	[panasonicbluray_driver] Connected
+2026-12-01 18:32:58.063596 +00:00	core	NOTICE	Setting rgb button backlight to: (0, 0, 0)
+2026-12-01 18:32:58.063246 +00:00	core	NOTICE	Enter idle mode: standby in 175s
+2026-12-01 18:32:58.062986 +00:00	core	NOTICE	[power] emitting power_mode_change: mode=IDLE, wakeup=false
+2026-12-01 18:32:53.181748 +00:00	core	ERROR	[requests] Error sending connect event: requests session not available
+2026-12-01 18:32:53.180101 +00:00	core	ERROR	[requests] Error sending get_driver_version request: requests session not available
+2026-12-01 18:32:53.175481 +00:00	core	NOTICE	[requests] Session state change: Disconnected
+2026-12-01 18:32:53.172635 +00:00	core	NOTICE	[requests] Reconnecting in 9.025s
+2026-12-01 18:32:53.171827 +00:00	core	NOTICE	[requests] Disconnected
+2026-12-01 18:32:53.169161 +00:00	core	NOTICE	[requests] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:53.167918 +00:00	core	NOTICE	[requests] SessionAuthenticated msg
+2026-12-01 18:32:53.167104 +00:00	core	NOTICE	[requests] Session state change: Authenticated
+2026-12-01 18:32:53.165569 +00:00	core	NOTICE	[requests] Session state change: Connected
+2026-12-01 18:32:53.163819 +00:00	core	NOTICE	[requests] Connected
+2026-12-01 18:32:51.725092 +00:00	core	ERROR	[kodi_driver] Error sending connect event: kodi_driver session not available
+2026-12-01 18:32:51.723759 +00:00	core	ERROR	[kodi_driver] Error sending get_driver_version request: kodi_driver session not available
+2026-12-01 18:32:51.719556 +00:00	core	NOTICE	[kodi_driver] Session state change: Disconnected
+2026-12-01 18:32:51.717267 +00:00	core	NOTICE	[kodi_driver] Reconnecting in 8.653s
+2026-12-01 18:32:51.716530 +00:00	core	NOTICE	[kodi_driver] Disconnected
+2026-12-01 18:32:51.713060 +00:00	core	NOTICE	[kodi_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:51.711368 +00:00	core	NOTICE	[kodi_driver] SessionAuthenticated msg
+2026-12-01 18:32:51.710656 +00:00	core	NOTICE	[kodi_driver] Session state change: Authenticated
+2026-12-01 18:32:51.709914 +00:00	core	NOTICE	[kodi_driver] Session state change: Connected
+2026-12-01 18:32:51.708906 +00:00	core	NOTICE	[kodi_driver] Connected
+2026-12-01 18:32:51.584578 +00:00	core	ERROR	[firetv] Error sending connect event: firetv session not available
+2026-12-01 18:32:51.582811 +00:00	core	ERROR	[firetv] Error sending get_driver_version request: firetv session not available
+2026-12-01 18:32:51.578907 +00:00	core	NOTICE	[firetv] Session state change: Disconnected
+2026-12-01 18:32:51.576007 +00:00	core	NOTICE	[firetv] Reconnecting in 8.934s
+2026-12-01 18:32:51.574378 +00:00	core	NOTICE	[firetv] Disconnected
+2026-12-01 18:32:51.571287 +00:00	core	NOTICE	[firetv] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:51.569229 +00:00	core	NOTICE	[firetv] SessionAuthenticated msg
+2026-12-01 18:32:51.568339 +00:00	core	NOTICE	[firetv] Session state change: Authenticated
+2026-12-01 18:32:51.566604 +00:00	core	NOTICE	[firetv] Session state change: Connected
+2026-12-01 18:32:51.565492 +00:00	core	NOTICE	[firetv] Connected
+2026-12-01 18:32:51.447785 +00:00	core	NOTICE	[UCD3-0C69FC] Reconnecting in 4.282s
+2026-12-01 18:32:51.443767 +00:00	core	NOTICE	[UCD3-0C69FC] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:32:49.773959 +00:00	core	ERROR	[panasonicbluray_driver] Error sending connect event: panasonicbluray_driver session not available
+2026-12-01 18:32:49.772434 +00:00	core	ERROR	[panasonicbluray_driver] Error sending get_driver_version request: panasonicbluray_driver session not available
+2026-12-01 18:32:49.768072 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Disconnected
+2026-12-01 18:32:49.765448 +00:00	core	NOTICE	[panasonicbluray_driver] Reconnecting in 8.87s
+2026-12-01 18:32:49.764391 +00:00	core	NOTICE	[panasonicbluray_driver] Disconnected
+2026-12-01 18:32:49.760817 +00:00	core	NOTICE	[panasonicbluray_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:49.759237 +00:00	core	NOTICE	[panasonicbluray_driver] SessionAuthenticated msg
+2026-12-01 18:32:49.758356 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Authenticated
+2026-12-01 18:32:49.756973 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Connected
+2026-12-01 18:32:49.755233 +00:00	core	NOTICE	[panasonicbluray_driver] Connected
+2026-12-01 18:32:49.730303 +00:00	core	ERROR	[sonyadcp] Error sending connect event: sonyadcp session not available
+2026-12-01 18:32:49.728823 +00:00	core	ERROR	[sonyadcp] Error sending get_driver_version request: sonyadcp session not available
+2026-12-01 18:32:49.723987 +00:00	core	NOTICE	[sonyadcp] Session state change: Disconnected
+2026-12-01 18:32:49.721915 +00:00	core	NOTICE	[sonyadcp] Reconnecting in 9.557s
+2026-12-01 18:32:49.721219 +00:00	core	NOTICE	[sonyadcp] Disconnected
+2026-12-01 18:32:49.717220 +00:00	core	NOTICE	[sonyadcp] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:49.715544 +00:00	core	NOTICE	[sonyadcp] SessionAuthenticated msg
+2026-12-01 18:32:49.714613 +00:00	core	NOTICE	[sonyadcp] Session state change: Authenticated
+2026-12-01 18:32:49.712531 +00:00	core	NOTICE	[sonyadcp] Session state change: Connected
+2026-12-01 18:32:49.710819 +00:00	core	NOTICE	[sonyadcp] Connected
+2026-12-01 18:32:45.817518 +00:00	core	NOTICE	[intg_manager_driver] Reconnecting in 8.21s
+2026-12-01 18:32:45.815655 +00:00	core	NOTICE	[intg_manager_driver] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:32:44.933925 +00:00	core	NOTICE	Changed battery status: 44% Discharging, 3670mV, charger: false
+2026-12-01 18:32:44.504653 +00:00	core	ERROR	[requests] Error sending connect event: requests session not available
+2026-12-01 18:32:44.502980 +00:00	core	ERROR	[requests] Error sending get_driver_version request: requests session not available
+2026-12-01 18:32:44.497636 +00:00	core	NOTICE	[requests] Session state change: Disconnected
+2026-12-01 18:32:44.495063 +00:00	core	NOTICE	[requests] Reconnecting in 8.662s
+2026-12-01 18:32:44.494380 +00:00	core	NOTICE	[requests] Disconnected
+2026-12-01 18:32:44.491074 +00:00	core	NOTICE	[requests] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:44.489319 +00:00	core	NOTICE	[requests] SessionAuthenticated msg
+2026-12-01 18:32:44.488302 +00:00	core	NOTICE	[requests] Session state change: Authenticated
+2026-12-01 18:32:44.486027 +00:00	core	NOTICE	[requests] Session state change: Connected
+2026-12-01 18:32:44.484288 +00:00	core	NOTICE	[requests] Connected
+2026-12-01 18:32:43.110280 +00:00	core	ERROR	[kodi_driver] Error sending connect event: kodi_driver session not available
+2026-12-01 18:32:43.109037 +00:00	core	ERROR	[kodi_driver] Error sending get_driver_version request: kodi_driver session not available
+2026-12-01 18:32:43.105662 +00:00	core	NOTICE	[kodi_driver] Session state change: Disconnected
+2026-12-01 18:32:43.103469 +00:00	core	NOTICE	[kodi_driver] Reconnecting in 8.608s
+2026-12-01 18:32:43.102515 +00:00	core	NOTICE	[kodi_driver] Disconnected
+2026-12-01 18:32:43.097336 +00:00	core	NOTICE	[kodi_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:43.095226 +00:00	core	NOTICE	[kodi_driver] SessionAuthenticated msg
+2026-12-01 18:32:43.094486 +00:00	core	NOTICE	[kodi_driver] Session state change: Authenticated
+2026-12-01 18:32:43.093079 +00:00	core	NOTICE	[kodi_driver] Session state change: Connected
+2026-12-01 18:32:43.090498 +00:00	core	NOTICE	[kodi_driver] Connected
+2026-12-01 18:32:42.621142 +00:00	core	ERROR	[firetv] Error sending connect event: firetv session not available
+2026-12-01 18:32:42.619236 +00:00	core	ERROR	[firetv] Error sending get_driver_version request: firetv session not available
+2026-12-01 18:32:42.614959 +00:00	core	NOTICE	[firetv] Session state change: Disconnected
+2026-12-01 18:32:42.612400 +00:00	core	NOTICE	[firetv] Reconnecting in 8.95s
+2026-12-01 18:32:42.611527 +00:00	core	NOTICE	[firetv] Disconnected
+2026-12-01 18:32:42.607911 +00:00	core	NOTICE	[firetv] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:42.606264 +00:00	core	NOTICE	[firetv] SessionAuthenticated msg
+2026-12-01 18:32:42.605335 +00:00	core	NOTICE	[firetv] Session state change: Authenticated
+2026-12-01 18:32:42.603426 +00:00	core	NOTICE	[firetv] Session state change: Connected
+2026-12-01 18:32:42.601595 +00:00	core	NOTICE	[firetv] Connected
+2026-12-01 18:32:42.108179 +00:00	core	NOTICE	[UCD3-0C69FC] Reconnecting in 4.334s
+2026-12-01 18:32:42.107203 +00:00	core	WARN	[UCD3-0C69FC] 10 consecutive connection failures: clearing resolved dock URL to trigger a fresh hostname lookup
+2026-12-01 18:32:42.101875 +00:00	core	NOTICE	[UCD3-0C69FC] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:32:41.015929 +00:00	core	ERROR	[panasonicbluray_driver] Error sending connect event: panasonicbluray_driver session not available
+2026-12-01 18:32:41.014745 +00:00	core	ERROR	[panasonicbluray_driver] Error sending get_driver_version request: panasonicbluray_driver session not available
+2026-12-01 18:32:41.012896 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Disconnected
+2026-12-01 18:32:41.012147 +00:00	core	NOTICE	[panasonicbluray_driver] Reconnecting in 8.735s
+2026-12-01 18:32:41.011895 +00:00	core	NOTICE	[panasonicbluray_driver] Disconnected
+2026-12-01 18:32:41.010499 +00:00	core	NOTICE	[panasonicbluray_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:41.010001 +00:00	core	NOTICE	[panasonicbluray_driver] SessionAuthenticated msg
+2026-12-01 18:32:41.009646 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Authenticated
+2026-12-01 18:32:41.007558 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Connected
+2026-12-01 18:32:41.005321 +00:00	core	NOTICE	[panasonicbluray_driver] Connected
+2026-12-01 18:32:40.041402 +00:00	core	ERROR	[sonyadcp] Error sending connect event: sonyadcp session not available
+2026-12-01 18:32:40.040337 +00:00	core	ERROR	[sonyadcp] Error sending get_driver_version request: sonyadcp session not available
+2026-12-01 18:32:40.036501 +00:00	core	NOTICE	[sonyadcp] Session state change: Disconnected
+2026-12-01 18:32:40.035314 +00:00	core	NOTICE	[sonyadcp] Reconnecting in 9.669s
+2026-12-01 18:32:40.034870 +00:00	core	NOTICE	[sonyadcp] Disconnected
+2026-12-01 18:32:40.031627 +00:00	core	NOTICE	[sonyadcp] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:40.030288 +00:00	core	NOTICE	[sonyadcp] SessionAuthenticated msg
+2026-12-01 18:32:40.029440 +00:00	core	NOTICE	[sonyadcp] Session state change: Authenticated
+2026-12-01 18:32:40.027961 +00:00	core	NOTICE	[sonyadcp] Session state change: Connected
+2026-12-01 18:32:40.026422 +00:00	core	NOTICE	[sonyadcp] Connected
+2026-12-01 18:32:34.844425 +00:00	core	NOTICE	[requests] Session state change: Disconnected
+2026-12-01 18:32:34.842975 +00:00	core	NOTICE	[requests] Reconnecting in 9.636s
+2026-12-01 18:32:34.842503 +00:00	core	NOTICE	[requests] Disconnected
+2026-12-01 18:32:34.836069 +00:00	core	NOTICE	[requests] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:34.835004 +00:00	core	NOTICE	[requests] SessionAuthenticated msg
+2026-12-01 18:32:34.834400 +00:00	core	NOTICE	[requests] Session state change: Authenticated
+2026-12-01 18:32:34.833241 +00:00	core	NOTICE	[requests] Session state change: Connected
+2026-12-01 18:32:34.831604 +00:00	core	NOTICE	[requests] Connected
+2026-12-01 18:32:34.781761 +00:00	core	ERROR	[kodi_driver] Error sending connect event: kodi_driver session not available
+2026-12-01 18:32:34.781173 +00:00	core	ERROR	[kodi_driver] Error sending get_driver_version request: kodi_driver session not available
+2026-12-01 18:32:34.779379 +00:00	core	NOTICE	[kodi_driver] Session state change: Disconnected
+2026-12-01 18:32:34.778540 +00:00	core	NOTICE	[kodi_driver] Reconnecting in 8.31s
+2026-12-01 18:32:34.778177 +00:00	core	NOTICE	[kodi_driver] Disconnected
+2026-12-01 18:32:34.773217 +00:00	core	NOTICE	[kodi_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:34.771923 +00:00	core	NOTICE	[kodi_driver] SessionAuthenticated msg
+2026-12-01 18:32:34.771065 +00:00	core	NOTICE	[kodi_driver] Session state change: Authenticated
+2026-12-01 18:32:34.769336 +00:00	core	NOTICE	[kodi_driver] Session state change: Connected
+2026-12-01 18:32:34.765574 +00:00	core	NOTICE	[kodi_driver] Connected
+2026-12-01 18:32:34.004134 +00:00	core	ERROR	[firetv] Error sending connect event: firetv session not available
+2026-12-01 18:32:34.003232 +00:00	core	ERROR	[firetv] Error sending get_driver_version request: firetv session not available
+2026-12-01 18:32:34.001035 +00:00	core	NOTICE	[firetv] Session state change: Disconnected
+2026-12-01 18:32:34.000388 +00:00	core	NOTICE	[firetv] Reconnecting in 8.591s
+2026-12-01 18:32:34.000179 +00:00	core	NOTICE	[firetv] Disconnected
+2026-12-01 18:32:33.999096 +00:00	core	NOTICE	[firetv] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:33.998777 +00:00	core	NOTICE	[firetv] SessionAuthenticated msg
+2026-12-01 18:32:33.998588 +00:00	core	NOTICE	[firetv] Session state change: Authenticated
+2026-12-01 18:32:33.998331 +00:00	core	NOTICE	[firetv] Session state change: Connected
+2026-12-01 18:32:33.997902 +00:00	core	NOTICE	[firetv] Connected
+2026-12-01 18:32:32.638595 +00:00	core	NOTICE	[UCD3-0C69FC] Reconnecting in 4.454s
+2026-12-01 18:32:32.637391 +00:00	core	NOTICE	[UCD3-0C69FC] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:32:31.734045 +00:00	core	ERROR	[panasonicbluray_driver] Error sending connect event: panasonicbluray_driver session not available
+2026-12-01 18:32:31.733445 +00:00	core	ERROR	[panasonicbluray_driver] Error sending get_driver_version request: panasonicbluray_driver session not available
+2026-12-01 18:32:31.731419 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Disconnected
+2026-12-01 18:32:31.730728 +00:00	core	NOTICE	[panasonicbluray_driver] Reconnecting in 9.266s
+2026-12-01 18:32:31.730408 +00:00	core	NOTICE	[panasonicbluray_driver] Disconnected
+2026-12-01 18:32:31.729174 +00:00	core	NOTICE	[panasonicbluray_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:31.728585 +00:00	core	NOTICE	[panasonicbluray_driver] SessionAuthenticated msg
+2026-12-01 18:32:31.728285 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Authenticated
+2026-12-01 18:32:31.727577 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Connected
+2026-12-01 18:32:31.727090 +00:00	core	NOTICE	[panasonicbluray_driver] Connected
+2026-12-01 18:32:31.516504 +00:00	core	NOTICE	[intg_manager_driver] Reconnecting in 9.29s
+2026-12-01 18:32:31.515518 +00:00	core	NOTICE	[intg_manager_driver] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:32:31.497958 +00:00	core	NOTICE	Removed standby inhibitor: activity 'Test HTP-1' (on) (max 305s)
+2026-12-01 18:32:31.497105 +00:00	core	NOTICE	[Test HTP-1] activity finished
+2026-12-01 18:32:31.496277 +00:00	core	NOTICE	Added standby inhibitor: activity 'Test HTP-1' (on) (max 305s)
+2026-12-01 18:32:31.495347 +00:00	core	NOTICE	Started activity 'Test HTP-1' (uc.main.14fe1e02-afd8-4ca7-9d84-735e1e37a0cc) with error policy 'continue_transition' and timeout of 300s
+2026-12-01 18:32:31.494437 +00:00	core	NOTICE	Starting activity (uc.main.14fe1e02-afd8-4ca7-9d84-735e1e37a0cc) in activity group: 'Theater' (default)
+2026-12-01 18:32:31.458870 +00:00	core	NOTICE	[uc.main.14fe1e02-afd8-4ca7-9d84-735e1e37a0cc] readiness of activity.on 'Test HTP-1' (continue_transition): ready=true steps=0 transition=0 blocked=0 aborting=0 skipped=0 omitted=0 first_blocked='-'
+2026-12-01 18:32:31.297550 +00:00	core	ERROR	[sonyadcp] Error sending connect event: sonyadcp session not available
+2026-12-01 18:32:31.297075 +00:00	core	ERROR	[sonyadcp] Error sending get_driver_version request: sonyadcp session not available
+2026-12-01 18:32:31.295899 +00:00	core	NOTICE	[sonyadcp] Session state change: Disconnected
+2026-12-01 18:32:31.295045 +00:00	core	NOTICE	[sonyadcp] Reconnecting in 8.724s
+2026-12-01 18:32:31.294728 +00:00	core	NOTICE	[sonyadcp] Disconnected
+2026-12-01 18:32:31.293553 +00:00	core	NOTICE	[sonyadcp] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:31.293288 +00:00	core	NOTICE	[sonyadcp] SessionAuthenticated msg
+2026-12-01 18:32:31.293073 +00:00	core	NOTICE	[sonyadcp] Session state change: Authenticated
+2026-12-01 18:32:31.292540 +00:00	core	NOTICE	[sonyadcp] Session state change: Connected
+2026-12-01 18:32:31.292051 +00:00	core	NOTICE	[sonyadcp] Connected
+2026-12-01 18:32:28.339528 +00:00	core	NOTICE	Setting rgb button backlight to: (127, 127, 127)
+2026-12-01 18:32:28.339007 +00:00	core	NOTICE	[connectivity] power mode NORMAL (link Up, reported ONLINE) -> nothing to report, dropped any pending countdown
+2026-12-01 18:32:28.337503 +00:00	core	NOTICE	Enter normal mode: standby in 180s
+2026-12-01 18:32:28.336454 +00:00	core	NOTICE	[power] emitting power_mode_change: mode=NORMAL, wakeup=false
+2026-12-01 18:32:26.622371 +00:00	core	ERROR	[kodi_driver] Error sending connect event: kodi_driver session not available
+2026-12-01 18:32:26.620453 +00:00	core	ERROR	[kodi_driver] Error sending get_driver_version request: kodi_driver session not available
+2026-12-01 18:32:26.614017 +00:00	core	NOTICE	[kodi_driver] Session state change: Disconnected
+2026-12-01 18:32:26.611326 +00:00	core	NOTICE	[kodi_driver] Reconnecting in 8.15s
+2026-12-01 18:32:26.610577 +00:00	core	NOTICE	[kodi_driver] Disconnected
+2026-12-01 18:32:26.607395 +00:00	core	NOTICE	[kodi_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:26.606254 +00:00	core	NOTICE	[kodi_driver] SessionAuthenticated msg
+2026-12-01 18:32:26.605643 +00:00	core	NOTICE	[kodi_driver] Session state change: Authenticated
+2026-12-01 18:32:26.604249 +00:00	core	NOTICE	[kodi_driver] Session state change: Connected
+2026-12-01 18:32:26.602641 +00:00	core	NOTICE	[kodi_driver] Connected
+2026-12-01 18:32:26.101986 +00:00	core	ERROR	[requests] Error sending connect event: requests session not available
+2026-12-01 18:32:26.100262 +00:00	core	ERROR	[requests] Error sending get_driver_version request: requests session not available
+2026-12-01 18:32:26.096163 +00:00	core	NOTICE	[requests] Session state change: Disconnected
+2026-12-01 18:32:26.093968 +00:00	core	NOTICE	[requests] Reconnecting in 8.733s
+2026-12-01 18:32:26.093323 +00:00	core	NOTICE	[requests] Disconnected
+2026-12-01 18:32:26.089971 +00:00	core	NOTICE	[requests] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:26.088530 +00:00	core	NOTICE	[requests] SessionAuthenticated msg
+2026-12-01 18:32:26.088027 +00:00	core	NOTICE	[requests] Session state change: Authenticated
+2026-12-01 18:32:26.086292 +00:00	core	NOTICE	[requests] Session state change: Connected
+2026-12-01 18:32:26.084586 +00:00	core	NOTICE	[requests] Connected
+2026-12-01 18:32:24.450249 +00:00	core	ERROR	[firetv] Error sending connect event: firetv session not available
+2026-12-01 18:32:24.448471 +00:00	core	ERROR	[firetv] Error sending get_driver_version request: firetv session not available
+2026-12-01 18:32:24.444882 +00:00	core	NOTICE	[firetv] Session state change: Disconnected
+2026-12-01 18:32:24.443004 +00:00	core	NOTICE	[firetv] Reconnecting in 9.56s
+2026-12-01 18:32:24.442325 +00:00	core	NOTICE	[firetv] Disconnected
+2026-12-01 18:32:24.437077 +00:00	core	NOTICE	[firetv] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:24.435154 +00:00	core	NOTICE	[firetv] SessionAuthenticated msg
+2026-12-01 18:32:24.434101 +00:00	core	NOTICE	[firetv] Session state change: Authenticated
+2026-12-01 18:32:24.432279 +00:00	core	NOTICE	[firetv] Session state change: Connected
+2026-12-01 18:32:24.430448 +00:00	core	NOTICE	[firetv] Connected
+2026-12-01 18:32:22.743545 +00:00	core	ERROR	Invalid 'voice_control' setting, using defaults: invalid type: string "None", expected struct CfgVoiceAssistantUpdate at line 1 column 60. Raw value: {"microphone":false,"enabled":false,"voice_assistant":"None"}
+2026-12-01 18:32:22.654455 +00:00	core	NOTICE	[UCD3-0C69FC] Reconnecting in 4.973s
+2026-12-01 18:32:22.652844 +00:00	core	NOTICE	[UCD3-0C69FC] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:32:22.339427 +00:00	core	ERROR	[sonyadcp] Error sending connect event: sonyadcp session not available
+2026-12-01 18:32:22.337828 +00:00	core	ERROR	[sonyadcp] Error sending get_driver_version request: sonyadcp session not available
+2026-12-01 18:32:22.333919 +00:00	core	NOTICE	[sonyadcp] Session state change: Disconnected
+2026-12-01 18:32:22.331552 +00:00	core	NOTICE	[sonyadcp] Reconnecting in 8.96s
+2026-12-01 18:32:22.331036 +00:00	core	NOTICE	[sonyadcp] Disconnected
+2026-12-01 18:32:22.328211 +00:00	core	NOTICE	[sonyadcp] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:22.326805 +00:00	core	NOTICE	[sonyadcp] SessionAuthenticated msg
+2026-12-01 18:32:22.326115 +00:00	core	NOTICE	[sonyadcp] Session state change: Authenticated
+2026-12-01 18:32:22.324207 +00:00	core	NOTICE	[sonyadcp] Session state change: Connected
+2026-12-01 18:32:22.322230 +00:00	core	NOTICE	[sonyadcp] Connected
+2026-12-01 18:32:21.753064 +00:00	core	ERROR	[panasonicbluray_driver] Error sending connect event: panasonicbluray_driver session not available
+2026-12-01 18:32:21.751417 +00:00	core	ERROR	[panasonicbluray_driver] Error sending get_driver_version request: panasonicbluray_driver session not available
+2026-12-01 18:32:21.747095 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Disconnected
+2026-12-01 18:32:21.744995 +00:00	core	NOTICE	[panasonicbluray_driver] Reconnecting in 9.987s
+2026-12-01 18:32:21.744283 +00:00	core	NOTICE	[panasonicbluray_driver] Disconnected
+2026-12-01 18:32:21.738671 +00:00	core	NOTICE	[panasonicbluray_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:21.737129 +00:00	core	NOTICE	[panasonicbluray_driver] SessionAuthenticated msg
+2026-12-01 18:32:21.735631 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Authenticated
+2026-12-01 18:32:21.731497 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Connected
+2026-12-01 18:32:21.729554 +00:00	core	NOTICE	[panasonicbluray_driver] Connected
+2026-12-01 18:32:21.054048 +00:00	core	NOTICE	Next OTA system update check: 2026-12-02T02:44:58-05:00
+2026-12-01 18:32:17.733959 +00:00	core	NOTICE	[intg_manager_driver] Reconnecting in 8.772s
+2026-12-01 18:32:17.732223 +00:00	core	NOTICE	[intg_manager_driver] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:32:17.721420 +00:00	core	ERROR	[kodi_driver] Error sending connect event: kodi_driver session not available
+2026-12-01 18:32:17.719548 +00:00	core	ERROR	[kodi_driver] Error sending get_driver_version request: kodi_driver session not available
+2026-12-01 18:32:17.714550 +00:00	core	NOTICE	[kodi_driver] Session state change: Disconnected
+2026-12-01 18:32:17.712290 +00:00	core	NOTICE	[kodi_driver] Reconnecting in 8.888s
+2026-12-01 18:32:17.711249 +00:00	core	NOTICE	[kodi_driver] Disconnected
+2026-12-01 18:32:17.708165 +00:00	core	NOTICE	[kodi_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:17.706422 +00:00	core	NOTICE	[kodi_driver] SessionAuthenticated msg
+2026-12-01 18:32:17.705408 +00:00	core	NOTICE	[kodi_driver] Session state change: Authenticated
+2026-12-01 18:32:17.702286 +00:00	core	NOTICE	[kodi_driver] Session state change: Connected
+2026-12-01 18:32:17.700140 +00:00	core	NOTICE	[kodi_driver] Connected
+2026-12-01 18:32:17.440197 +00:00	core	ERROR	[requests] Error sending connect event: requests session not available
+2026-12-01 18:32:17.438449 +00:00	core	ERROR	[requests] Error sending get_driver_version request: requests session not available
+2026-12-01 18:32:17.433665 +00:00	core	NOTICE	[requests] Session state change: Disconnected
+2026-12-01 18:32:17.431376 +00:00	core	NOTICE	[requests] Reconnecting in 8.649s
+2026-12-01 18:32:17.430520 +00:00	core	NOTICE	[requests] Disconnected
+2026-12-01 18:32:17.427229 +00:00	core	NOTICE	[requests] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:17.425341 +00:00	core	NOTICE	[requests] SessionAuthenticated msg
+2026-12-01 18:32:17.424431 +00:00	core	NOTICE	[requests] Session state change: Authenticated
+2026-12-01 18:32:17.422597 +00:00	core	NOTICE	[requests] Session state change: Connected
+2026-12-01 18:32:17.420656 +00:00	core	NOTICE	[requests] Connected
+2026-12-01 18:32:14.979630 +00:00	core	ERROR	[firetv] Error sending connect event: firetv session not available
+2026-12-01 18:32:14.975196 +00:00	core	ERROR	[firetv] Error sending get_driver_version request: firetv session not available
+2026-12-01 18:32:14.970671 +00:00	core	NOTICE	[firetv] Session state change: Disconnected
+2026-12-01 18:32:14.968195 +00:00	core	NOTICE	[firetv] Reconnecting in 9.462s
+2026-12-01 18:32:14.967515 +00:00	core	NOTICE	[firetv] Disconnected
+2026-12-01 18:32:14.963352 +00:00	core	NOTICE	[firetv] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:14.961350 +00:00	core	NOTICE	[firetv] SessionAuthenticated msg
+2026-12-01 18:32:14.960120 +00:00	core	NOTICE	[firetv] Session state change: Authenticated
+2026-12-01 18:32:14.957892 +00:00	core	NOTICE	[firetv] Session state change: Connected
+2026-12-01 18:32:14.955851 +00:00	core	NOTICE	[firetv] Connected
+2026-12-01 18:32:14.006406 +00:00	core	ERROR	[sonyadcp] Error sending connect event: sonyadcp session not available
+2026-12-01 18:32:14.004620 +00:00	core	ERROR	[sonyadcp] Error sending get_driver_version request: sonyadcp session not available
+2026-12-01 18:32:14.000373 +00:00	core	NOTICE	[sonyadcp] Session state change: Disconnected
+2026-12-01 18:32:13.996946 +00:00	core	NOTICE	[sonyadcp] Reconnecting in 8.324s
+2026-12-01 18:32:13.996181 +00:00	core	NOTICE	[sonyadcp] Disconnected
+2026-12-01 18:32:13.991170 +00:00	core	NOTICE	[sonyadcp] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:13.989662 +00:00	core	NOTICE	[sonyadcp] SessionAuthenticated msg
+2026-12-01 18:32:13.988650 +00:00	core	NOTICE	[sonyadcp] Session state change: Authenticated
+2026-12-01 18:32:13.986577 +00:00	core	NOTICE	[sonyadcp] Session state change: Connected
+2026-12-01 18:32:13.984996 +00:00	core	NOTICE	[sonyadcp] Connected
+2026-12-01 18:32:13.254201 +00:00	core	NOTICE	[UCD3-0C69FC] Reconnecting in 4.389s
+2026-12-01 18:32:13.252520 +00:00	core	NOTICE	[UCD3-0C69FC] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:32:12.976850 +00:00	core	ERROR	[panasonicbluray_driver] Error sending connect event: panasonicbluray_driver session not available
+2026-12-01 18:32:12.975090 +00:00	core	ERROR	[panasonicbluray_driver] Error sending get_driver_version request: panasonicbluray_driver session not available
+2026-12-01 18:32:12.970404 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Disconnected
+2026-12-01 18:32:12.968405 +00:00	core	NOTICE	[panasonicbluray_driver] Reconnecting in 8.76s
+2026-12-01 18:32:12.967615 +00:00	core	NOTICE	[panasonicbluray_driver] Disconnected
+2026-12-01 18:32:12.963026 +00:00	core	NOTICE	[panasonicbluray_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:12.960668 +00:00	core	NOTICE	[panasonicbluray_driver] SessionAuthenticated msg
+2026-12-01 18:32:12.959646 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Authenticated
+2026-12-01 18:32:12.957790 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Connected
+2026-12-01 18:32:12.955622 +00:00	core	NOTICE	[panasonicbluray_driver] Connected
+2026-12-01 18:32:08.990283 +00:00	core	ERROR	[requests] Error sending connect event: requests session not available
+2026-12-01 18:32:08.988407 +00:00	core	ERROR	[requests] Error sending get_driver_version request: requests session not available
+2026-12-01 18:32:08.984062 +00:00	core	NOTICE	[requests] Session state change: Disconnected
+2026-12-01 18:32:08.983281 +00:00	core	NOTICE	[requests] Reconnecting in 8.437s
+2026-12-01 18:32:08.982631 +00:00	core	NOTICE	[requests] Disconnected
+2026-12-01 18:32:08.977451 +00:00	core	NOTICE	[requests] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:08.975828 +00:00	core	NOTICE	[requests] SessionAuthenticated msg
+2026-12-01 18:32:08.974565 +00:00	core	NOTICE	[requests] Session state change: Authenticated
+2026-12-01 18:32:08.971814 +00:00	core	NOTICE	[requests] Session state change: Connected
+2026-12-01 18:32:08.969781 +00:00	core	NOTICE	[requests] Connected
+2026-12-01 18:32:07.808639 +00:00	core	ERROR	[kodi_driver] Error sending connect event: kodi_driver session not available
+2026-12-01 18:32:07.807284 +00:00	core	ERROR	[kodi_driver] Error sending get_driver_version request: kodi_driver session not available
+2026-12-01 18:32:07.803456 +00:00	core	NOTICE	[kodi_driver] Session state change: Disconnected
+2026-12-01 18:32:07.800966 +00:00	core	NOTICE	[kodi_driver] Reconnecting in 9.893s
+2026-12-01 18:32:07.800049 +00:00	core	NOTICE	[kodi_driver] Disconnected
+2026-12-01 18:32:07.797390 +00:00	core	NOTICE	[kodi_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:07.795929 +00:00	core	NOTICE	[kodi_driver] SessionAuthenticated msg
+2026-12-01 18:32:07.795253 +00:00	core	NOTICE	[kodi_driver] Session state change: Authenticated
+2026-12-01 18:32:07.793613 +00:00	core	NOTICE	[kodi_driver] Session state change: Connected
+2026-12-01 18:32:07.792237 +00:00	core	NOTICE	[kodi_driver] Connected
+2026-12-01 18:32:06.473085 +00:00	core	ERROR	[firetv] Error sending connect event: firetv session not available
+2026-12-01 18:32:06.471770 +00:00	core	ERROR	[firetv] Error sending get_driver_version request: firetv session not available
+2026-12-01 18:32:06.467987 +00:00	core	NOTICE	[firetv] Session state change: Disconnected
+2026-12-01 18:32:06.464358 +00:00	core	NOTICE	[firetv] Reconnecting in 8.486s
+2026-12-01 18:32:06.463541 +00:00	core	NOTICE	[firetv] Disconnected
+2026-12-01 18:32:06.460478 +00:00	core	NOTICE	[firetv] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:06.459374 +00:00	core	NOTICE	[firetv] SessionAuthenticated msg
+2026-12-01 18:32:06.458833 +00:00	core	NOTICE	[firetv] Session state change: Authenticated
+2026-12-01 18:32:06.457467 +00:00	core	NOTICE	[firetv] Session state change: Connected
+2026-12-01 18:32:06.455432 +00:00	core	NOTICE	[firetv] Connected
+2026-12-01 18:32:05.763543 +00:00	core	ERROR	[sonyadcp] Error sending connect event: sonyadcp session not available
+2026-12-01 18:32:05.762105 +00:00	core	ERROR	[sonyadcp] Error sending get_driver_version request: sonyadcp session not available
+2026-12-01 18:32:05.751792 +00:00	core	NOTICE	[sonyadcp] Session state change: Disconnected
+2026-12-01 18:32:05.749624 +00:00	core	NOTICE	[sonyadcp] Reconnecting in 8.23s
+2026-12-01 18:32:05.749038 +00:00	core	NOTICE	[sonyadcp] Disconnected
+2026-12-01 18:32:05.745974 +00:00	core	NOTICE	[sonyadcp] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:05.744837 +00:00	core	NOTICE	[sonyadcp] SessionAuthenticated msg
+2026-12-01 18:32:05.744159 +00:00	core	NOTICE	[sonyadcp] Session state change: Authenticated
+2026-12-01 18:32:05.742413 +00:00	core	NOTICE	[sonyadcp] Session state change: Connected
+2026-12-01 18:32:05.740981 +00:00	core	NOTICE	[sonyadcp] Connected
+2026-12-01 18:32:04.285367 +00:00	core	ERROR	[panasonicbluray_driver] Error sending connect event: panasonicbluray_driver session not available
+2026-12-01 18:32:04.283897 +00:00	core	ERROR	[panasonicbluray_driver] Error sending get_driver_version request: panasonicbluray_driver session not available
+2026-12-01 18:32:04.280227 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Disconnected
+2026-12-01 18:32:04.278367 +00:00	core	NOTICE	[panasonicbluray_driver] Reconnecting in 8.675s
+2026-12-01 18:32:04.277394 +00:00	core	NOTICE	[panasonicbluray_driver] Disconnected
+2026-12-01 18:32:04.274242 +00:00	core	NOTICE	[panasonicbluray_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:32:04.273012 +00:00	core	NOTICE	[panasonicbluray_driver] SessionAuthenticated msg
+2026-12-01 18:32:04.272158 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Authenticated
+2026-12-01 18:32:04.270600 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Connected
+2026-12-01 18:32:04.269441 +00:00	core	NOTICE	[panasonicbluray_driver] Connected
+2026-12-01 18:32:03.544827 +00:00	core	NOTICE	[UCD3-0C69FC] Reconnecting in 4.698s
+2026-12-01 18:32:03.543560 +00:00	core	NOTICE	[UCD3-0C69FC] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:32:03.263892 +00:00	core	NOTICE	[intg_manager_driver] Reconnecting in 9.462s
+2026-12-01 18:32:03.259605 +00:00	core	NOTICE	[intg_manager_driver] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:31:59.221151 +00:00	core	ERROR	[requests] Error sending connect event: requests session not available
+2026-12-01 18:31:59.219633 +00:00	core	ERROR	[requests] Error sending get_driver_version request: requests session not available
+2026-12-01 18:31:59.215479 +00:00	core	NOTICE	[requests] Session state change: Disconnected
+2026-12-01 18:31:59.213015 +00:00	core	NOTICE	[requests] Reconnecting in 9.754s
+2026-12-01 18:31:59.212436 +00:00	core	NOTICE	[requests] Disconnected
+2026-12-01 18:31:59.208216 +00:00	core	NOTICE	[requests] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:59.206649 +00:00	core	NOTICE	[requests] SessionAuthenticated msg
+2026-12-01 18:31:59.205955 +00:00	core	NOTICE	[requests] Session state change: Authenticated
+2026-12-01 18:31:59.204099 +00:00	core	NOTICE	[requests] Session state change: Connected
+2026-12-01 18:31:59.202354 +00:00	core	NOTICE	[requests] Connected
+2026-12-01 18:31:59.143042 +00:00	core	ERROR	[kodi_driver] Error sending connect event: kodi_driver session not available
+2026-12-01 18:31:59.141269 +00:00	core	ERROR	[kodi_driver] Error sending get_driver_version request: kodi_driver session not available
+2026-12-01 18:31:59.137321 +00:00	core	NOTICE	[kodi_driver] Session state change: Disconnected
+2026-12-01 18:31:59.135164 +00:00	core	NOTICE	[kodi_driver] Reconnecting in 8.654s
+2026-12-01 18:31:59.133982 +00:00	core	NOTICE	[kodi_driver] Disconnected
+2026-12-01 18:31:59.130397 +00:00	core	NOTICE	[kodi_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:59.129046 +00:00	core	NOTICE	[kodi_driver] SessionAuthenticated msg
+2026-12-01 18:31:59.128192 +00:00	core	NOTICE	[kodi_driver] Session state change: Authenticated
+2026-12-01 18:31:59.126404 +00:00	core	NOTICE	[kodi_driver] Session state change: Connected
+2026-12-01 18:31:59.124978 +00:00	core	NOTICE	[kodi_driver] Connected
+2026-12-01 18:31:57.278636 +00:00	core	ERROR	[firetv] Error sending connect event: firetv session not available
+2026-12-01 18:31:57.277104 +00:00	core	ERROR	[firetv] Error sending get_driver_version request: firetv session not available
+2026-12-01 18:31:57.273223 +00:00	core	NOTICE	[firetv] Session state change: Disconnected
+2026-12-01 18:31:57.271139 +00:00	core	NOTICE	[firetv] Reconnecting in 9.184s
+2026-12-01 18:31:57.270237 +00:00	core	NOTICE	[firetv] Disconnected
+2026-12-01 18:31:57.266597 +00:00	core	NOTICE	[firetv] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:57.265166 +00:00	core	NOTICE	[firetv] SessionAuthenticated msg
+2026-12-01 18:31:57.264471 +00:00	core	NOTICE	[firetv] Session state change: Authenticated
+2026-12-01 18:31:57.262311 +00:00	core	NOTICE	[firetv] Session state change: Connected
+2026-12-01 18:31:57.259347 +00:00	core	NOTICE	[firetv] Connected
+2026-12-01 18:31:56.197328 +00:00	core	NOTICE	[sonyadcp] Session state change: Disconnected
+2026-12-01 18:31:56.195308 +00:00	core	NOTICE	[sonyadcp] Reconnecting in 9.541s
+2026-12-01 18:31:56.194596 +00:00	core	NOTICE	[sonyadcp] Disconnected
+2026-12-01 18:31:56.187101 +00:00	core	NOTICE	[sonyadcp] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:56.185827 +00:00	core	NOTICE	[sonyadcp] SessionAuthenticated msg
+2026-12-01 18:31:56.184591 +00:00	core	NOTICE	[sonyadcp] Session state change: Authenticated
+2026-12-01 18:31:56.181619 +00:00	core	NOTICE	[sonyadcp] Session state change: Connected
+2026-12-01 18:31:56.179843 +00:00	core	NOTICE	[sonyadcp] Connected
+2026-12-01 18:31:55.876383 +00:00	core	ERROR	[panasonicbluray_driver] Error sending connect event: panasonicbluray_driver session not available
+2026-12-01 18:31:55.874490 +00:00	core	ERROR	[panasonicbluray_driver] Error sending get_driver_version request: panasonicbluray_driver session not available
+2026-12-01 18:31:55.870666 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Disconnected
+2026-12-01 18:31:55.867309 +00:00	core	NOTICE	[panasonicbluray_driver] Reconnecting in 8.397s
+2026-12-01 18:31:55.866580 +00:00	core	NOTICE	[panasonicbluray_driver] Disconnected
+2026-12-01 18:31:55.862594 +00:00	core	NOTICE	[panasonicbluray_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:55.861492 +00:00	core	NOTICE	[panasonicbluray_driver] SessionAuthenticated msg
+2026-12-01 18:31:55.860902 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Authenticated
+2026-12-01 18:31:55.859124 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Connected
+2026-12-01 18:31:55.856999 +00:00	core	NOTICE	[panasonicbluray_driver] Connected
+2026-12-01 18:31:54.318489 +00:00	core	NOTICE	[UCD3-0C69FC] Reconnecting in 4.22s
+2026-12-01 18:31:54.313315 +00:00	core	NOTICE	[UCD3-0C69FC] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:31:53.777514 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,774 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "resp", "req_id": 9, "code": 200, "msg": "entity_states", "msg_data": [{"entity_id": "media_player.htp1_10_0_0_56", "entity_type": "media_player", "device_id": null, "attributes": {"state": "ON", "volume": -20, "muted": false, "source": "Movies", "source_list": ["Movies", "Streaming", "Disc", "HTPC"], "sound_mode": "NATIVE", "sound_mode_list": ["AURO-3D", "DIRECT", "DOLBY SURROUND", "DTS NEURAL:X", "NATIVE", "STEREO"]}}, {"entity_id": "remote.htp1_10_0_0_56", "entity_type": "remote", "device_id": null, "attributes": {"state": "ON"}}, {"entity_id": "sensor.htp1_10_0_0_56.input", "entity_type": "sensor", "device_id": null, "attributes": {"state": "ON", "value": "Movies"}}, {"entity_id": "sensor.htp1_10_0_0_56.volume", "entity_type": "sensor", "device_id": null, "attributes": {"state": "ON", "value": "-20"}}, {"entity_id": "sensor.htp1_10_0_0_56.mute", "entity_type": "sensor", "device_id": null, "attributes": {"state": "ON", "value": "Off"}}, {"entity_id": "sensor.htp1_10_0_0_56.ss_trim", "entity_type": "sensor", "device_id": null, "attributes": {"state": "ON", "value": "-3"}}, {"entity_id": "sensor.htp1_10_0_0_56.ss_mute", "entity_type": "sensor", "device_id": null, "attributes": {"state": "ON", "value": "Off"}}, {"entity_id": "sensor.htp1_10_0_0_56.ss_preset", "entity_type": "sensor", "device_id": null, "attributes": {"state": "ON", "value": 1}}, {"entity_id": "sensor.htp1_10_0_0_56.loudness", "entity_type": "sensor", "device_id": null, "attributes": {"state": "ON", "value": "Off"}}, {"entity_id": "sensor.htp1_10_0_0_56.night_mode", "entity_type": "sensor", "device_id": null, "attributes": {"state": "ON", "value": "Off"}}, {"entity_id": "sensor.htp1_10_0_0_56.peq", "entity_type": "sensor", "device_id": null, "attributes": {"state": "ON", "value": "On"}}, {"entity_id": "sensor.htp1_10_0_0_56.sound_mode", "entity_type": "sensor", "device_id": null, "attributes": {"state": "ON", "value": "NATIVE"}}, {"entity_id": "sensor.htp1_10_0_0_56.audio_format", "entity_type": "sensor", "device_id": null, "attributes": {"state": "ON", "value": "2.0.0 PCM"}}, {"entity_id": "sensor.htp1_10_0_0_56.output_audio_format", "entity_type": "sensor", "device_id": null, "attributes": {"state": "ON", "value": "2.3.0 Direct"}}, {"entity_id": "sensor.htp1_10_0_0_56.dirac_slot", "entity_type": "sensor", "device_id": null, "attributes": {"state": "ON", "value": "6 Point Directional"}}, {"entity_id": "sensor.htp1_10_0_0_56.video_mode", "entity_type": "sensor", "device_id": null, "attributes": {"state": "ON", "value": "4k24Hz YCbCr 4:2:2"}}, {"entity_id": "sensor.htp1_10_0_0_56.connection", "entity_type": "sensor", "device_id": null, "attributes": {"state": "ON", "value": "Connected"}}, {"entity_id": "sensor.htp1_10_0_0_56.beq_active", "entity_type": "sensor", "device_id": null, "attributes": {"state": "ON", "value": "None"}}, {"entity_id": "select.htp1_10_0_0_56.input", "entity_type": "select", "device_id": null, "attributes": {"state": "ON", "options": ["Movies", "Streaming", "Disc", "HTPC"], "current_option": "Movies"}}, {"entity_id": "select.htp1_10_0_0_56.calibration", "entity_type": "select", "device_id": null, "attributes": {"state": "ON", "options": ["6 Point Tweaked", "10 Point Tweaked", "6 Point Default Support", "10 Point Default Support", "6 Point Directional", "10 Point Defaults"], "current_option": "6 Point Directional"}}, {"entity_id": "select.htp1_10_0_0_56.surround_mode", "entity_type": "select", "device_id": null, "attributes": {"state": "ON", "options": ["AURO-3D", "DIRECT", "DOLBY SURROUND", "DTS NEURAL:X", "NATIVE", "STEREO"], "current_option": "NATIVE"}}, {"entity_id": "select.htp1_10_0_0_56.ss_preset", "entity_type": "select", "device_id": null, "attributes": {"state": "ON", "options": ["1", "2", "3", "4", "5", "6"], "current_option": "1"}}, {"entity_id": "number.htp1_10_0_0_56.seat_shaker_trim", "entity_type": "number", "device_id": null, "attributes": {"state": "ON", "value": -3}}, {"entity_id": "number.htp1_10_0_0_56.seat_shaker_lfe_gain", "entity_type": "number", "device_id": null, "attributes": {"state": "ON", "value": 10}}, {"entity_id": "number.htp1_10_0_0_56.center_channel_trim", "entity_type": "number", "device_id": null, "attributes": {"state": "ON", "value": 0}}, {"entity_id": "number.htp1_10_0_0_56.main_lfe_channel_trim", "entity_type": "number", "device_id": null, "attributes": {"state": "ON", "value": 0}}]}
+2026-12-01 18:31:53.771546 +00:00	core	NOTICE	Sent get_entity_states to monoprice_htp1: Ok(())
+2026-12-01 18:31:53.770847 +00:00	core	NOTICE	[monoprice_htp1] Restored 32 UNAVAILABLE sensor/button entity(s) of monoprice_htp1.main
+2026-12-01 18:31:53.763611 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,762 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] ->: {"id": 9, "kind": "req", "msg": "get_entity_states"}
+2026-12-01 18:31:53.758496 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,755 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] Supported entity types ['button', 'switch', 'climate', 'cover', 'light', 'media_player', 'sensor', 'activity', 'macro', 'remote', 'ir_emitter', 'select', 'number', 'voice_assistant', 'webview']
+2026-12-01 18:31:53.753572 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,751 | DEBUG    | ucapi_framework.device    | [Remote HTP-1 (X.X.X.56)] WebSocket connection task already running
+2026-12-01 18:31:53.734622 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,733 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "select.htp1_10_0_0_56.ss_preset", "entity_type": "select", "attributes": {"state": "ON", "options": ["1", "2", "3", "4", "5", "6"], "current_option": "1"}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.732035 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,731 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "select.htp1_10_0_0_56.surround_mode", "entity_type": "select", "attributes": {"state": "ON", "options": ["AURO-3D", "DIRECT", "DOLBY SURROUND", "DTS NEURAL:X", "NATIVE", "STEREO"], "current_option": "NATIVE"}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.729495 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,728 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "select.htp1_10_0_0_56.calibration", "entity_type": "select", "attributes": {"state": "ON", "options": ["6 Point Tweaked", "10 Point Tweaked", "6 Point Default Support", "10 Point Default Support", "6 Point Directional", "10 Point Defaults"], "current_option": "6 Point Directional"}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.727089 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,726 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "select.htp1_10_0_0_56.input", "entity_type": "select", "attributes": {"state": "ON", "options": ["Movies", "Streaming", "Disc", "HTPC"], "current_option": "Movies"}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.724618 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,723 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "sensor.htp1_10_0_0_56.beq_active", "entity_type": "sensor", "attributes": {"state": "ON", "value": "None"}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.722373 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,721 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "sensor.htp1_10_0_0_56.connection", "entity_type": "sensor", "attributes": {"state": "ON", "value": "Connected"}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.720174 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,719 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "sensor.htp1_10_0_0_56.video_mode", "entity_type": "sensor", "attributes": {"state": "ON", "value": "4k24Hz YCbCr 4:2:2"}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.717951 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,717 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "sensor.htp1_10_0_0_56.dirac_slot", "entity_type": "sensor", "attributes": {"state": "ON", "value": "6 Point Directional"}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.715584 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,714 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "sensor.htp1_10_0_0_56.output_audio_format", "entity_type": "sensor", "attributes": {"state": "ON", "value": "2.3.0 Direct"}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.713416 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,712 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "sensor.htp1_10_0_0_56.audio_format", "entity_type": "sensor", "attributes": {"state": "ON", "value": "2.0.0 PCM"}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.711227 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,710 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "sensor.htp1_10_0_0_56.sound_mode", "entity_type": "sensor", "attributes": {"state": "ON", "value": "NATIVE"}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.709085 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,708 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "sensor.htp1_10_0_0_56.peq", "entity_type": "sensor", "attributes": {"state": "ON", "value": "On"}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.706887 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,706 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "sensor.htp1_10_0_0_56.night_mode", "entity_type": "sensor", "attributes": {"state": "ON", "value": "Off"}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.704634 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,703 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "sensor.htp1_10_0_0_56.loudness", "entity_type": "sensor", "attributes": {"state": "ON", "value": "Off"}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.702425 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,701 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "sensor.htp1_10_0_0_56.ss_preset", "entity_type": "sensor", "attributes": {"state": "ON", "value": 1}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.700215 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,699 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "sensor.htp1_10_0_0_56.ss_mute", "entity_type": "sensor", "attributes": {"state": "ON", "value": "Off"}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.697970 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,697 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "sensor.htp1_10_0_0_56.ss_trim", "entity_type": "sensor", "attributes": {"state": "ON", "value": "-3"}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.695581 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,694 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "sensor.htp1_10_0_0_56.mute", "entity_type": "sensor", "attributes": {"state": "ON", "value": "Off"}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.693336 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,692 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "sensor.htp1_10_0_0_56.volume", "entity_type": "sensor", "attributes": {"state": "ON", "value": "-20"}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.691073 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,690 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "sensor.htp1_10_0_0_56.input", "entity_type": "sensor", "attributes": {"state": "ON", "value": "Movies"}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.688632 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,687 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "remote.htp1_10_0_0_56", "entity_type": "remote", "attributes": {"state": "ON"}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.686246 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,685 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "entity_change", "msg_data": {"entity_id": "media_player.htp1_10_0_0_56", "entity_type": "media_player", "attributes": {"state": "ON", "volume": -20, "source": "Movies", "source_list": ["Movies", "Streaming", "Disc", "HTPC"], "sound_mode": "NATIVE", "sound_mode_list": ["AURO-3D", "DIRECT", "DOLBY SURROUND", "DTS NEURAL:X", "NATIVE", "STEREO"]}}, "cat": "ENTITY"}
+2026-12-01 18:31:53.681941 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,681 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "event", "msg": "device_state", "msg_data": {"state": "CONNECTED"}, "cat": "DEVICE"}
+2026-12-01 18:31:53.679900 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,678 | DEBUG    | ucapi_framework.driver    | Client connect command: connecting device(s)
+2026-12-01 18:31:53.678323 +00:00	core	NOTICE	[monoprice_htp1] Ignoring result for request 6: no waiting request found
+2026-12-01 18:31:53.673455 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,672 | DEBUG    | ucapi.entities            | [configured]: entity 'select.htp1_10_0_0_56.ss_preset' attributes updated
+2026-12-01 18:31:53.671652 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,670 | DEBUG    | ucapi.entities            | [configured]: entity 'select.htp1_10_0_0_56.surround_mode' attributes updated
+2026-12-01 18:31:53.669926 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,669 | DEBUG    | ucapi.entities            | [configured]: entity 'select.htp1_10_0_0_56.calibration' attributes updated
+2026-12-01 18:31:53.668167 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,667 | DEBUG    | ucapi.entities            | [configured]: entity 'select.htp1_10_0_0_56.input' attributes updated
+2026-12-01 18:31:53.666225 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,665 | DEBUG    | ucapi.entities            | [configured]: entity 'sensor.htp1_10_0_0_56.beq_active' attributes updated
+2026-12-01 18:31:53.664300 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,663 | DEBUG    | ucapi.entities            | [configured]: entity 'sensor.htp1_10_0_0_56.connection' attributes updated
+2026-12-01 18:31:53.662504 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,661 | DEBUG    | ucapi.entities            | [configured]: entity 'sensor.htp1_10_0_0_56.video_mode' attributes updated
+2026-12-01 18:31:53.660771 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,659 | DEBUG    | ucapi.entities            | [configured]: entity 'sensor.htp1_10_0_0_56.dirac_slot' attributes updated
+2026-12-01 18:31:53.658861 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,658 | DEBUG    | ucapi.entities            | [configured]: entity 'sensor.htp1_10_0_0_56.output_audio_format' attributes updated
+2026-12-01 18:31:53.657086 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,656 | DEBUG    | ucapi.entities            | [configured]: entity 'sensor.htp1_10_0_0_56.audio_format' attributes updated
+2026-12-01 18:31:53.655254 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,654 | DEBUG    | ucapi.entities            | [configured]: entity 'sensor.htp1_10_0_0_56.sound_mode' attributes updated
+2026-12-01 18:31:53.653467 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,652 | DEBUG    | ucapi.entities            | [configured]: entity 'sensor.htp1_10_0_0_56.peq' attributes updated
+2026-12-01 18:31:53.651668 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,650 | DEBUG    | ucapi.entities            | [configured]: entity 'sensor.htp1_10_0_0_56.night_mode' attributes updated
+2026-12-01 18:31:53.649949 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,649 | DEBUG    | ucapi.entities            | [configured]: entity 'sensor.htp1_10_0_0_56.loudness' attributes updated
+2026-12-01 18:31:53.648178 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,647 | DEBUG    | ucapi.entities            | [configured]: entity 'sensor.htp1_10_0_0_56.ss_preset' attributes updated
+2026-12-01 18:31:53.646295 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,645 | DEBUG    | ucapi.entities            | [configured]: entity 'sensor.htp1_10_0_0_56.ss_mute' attributes updated
+2026-12-01 18:31:53.644494 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,643 | DEBUG    | ucapi.entities            | [configured]: entity 'sensor.htp1_10_0_0_56.ss_trim' attributes updated
+2026-12-01 18:31:53.642757 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,641 | DEBUG    | ucapi.entities            | [configured]: entity 'sensor.htp1_10_0_0_56.mute' attributes updated
+2026-12-01 18:31:53.640782 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,640 | DEBUG    | ucapi.entities            | [configured]: entity 'sensor.htp1_10_0_0_56.volume' attributes updated
+2026-12-01 18:31:53.639021 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,638 | DEBUG    | ucapi.entities            | [configured]: entity 'sensor.htp1_10_0_0_56.input' attributes updated
+2026-12-01 18:31:53.637180 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,636 | DEBUG    | ucapi.entities            | [configured]: entity 'remote.htp1_10_0_0_56' attributes updated
+2026-12-01 18:31:53.635214 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,634 | DEBUG    | ucapi.entities            | [configured]: entity 'media_player.htp1_10_0_0_56' attributes updated
+2026-12-01 18:31:53.631169 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,630 | ERROR    | ucapi_framework.driver    | Failed to subscribe entity: no device config found for htp1_10_0_0_141
+2026-12-01 18:31:53.629349 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,625 | DEBUG    | ucapi_framework.driver    | Subscribe entities event: ['media_player.htp1_10_0_0_141', 'remote.htp1_10_0_0_141', 'sensor.htp1_10_0_0_141.input', 'sensor.htp1_10_0_0_141.volume', 'sensor.htp1_10_0_0_141.mute', 'sensor.htp1_10_0_0_141.ss_trim', 'sensor.htp1_10_0_0_141.ss_mute', 'sensor.htp1_10_0_0_141.ss_preset', 'sensor.htp1_10_0_0_141.loudness', 'sensor.htp1_10_0_0_141.night_mode', 'sensor.htp1_10_0_0_141.peq', 'sensor.htp1_10_0_0_141.sound_mode', 'sensor.htp1_10_0_0_141.audio_format', 'sensor.htp1_10_0_0_141.output_audio_format', 'sensor.htp1_10_0_0_141.dirac_slot', 'sensor.htp1_10_0_0_141.video_mode', 'sensor.htp1_10_0_0_141.connection', 'sensor.htp1_10_0_0_141.beq_active', 'select.htp1_10_0_0_141.input', 'select.htp1_10_0_0_141.calibration', 'select.htp1_10_0_0_141.surround_mode', 'select.htp1_10_0_0_141.ss_preset', 'media_player.htp1_10_0_0_56', 'remote.htp1_10_0_0_56', 'sensor.htp1_10_0_0_56.input', 'sensor.htp1_10_0_0_56.volume', 'sensor.htp1_10_0_0_56.mute', 'sensor.htp1_10_0_0_56.ss_trim', 'sensor.htp1_10_0_0_56.ss_mute', 'sensor.htp1_10_0_0_56.ss_preset', 'sensor.htp1_10_0_0_56.loudness', 'sensor.htp1_10_0_0_56.night_mode', 'sensor.htp1_10_0_0_56.peq', 'sensor.htp1_10_0_0_56.sound_mode', 'sensor.htp1_10_0_0_56.audio_format', 'sensor.htp1_10_0_0_56.output_audio_format', 'sensor.htp1_10_0_0_56.dirac_slot', 'sensor.htp1_10_0_0_56.video_mode', 'sensor.htp1_10_0_0_56.connection', 'sensor.htp1_10_0_0_56.beq_active', 'select.htp1_10_0_0_56.input', 'select.htp1_10_0_0_56.calibration', 'select.htp1_10_0_0_56.surround_mode', 'select.htp1_10_0_0_56.ss_preset', 'number.htp1_10_0_0_141.seat_shaker_trim', 'number.htp1_10_0_0_141.seat_shaker_lfe_gain', 'number.htp1_10_0_0_141.center_channel_trim', 'number.htp1_10_0_0_141.main_lfe_channel_trim', 'number.htp1_10_0_0_56.seat_shaker_trim', 'number.htp1_10_0_0_56.seat_shaker_lfe_gain', 'number.htp1_10_0_0_56.center_channel_trim', 'number.htp1_10_0_0_56.main_lfe_channel_trim']
+2026-12-01 18:31:53.624403 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,623 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] ->: {"id": 8, "kind": "event", "msg": "connect"}
+2026-12-01 18:31:53.622506 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,621 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "resp", "req_id": 7, "code": 200, "msg": "driver_version", "msg_data": {"name": "Monoprice HTP-1", "version": {"api": "0.22.0", "driver": "2.5.0"}}}
+2026-12-01 18:31:53.620573 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,619 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] ->: {"id": 7, "kind": "req", "msg": "get_driver_version"}
+2026-12-01 18:31:53.618542 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,617 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "resp", "req_id": 6, "code": 200, "msg": "result", "msg_data": {}}
+2026-12-01 18:31:53.615651 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,615 | DEBUG    | ucapi.entities            | [configured] entity added: 'number.htp1_10_0_0_56.main_lfe_channel_trim'
+2026-12-01 18:31:53.614871 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,614 | DEBUG    | ucapi.entities            | [configured] entity added: 'number.htp1_10_0_0_56.center_channel_trim'
+2026-12-01 18:31:53.614021 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,613 | DEBUG    | ucapi.entities            | [configured] entity added: 'number.htp1_10_0_0_56.seat_shaker_lfe_gain'
+2026-12-01 18:31:53.613160 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,612 | DEBUG    | ucapi.entities            | [configured] entity added: 'number.htp1_10_0_0_56.seat_shaker_trim'
+2026-12-01 18:31:53.612313 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,611 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity number.htp1_10_0_0_141.main_lfe_channel_trim: entity is not available
+2026-12-01 18:31:53.611466 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,610 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity number.htp1_10_0_0_141.center_channel_trim: entity is not available
+2026-12-01 18:31:53.610604 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,609 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity number.htp1_10_0_0_141.seat_shaker_lfe_gain: entity is not available
+2026-12-01 18:31:53.609746 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,609 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity number.htp1_10_0_0_141.seat_shaker_trim: entity is not available
+2026-12-01 18:31:53.609030 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,608 | DEBUG    | ucapi.entities            | [configured] entity added: 'select.htp1_10_0_0_56.ss_preset'
+2026-12-01 18:31:53.608430 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,607 | DEBUG    | ucapi.entities            | [configured] entity added: 'select.htp1_10_0_0_56.surround_mode'
+2026-12-01 18:31:53.607803 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,606 | DEBUG    | ucapi.entities            | [configured] entity added: 'select.htp1_10_0_0_56.calibration'
+2026-12-01 18:31:53.606624 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,605 | DEBUG    | ucapi.entities            | [configured] entity added: 'select.htp1_10_0_0_56.input'
+2026-12-01 18:31:53.605343 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,604 | DEBUG    | ucapi.entities            | [configured] entity added: 'sensor.htp1_10_0_0_56.beq_active'
+2026-12-01 18:31:53.604464 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,603 | DEBUG    | ucapi.entities            | [configured] entity added: 'sensor.htp1_10_0_0_56.connection'
+2026-12-01 18:31:53.603518 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,602 | DEBUG    | ucapi.entities            | [configured] entity added: 'sensor.htp1_10_0_0_56.video_mode'
+2026-12-01 18:31:53.602195 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,601 | DEBUG    | ucapi.entities            | [configured] entity added: 'sensor.htp1_10_0_0_56.dirac_slot'
+2026-12-01 18:31:53.601382 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,600 | DEBUG    | ucapi.entities            | [configured] entity added: 'sensor.htp1_10_0_0_56.output_audio_format'
+2026-12-01 18:31:53.600520 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,599 | DEBUG    | ucapi.entities            | [configured] entity added: 'sensor.htp1_10_0_0_56.audio_format'
+2026-12-01 18:31:53.599754 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,599 | DEBUG    | ucapi.entities            | [configured] entity added: 'sensor.htp1_10_0_0_56.sound_mode'
+2026-12-01 18:31:53.599082 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,598 | DEBUG    | ucapi.entities            | [configured] entity added: 'sensor.htp1_10_0_0_56.peq'
+2026-12-01 18:31:53.598056 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,597 | DEBUG    | ucapi.entities            | [configured] entity added: 'sensor.htp1_10_0_0_56.night_mode'
+2026-12-01 18:31:53.597126 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,596 | DEBUG    | ucapi.entities            | [configured] entity added: 'sensor.htp1_10_0_0_56.loudness'
+2026-12-01 18:31:53.596312 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,595 | DEBUG    | ucapi.entities            | [configured] entity added: 'sensor.htp1_10_0_0_56.ss_preset'
+2026-12-01 18:31:53.595458 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,594 | DEBUG    | ucapi.entities            | [configured] entity added: 'sensor.htp1_10_0_0_56.ss_mute'
+2026-12-01 18:31:53.594601 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,593 | DEBUG    | ucapi.entities            | [configured] entity added: 'sensor.htp1_10_0_0_56.ss_trim'
+2026-12-01 18:31:53.593740 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,593 | DEBUG    | ucapi.entities            | [configured] entity added: 'sensor.htp1_10_0_0_56.mute'
+2026-12-01 18:31:53.592969 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,592 | DEBUG    | ucapi.entities            | [configured] entity added: 'sensor.htp1_10_0_0_56.volume'
+2026-12-01 18:31:53.592086 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,591 | DEBUG    | ucapi.entities            | [configured] entity added: 'sensor.htp1_10_0_0_56.input'
+2026-12-01 18:31:53.591241 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,590 | DEBUG    | ucapi.entities            | [configured] entity added: 'remote.htp1_10_0_0_56'
+2026-12-01 18:31:53.590372 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,589 | DEBUG    | ucapi.entities            | [configured] entity added: 'media_player.htp1_10_0_0_56'
+2026-12-01 18:31:53.589356 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,588 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity select.htp1_10_0_0_141.ss_preset: entity is not available
+2026-12-01 18:31:53.588404 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,587 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity select.htp1_10_0_0_141.surround_mode: entity is not available
+2026-12-01 18:31:53.587639 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,586 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity select.htp1_10_0_0_141.calibration: entity is not available
+2026-12-01 18:31:53.586755 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,586 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity select.htp1_10_0_0_141.input: entity is not available
+2026-12-01 18:31:53.585952 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,585 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity sensor.htp1_10_0_0_141.beq_active: entity is not available
+2026-12-01 18:31:53.585095 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,584 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity sensor.htp1_10_0_0_141.connection: entity is not available
+2026-12-01 18:31:53.584225 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,583 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity sensor.htp1_10_0_0_141.video_mode: entity is not available
+2026-12-01 18:31:53.583369 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,582 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity sensor.htp1_10_0_0_141.dirac_slot: entity is not available
+2026-12-01 18:31:53.582474 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,581 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity sensor.htp1_10_0_0_141.output_audio_format: entity is not available
+2026-12-01 18:31:53.581635 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,580 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity sensor.htp1_10_0_0_141.audio_format: entity is not available
+2026-12-01 18:31:53.580756 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,580 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity sensor.htp1_10_0_0_141.sound_mode: entity is not available
+2026-12-01 18:31:53.579996 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,579 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity sensor.htp1_10_0_0_141.peq: entity is not available
+2026-12-01 18:31:53.579056 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,578 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity sensor.htp1_10_0_0_141.night_mode: entity is not available
+2026-12-01 18:31:53.578453 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,577 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity sensor.htp1_10_0_0_141.loudness: entity is not available
+2026-12-01 18:31:53.577352 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,576 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity sensor.htp1_10_0_0_141.ss_preset: entity is not available
+2026-12-01 18:31:53.577352 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,575 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity sensor.htp1_10_0_0_141.ss_mute: entity is not available
+2026-12-01 18:31:53.575908 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,575 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity sensor.htp1_10_0_0_141.ss_trim: entity is not available
+2026-12-01 18:31:53.575908 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,574 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity sensor.htp1_10_0_0_141.mute: entity is not available
+2026-12-01 18:31:53.575908 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,573 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity sensor.htp1_10_0_0_141.volume: entity is not available
+2026-12-01 18:31:53.573745 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,572 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity sensor.htp1_10_0_0_141.input: entity is not available
+2026-12-01 18:31:53.573745 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,571 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity remote.htp1_10_0_0_141: entity is not available
+2026-12-01 18:31:53.573745 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,570 | WARNING  | ucapi.api                 | WARN: cannot subscribe entity media_player.htp1_10_0_0_141: entity is not available
+2026-12-01 18:31:53.570657 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,568 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] ->: {"kind": "req", "id": 6, "msg": "subscribe_events", "msg_data": {"entity_ids": ["media_player.htp1_10_0_0_141", "remote.htp1_10_0_0_141", "sensor.htp1_10_0_0_141.input", "sensor.htp1_10_0_0_141.volume", "sensor.htp1_10_0_0_141.mute", "sensor.htp1_10_0_0_141.ss_trim", "sensor.htp1_10_0_0_141.ss_mute", "sensor.htp1_10_0_0_141.ss_preset", "sensor.htp1_10_0_0_141.loudness", "sensor.htp1_10_0_0_141.night_mode", "sensor.htp1_10_0_0_141.peq", "sensor.htp1_10_0_0_141.sound_mode", "sensor.htp1_10_0_0_141.audio_format", "sensor.htp1_10_0_0_141.output_audio_format", "sensor.htp1_10_0_0_141.dirac_slot", "sensor.htp1_10_0_0_141.video_mode", "sensor.htp1_10_0_0_141.connection", "sensor.htp1_10_0_0_141.beq_active", "select.htp1_10_0_0_141.input", "select.htp1_10_0_0_141.calibration", "select.htp1_10_0_0_141.surround_mode", "select.htp1_10_0_0_141.ss_preset", "media_player.htp1_10_0_0_56", "remote.htp1_10_0_0_56", "sensor.htp1_10_0_0_56.input", "sensor.htp1_10_0_0_56.volume", "sensor.htp1_10_0_0_56.mute", "sensor.htp1_10_0_0_56.ss_trim", "sensor.htp1_10_0_0_56.ss_mute", "sensor.htp1_10_0_0_56.ss_preset", "sensor.htp1_10_0_0_56.loudness", "sensor.htp1_10_0_0_56.night_mode", "sensor.htp1_10_0_0_56.peq", "sensor.htp1_10_0_0_56.sound_mode", "sensor.htp1_10_0_0_56.audio_format", "sensor.htp1_10_0_0_56.output_audio_format", "sensor.htp1_10_0_0_56.dirac_slot", "sensor.htp1_10_0_0_56.video_mode", "sensor.htp1_10_0_0_56.connection", "sensor.htp1_10_0_0_56.beq_active", "select.htp1_10_0_0_56.input", "select.htp1_10_0_0_56.calibration", "select.htp1_10_0_0_56.surround_mode", "select.htp1_10_0_0_56.ss_preset", "number.htp1_10_0_0_141.seat_shaker_trim", "number.htp1_10_0_0_141.seat_shaker_lfe_gain", "number.htp1_10_0_0_141.center_channel_trim", "number.htp1_10_0_0_141.main_lfe_channel_trim", "number.htp1_10_0_0_56.seat_shaker_trim", "number.htp1_10_0_0_56.seat_shaker_lfe_gain", "number.htp1_10_0_0_56.center_channel_trim", "number.htp1_10_0_0_56.main_lfe_channel_trim"]}}
+2026-12-01 18:31:53.567365 +00:00	core	NOTICE	[monoprice_htp1] SessionAuthenticated msg
+2026-12-01 18:31:53.566783 +00:00	core	NOTICE	[monoprice_htp1] Session state change: Authenticated
+2026-12-01 18:31:53.565302 +00:00	core	NOTICE	[monoprice_htp1] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:53.563049 +00:00	core	NOTICE	[monoprice_htp1] SessionAuthenticated msg
+2026-12-01 18:31:53.562195 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,558 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "req", "id": 1, "msg": "get_supported_entity_types"}
+2026-12-01 18:31:53.560585 +00:00	core	NOTICE	[monoprice_htp1] Session state change: Authenticated
+2026-12-01 18:31:53.556340 +00:00	core	NOTICE	[monoprice_htp1] Session state change: Connected
+2026-12-01 18:31:53.554331 +00:00	core	NOTICE	[monoprice_htp1] Connected
+2026-12-01 18:31:53.553486 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,550 | DEBUG    | ucapi.api                 | [('127.0.0.1', 37862)] <-: {"kind": "resp", "req_id": 0, "code": 200, "msg": "authentication", "msg_data": {}}
+2026-12-01 18:31:53.550297 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,547 | INFO     | ucapi.api                 | WS: Client added: ('127.0.0.1', 37862)
+2026-12-01 18:31:53.545211 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:53,544 | INFO     | websockets.server         | connection open
+2026-12-01 18:31:52.867473 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,866 | INFO     | intg_monoprice_htp1.device | [Remote HTP-1 (X.X.X.56)] Initial state received
+2026-12-01 18:31:52.848828 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,847 | DEBUG    | intg_monoprice_htp1.device | [Remote HTP-1 (X.X.X.56)] Received full state
+2026-12-01 18:31:52.686349 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,685 | DEBUG    | intg_monoprice_htp1.device | [Remote HTP-1 (X.X.X.56)] Sent: getmso
+2026-12-01 18:31:52.616301 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,615 | DEBUG    | ucapi_framework.driver    | Entity sensor.htp1_10_0_0_56.ss_trim is not configured, ignoring
+2026-12-01 18:31:52.615279 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,614 | DEBUG    | ucapi_framework.driver    | Entity sensor.htp1_10_0_0_56.audio_format is not configured, ignoring
+2026-12-01 18:31:52.614260 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,613 | DEBUG    | ucapi_framework.driver    | Entity sensor.htp1_10_0_0_56.night_mode is not configured, ignoring
+2026-12-01 18:31:52.613220 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,612 | DEBUG    | ucapi_framework.driver    | Entity sensor.htp1_10_0_0_56.ss_preset is not configured, ignoring
+2026-12-01 18:31:52.612215 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,611 | DEBUG    | ucapi_framework.driver    | Entity sensor.htp1_10_0_0_56.video_mode is not configured, ignoring
+2026-12-01 18:31:52.611205 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,610 | DEBUG    | ucapi_framework.driver    | Entity select.htp1_10_0_0_56.ss_preset is not configured, ignoring
+2026-12-01 18:31:52.610167 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,609 | DEBUG    | ucapi_framework.driver    | Entity number.htp1_10_0_0_56.seat_shaker_trim is not configured, ignoring
+2026-12-01 18:31:52.609125 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,608 | DEBUG    | ucapi_framework.driver    | Entity number.htp1_10_0_0_56.seat_shaker_lfe_gain is not configured, ignoring
+2026-12-01 18:31:52.608038 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,607 | DEBUG    | ucapi_framework.driver    | Entity sensor.htp1_10_0_0_56.beq_active is not configured, ignoring
+2026-12-01 18:31:52.606978 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,606 | DEBUG    | ucapi_framework.driver    | Entity media_player.htp1_10_0_0_56 is not configured, ignoring
+2026-12-01 18:31:52.605970 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,605 | DEBUG    | ucapi_framework.driver    | Entity select.htp1_10_0_0_56.surround_mode is not configured, ignoring
+2026-12-01 18:31:52.604988 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,604 | DEBUG    | ucapi_framework.driver    | Entity number.htp1_10_0_0_56.center_channel_trim is not configured, ignoring
+2026-12-01 18:31:52.603996 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,603 | DEBUG    | ucapi_framework.driver    | Entity sensor.htp1_10_0_0_56.dirac_slot is not configured, ignoring
+2026-12-01 18:31:52.603005 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,602 | DEBUG    | ucapi_framework.driver    | Entity sensor.htp1_10_0_0_56.peq is not configured, ignoring
+2026-12-01 18:31:52.602035 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,601 | DEBUG    | ucapi_framework.driver    | Entity select.htp1_10_0_0_56.input is not configured, ignoring
+2026-12-01 18:31:52.601039 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,600 | DEBUG    | ucapi_framework.driver    | Entity sensor.htp1_10_0_0_56.output_audio_format is not configured, ignoring
+2026-12-01 18:31:52.600004 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,599 | DEBUG    | ucapi_framework.driver    | Entity sensor.htp1_10_0_0_56.ss_mute is not configured, ignoring
+2026-12-01 18:31:52.598996 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,598 | DEBUG    | ucapi_framework.driver    | Entity sensor.htp1_10_0_0_56.loudness is not configured, ignoring
+2026-12-01 18:31:52.598064 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,597 | DEBUG    | ucapi_framework.driver    | Entity remote.htp1_10_0_0_56 is not configured, ignoring
+2026-12-01 18:31:52.596978 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,596 | DEBUG    | ucapi_framework.driver    | Entity select.htp1_10_0_0_56.calibration is not configured, ignoring
+2026-12-01 18:31:52.595877 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,595 | DEBUG    | ucapi_framework.driver    | Entity sensor.htp1_10_0_0_56.input is not configured, ignoring
+2026-12-01 18:31:52.594778 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,593 | DEBUG    | ucapi_framework.driver    | Entity sensor.htp1_10_0_0_56.sound_mode is not configured, ignoring
+2026-12-01 18:31:52.593562 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,592 | DEBUG    | ucapi_framework.driver    | Entity sensor.htp1_10_0_0_56.mute is not configured, ignoring
+2026-12-01 18:31:52.592505 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,591 | DEBUG    | ucapi_framework.driver    | Entity number.htp1_10_0_0_56.main_lfe_channel_trim is not configured, ignoring
+2026-12-01 18:31:52.591469 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,590 | DEBUG    | ucapi_framework.driver    | Entity sensor.htp1_10_0_0_56.volume is not configured, ignoring
+2026-12-01 18:31:52.590377 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,589 | DEBUG    | ucapi_framework.driver    | Entity sensor.htp1_10_0_0_56.connection is not configured, ignoring
+2026-12-01 18:31:52.583639 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,582 | DEBUG    | ucapi_framework.driver    | Device connected: htp1_10_0_0_56
+2026-12-01 18:31:52.582271 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,581 | INFO     | intg_monoprice_htp1.device | [Remote HTP-1 (X.X.X.56)] WebSocket connected
+2026-12-01 18:31:52.580430 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,579 | DEBUG    | ucapi_framework.device    | [Remote HTP-1 (X.X.X.56)] WebSocket message loop started
+2026-12-01 18:31:52.579505 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,578 | INFO     | ucapi_framework.device    | [Remote HTP-1 (X.X.X.56)] WebSocket connected
+2026-12-01 18:31:52.470324 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,469 | INFO     | websockets.server         | server listening on 127.0.0.1:9002
+2026-12-01 18:31:52.412025 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,411 | INFO     | intg_monoprice_htp1.device | [Remote HTP-1 (X.X.X.56)] Creating WebSocket connection to ws://X.X.X.56:18082/ws/controller
+2026-12-01 18:31:52.410775 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,409 | DEBUG    | ucapi_framework.device    | [Remote HTP-1 (X.X.X.56)] Establishing WebSocket connection
+2026-12-01 18:31:52.407792 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,407 | INFO     | __main__                  | Monoprice HTP-1 integration started - 1 device(s) configured
+2026-12-01 18:31:52.406548 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,405 | DEBUG    | ucapi.entities            | [available] entity added: 'number.htp1_10_0_0_56.main_lfe_channel_trim'
+2026-12-01 18:31:52.405623 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,404 | DEBUG    | ucapi.entities            | [available] entity added: 'number.htp1_10_0_0_56.center_channel_trim'
+2026-12-01 18:31:52.404633 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,403 | DEBUG    | ucapi.entities            | [available] entity added: 'number.htp1_10_0_0_56.seat_shaker_lfe_gain'
+2026-12-01 18:31:52.403588 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,402 | DEBUG    | ucapi.entities            | [available] entity added: 'number.htp1_10_0_0_56.seat_shaker_trim'
+2026-12-01 18:31:52.402619 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,401 | DEBUG    | ucapi.entities            | [available] entity added: 'select.htp1_10_0_0_56.ss_preset'
+2026-12-01 18:31:52.401752 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,401 | DEBUG    | ucapi.entities            | [available] entity added: 'select.htp1_10_0_0_56.surround_mode'
+2026-12-01 18:31:52.400790 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,400 | DEBUG    | ucapi.entities            | [available] entity added: 'select.htp1_10_0_0_56.calibration'
+2026-12-01 18:31:52.399915 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,399 | DEBUG    | ucapi.entities            | [available] entity added: 'select.htp1_10_0_0_56.input'
+2026-12-01 18:31:52.398751 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,398 | DEBUG    | ucapi.entities            | [available] entity added: 'sensor.htp1_10_0_0_56.beq_active'
+2026-12-01 18:31:52.397877 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,397 | DEBUG    | ucapi.entities            | [available] entity added: 'sensor.htp1_10_0_0_56.connection'
+2026-12-01 18:31:52.396979 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,396 | DEBUG    | ucapi.entities            | [available] entity added: 'sensor.htp1_10_0_0_56.video_mode'
+2026-12-01 18:31:52.396106 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,395 | DEBUG    | ucapi.entities            | [available] entity added: 'sensor.htp1_10_0_0_56.dirac_slot'
+2026-12-01 18:31:52.395204 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,394 | DEBUG    | ucapi.entities            | [available] entity added: 'sensor.htp1_10_0_0_56.output_audio_format'
+2026-12-01 18:31:52.394282 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,393 | DEBUG    | ucapi.entities            | [available] entity added: 'sensor.htp1_10_0_0_56.audio_format'
+2026-12-01 18:31:52.393296 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,392 | DEBUG    | ucapi.entities            | [available] entity added: 'sensor.htp1_10_0_0_56.sound_mode'
+2026-12-01 18:31:52.392352 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,391 | DEBUG    | ucapi.entities            | [available] entity added: 'sensor.htp1_10_0_0_56.peq'
+2026-12-01 18:31:52.391405 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,390 | DEBUG    | ucapi.entities            | [available] entity added: 'sensor.htp1_10_0_0_56.night_mode'
+2026-12-01 18:31:52.390493 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,389 | DEBUG    | ucapi.entities            | [available] entity added: 'sensor.htp1_10_0_0_56.loudness'
+2026-12-01 18:31:52.389539 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,388 | DEBUG    | ucapi.entities            | [available] entity added: 'sensor.htp1_10_0_0_56.ss_preset'
+2026-12-01 18:31:52.388509 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,387 | DEBUG    | ucapi.entities            | [available] entity added: 'sensor.htp1_10_0_0_56.ss_mute'
+2026-12-01 18:31:52.387501 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,386 | DEBUG    | ucapi.entities            | [available] entity added: 'sensor.htp1_10_0_0_56.ss_trim'
+2026-12-01 18:31:52.386495 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,385 | DEBUG    | ucapi.entities            | [available] entity added: 'sensor.htp1_10_0_0_56.mute'
+2026-12-01 18:31:52.385530 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,384 | DEBUG    | ucapi.entities            | [available] entity added: 'sensor.htp1_10_0_0_56.volume'
+2026-12-01 18:31:52.384524 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,383 | DEBUG    | ucapi.entities            | [available] entity added: 'sensor.htp1_10_0_0_56.input'
+2026-12-01 18:31:52.383470 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,382 | DEBUG    | ucapi.entities            | [available] entity added: 'remote.htp1_10_0_0_56'
+2026-12-01 18:31:52.382367 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,381 | DEBUG    | ucapi.entities            | [available] entity added: 'media_player.htp1_10_0_0_56'
+2026-12-01 18:31:52.381107 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,380 | INFO     | intg_monoprice_htp1.number | Created 4 Number entities for Remote HTP-1
+2026-12-01 18:31:52.379666 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,378 | DEBUG    | ucapi.entity              | Created number entity: number.htp1_10_0_0_56.main_lfe_channel_trim
+2026-12-01 18:31:52.377055 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,376 | DEBUG    | ucapi.entity              | Created number entity: number.htp1_10_0_0_56.center_channel_trim
+2026-12-01 18:31:52.374234 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,373 | DEBUG    | ucapi.entity              | Created number entity: number.htp1_10_0_0_56.seat_shaker_lfe_gain
+2026-12-01 18:31:52.371495 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,370 | DEBUG    | ucapi.entity              | Created number entity: number.htp1_10_0_0_56.seat_shaker_trim
+2026-12-01 18:31:52.368988 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,368 | INFO     | intg_monoprice_htp1.selector | Created 4 select entities for Remote HTP-1
+2026-12-01 18:31:52.367528 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,366 | DEBUG    | ucapi.entity              | Created select entity: select.htp1_10_0_0_56.ss_preset
+2026-12-01 18:31:52.365023 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,364 | DEBUG    | ucapi.entity              | Created select entity: select.htp1_10_0_0_56.surround_mode
+2026-12-01 18:31:52.362361 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,361 | DEBUG    | ucapi.entity              | Created select entity: select.htp1_10_0_0_56.calibration
+2026-12-01 18:31:52.359906 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,359 | DEBUG    | ucapi.entity              | Created select entity: select.htp1_10_0_0_56.input
+2026-12-01 18:31:52.357218 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,356 | INFO     | intg_monoprice_htp1.sensor | Created 16 sensor entities for Remote HTP-1
+2026-12-01 18:31:52.355883 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,355 | DEBUG    | ucapi.entity              | Created sensor entity: sensor.htp1_10_0_0_56.beq_active
+2026-12-01 18:31:52.354351 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,353 | DEBUG    | ucapi.entity              | Created sensor entity: sensor.htp1_10_0_0_56.connection
+2026-12-01 18:31:52.352935 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,352 | DEBUG    | ucapi.entity              | Created sensor entity: sensor.htp1_10_0_0_56.video_mode
+2026-12-01 18:31:52.351391 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,350 | DEBUG    | ucapi.entity              | Created sensor entity: sensor.htp1_10_0_0_56.dirac_slot
+2026-12-01 18:31:52.349979 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,349 | DEBUG    | ucapi.entity              | Created sensor entity: sensor.htp1_10_0_0_56.output_audio_format
+2026-12-01 18:31:52.348419 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,345 | DEBUG    | ucapi.entity              | Created sensor entity: sensor.htp1_10_0_0_56.audio_format
+2026-12-01 18:31:52.344667 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,343 | DEBUG    | ucapi.entity              | Created sensor entity: sensor.htp1_10_0_0_56.sound_mode
+2026-12-01 18:31:52.343320 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,342 | DEBUG    | ucapi.entity              | Created sensor entity: sensor.htp1_10_0_0_56.peq
+2026-12-01 18:31:52.341750 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,341 | DEBUG    | ucapi.entity              | Created sensor entity: sensor.htp1_10_0_0_56.night_mode
+2026-12-01 18:31:52.340323 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,339 | DEBUG    | ucapi.entity              | Created sensor entity: sensor.htp1_10_0_0_56.loudness
+2026-12-01 18:31:52.338956 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,338 | DEBUG    | ucapi.entity              | Created sensor entity: sensor.htp1_10_0_0_56.ss_preset
+2026-12-01 18:31:52.337430 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,336 | DEBUG    | ucapi.entity              | Created sensor entity: sensor.htp1_10_0_0_56.ss_mute
+2026-12-01 18:31:52.335800 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,335 | DEBUG    | ucapi.entity              | Created sensor entity: sensor.htp1_10_0_0_56.ss_trim
+2026-12-01 18:31:52.334258 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,333 | DEBUG    | ucapi.entity              | Created sensor entity: sensor.htp1_10_0_0_56.mute
+2026-12-01 18:31:52.332572 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,331 | DEBUG    | ucapi.entity              | Created sensor entity: sensor.htp1_10_0_0_56.volume
+2026-12-01 18:31:52.331008 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,330 | DEBUG    | ucapi.entity              | Created sensor entity: sensor.htp1_10_0_0_56.input
+2026-12-01 18:31:52.329288 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,328 | DEBUG    | ucapi.entity              | Created remote entity: remote.htp1_10_0_0_56
+2026-12-01 18:31:52.326249 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,325 | DEBUG    | ucapi.entity              | Created media_player entity: media_player.htp1_10_0_0_56
+2026-12-01 18:31:52.323467 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,322 | INFO     | ucapi_framework.driver    | Registering available entities for htp1_10_0_0_56
+2026-12-01 18:31:52.321665 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,320 | DEBUG    | ucapi_framework.device    | [Remote HTP-1 (X.X.X.56)] Starting WebSocket connection to X.X.X.56
+2026-12-01 18:31:52.320250 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,319 | DEBUG    | ucapi_framework.driver    | Connecting to device htp1_10_0_0_56
+2026-12-01 18:31:52.317120 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,316 | INFO     | ucapi_framework.driver    | Adding device instance: htp1_10_0_0_56 (Remote HTP-1)
+2026-12-01 18:31:52.315557 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,314 | INFO     | ucapi.api                 | Driver is up: monoprice_htp1, version: 2.5.0, api: 0.8.0, listening on: 127.0.0.1:9002
+2026-12-01 18:31:52.311530 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,309 | INFO     | ucapi_framework.config    | Loaded 1 device(s) from configuration
+2026-12-01 18:31:52.307241 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,306 | DEBUG    | ucapi_framework.config    | Docker environment detected, using UC_CONFIG_HOME: /etc/custom-intg/monoprice_htp1
+2026-12-01 18:31:52.295301 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:52,293 | INFO     | __main__                  | Starting Monoprice HTP-1 Integration v2.5.0
+2026-12-01 18:31:50.673569 +00:00	core	NOTICE	[monoprice_htp1] Reconnecting in 2.858s
+2026-12-01 18:31:50.672181 +00:00	core	NOTICE	[monoprice_htp1] Error: WebSocket error: IO error: Connection refused (os error 111)
+2026-12-01 18:31:50.179210 +00:00	core	ERROR	[kodi_driver] Error sending connect event: kodi_driver session not available
+2026-12-01 18:31:50.177116 +00:00	core	ERROR	[kodi_driver] Error sending get_driver_version request: kodi_driver session not available
+2026-12-01 18:31:50.171799 +00:00	core	NOTICE	[kodi_driver] Session state change: Disconnected
+2026-12-01 18:31:50.165997 +00:00	core	NOTICE	[kodi_driver] Reconnecting in 8.956s
+2026-12-01 18:31:50.165139 +00:00	core	NOTICE	[kodi_driver] Disconnected
+2026-12-01 18:31:50.162236 +00:00	core	NOTICE	[kodi_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:50.160511 +00:00	core	NOTICE	[kodi_driver] SessionAuthenticated msg
+2026-12-01 18:31:50.159559 +00:00	core	NOTICE	[kodi_driver] Session state change: Authenticated
+2026-12-01 18:31:50.157629 +00:00	core	NOTICE	[kodi_driver] Session state change: Connected
+2026-12-01 18:31:50.153928 +00:00	core	NOTICE	[kodi_driver] Connected
+2026-12-01 18:31:49.753284 +00:00	core	ERROR	[requests] Error sending connect event: requests session not available
+2026-12-01 18:31:49.751810 +00:00	core	ERROR	[requests] Error sending get_driver_version request: requests session not available
+2026-12-01 18:31:49.747962 +00:00	core	NOTICE	[requests] Session state change: Disconnected
+2026-12-01 18:31:49.745202 +00:00	core	NOTICE	[requests] Reconnecting in 9.461s
+2026-12-01 18:31:49.744458 +00:00	core	NOTICE	[requests] Disconnected
+2026-12-01 18:31:49.739505 +00:00	core	NOTICE	[requests] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:49.737205 +00:00	core	NOTICE	[requests] SessionAuthenticated msg
+2026-12-01 18:31:49.735850 +00:00	core	NOTICE	[requests] Session state change: Authenticated
+2026-12-01 18:31:49.730163 +00:00	core	NOTICE	[requests] Session state change: Connected
+2026-12-01 18:31:49.728117 +00:00	core	NOTICE	[requests] Connected
+2026-12-01 18:31:49.257324 +00:00	core	ERROR	[firetv] Error sending connect event: firetv session not available
+2026-12-01 18:31:49.255510 +00:00	core	ERROR	[firetv] Error sending get_driver_version request: firetv session not available
+2026-12-01 18:31:49.249385 +00:00	core	NOTICE	[firetv] Session state change: Disconnected
+2026-12-01 18:31:49.246161 +00:00	core	NOTICE	[firetv] Reconnecting in 8.008s
+2026-12-01 18:31:49.245006 +00:00	core	NOTICE	[firetv] Disconnected
+2026-12-01 18:31:49.241562 +00:00	core	NOTICE	[firetv] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:49.239864 +00:00	core	NOTICE	[firetv] SessionAuthenticated msg
+2026-12-01 18:31:49.238999 +00:00	core	NOTICE	[firetv] Session state change: Authenticated
+2026-12-01 18:31:49.236632 +00:00	core	NOTICE	[firetv] Session state change: Connected
+2026-12-01 18:31:49.234467 +00:00	core	NOTICE	[firetv] Connected
+2026-12-01 18:31:49.152954 +00:00	core	NOTICE	[intg_manager_driver] Reconnecting in 9.1s
+2026-12-01 18:31:49.148433 +00:00	core	NOTICE	[intg_manager_driver] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:31:48.282480 +00:00	core	NOTICE	[monoprice_htp1] Reconnecting in 2.387s
+2026-12-01 18:31:48.281102 +00:00	core	NOTICE	[monoprice_htp1] Error: WebSocket error: IO error: Connection refused (os error 111)
+2026-12-01 18:31:47.690988 +00:00	core	ERROR	[sonyadcp] Error sending connect event: sonyadcp session not available
+2026-12-01 18:31:47.689113 +00:00	core	ERROR	[sonyadcp] Error sending get_driver_version request: sonyadcp session not available
+2026-12-01 18:31:47.684831 +00:00	core	NOTICE	[sonyadcp] Session state change: Disconnected
+2026-12-01 18:31:47.682667 +00:00	core	NOTICE	[sonyadcp] Reconnecting in 8.5s
+2026-12-01 18:31:47.682115 +00:00	core	NOTICE	[sonyadcp] Disconnected
+2026-12-01 18:31:47.678498 +00:00	core	NOTICE	[sonyadcp] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:47.673456 +00:00	core	NOTICE	[sonyadcp] SessionAuthenticated msg
+2026-12-01 18:31:47.672544 +00:00	core	NOTICE	[sonyadcp] Session state change: Authenticated
+2026-12-01 18:31:47.669017 +00:00	core	NOTICE	[sonyadcp] Session state change: Connected
+2026-12-01 18:31:47.667251 +00:00	core	NOTICE	[sonyadcp] Connected
+2026-12-01 18:31:46.696943 +00:00	core	ERROR	[panasonicbluray_driver] Error sending connect event: panasonicbluray_driver session not available
+2026-12-01 18:31:46.694745 +00:00	core	ERROR	[panasonicbluray_driver] Error sending get_driver_version request: panasonicbluray_driver session not available
+2026-12-01 18:31:46.690078 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Disconnected
+2026-12-01 18:31:46.687996 +00:00	core	NOTICE	[panasonicbluray_driver] Reconnecting in 9.174s
+2026-12-01 18:31:46.687417 +00:00	core	NOTICE	[panasonicbluray_driver] Disconnected
+2026-12-01 18:31:46.684144 +00:00	core	NOTICE	[panasonicbluray_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:46.682336 +00:00	core	NOTICE	[panasonicbluray_driver] SessionAuthenticated msg
+2026-12-01 18:31:46.681380 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Authenticated
+2026-12-01 18:31:46.676818 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Connected
+2026-12-01 18:31:46.669601 +00:00	core	NOTICE	[panasonicbluray_driver] Connected
+2026-12-01 18:31:46.666434 +00:00	core	NOTICE	[monoprice_htp1] Reconnecting in 1.614s
+2026-12-01 18:31:46.664560 +00:00	core	NOTICE	[monoprice_htp1] Error: WebSocket error: IO error: Connection refused (os error 111)
+2026-12-01 18:31:45.561122 +00:00	core	NOTICE	  uccore : PWD=/opt/uc/data ; USER=root ; COMMAND=/usr/bin/systemctl start custom-intg@monoprice_htp1
+2026-12-01 18:31:45.497080 +00:00	core	NOTICE	Execute system command: StartCustomIntegration("monoprice_htp1", Some("custom-intg@monoprice_htp1"))
+2026-12-01 18:31:45.329469 +00:00	core	NOTICE	[monoprice_htp1] Reconnecting in 1.332s
+2026-12-01 18:31:45.328003 +00:00	core	NOTICE	[monoprice_htp1] Error: WebSocket error: IO error: Connection refused (os error 111)
+2026-12-01 18:31:44.991444 +00:00	core	NOTICE	[UCD3-0C69FC] Reconnecting in 4.312s
+2026-12-01 18:31:44.987343 +00:00	core	NOTICE	[UCD3-0C69FC] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:31:44.325510 +00:00	core	NOTICE	[monoprice_htp1] Reconnecting in 1s
+2026-12-01 18:31:44.323992 +00:00	core	NOTICE	[monoprice_htp1] Error: WebSocket error: IO error: Connection refused (os error 111)
+2026-12-01 18:31:43.561894 +00:00	core	NOTICE	[monoprice_htp1] Reconnecting in 762ms
+2026-12-01 18:31:43.560471 +00:00	core	NOTICE	[monoprice_htp1] Error: WebSocket error: IO error: Connection refused (os error 111)
+2026-12-01 18:31:42.957598 +00:00	core	NOTICE	[monoprice_htp1] Reconnecting in 600ms
+2026-12-01 18:31:42.955474 +00:00	core	NOTICE	[monoprice_htp1] Error: WebSocket error: IO error: Connection refused (os error 111)
+2026-12-01 18:31:42.488130 +00:00	core	NOTICE	[monoprice_htp1] Session state change: Disconnected
+2026-12-01 18:31:42.487410 +00:00	core	NOTICE	[monoprice_htp1] Reconnecting in 467ms
+2026-12-01 18:31:42.485806 +00:00	core	NOTICE	[monoprice_htp1] Disconnected
+2026-12-01 18:31:42.483602 +00:00	core	NOTICE	[monoprice_htp1] Error: WebSocket error: WebSocket protocol error: Connection reset without closing handshake
+2026-12-01 18:31:42.135848 +00:00	core	NOTICE	  uccore : PWD=/opt/uc/data ; USER=root ; COMMAND=/opt/uc/integrations/install-custom-intg.sh /tmp/upload/intg monoprice_htp1 9002
+2026-12-01 18:31:41.474138 +00:00	core	ERROR	[kodi_driver] Error sending connect event: kodi_driver session not available
+2026-12-01 18:31:41.472162 +00:00	core	ERROR	[kodi_driver] Error sending get_driver_version request: kodi_driver session not available
+2026-12-01 18:31:41.467097 +00:00	core	NOTICE	[kodi_driver] Session state change: Disconnected
+2026-12-01 18:31:41.463814 +00:00	core	NOTICE	[kodi_driver] Reconnecting in 8.68s
+2026-12-01 18:31:41.462656 +00:00	core	NOTICE	[kodi_driver] Disconnected
+2026-12-01 18:31:41.459804 +00:00	core	NOTICE	[kodi_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:41.457088 +00:00	core	NOTICE	[kodi_driver] SessionAuthenticated msg
+2026-12-01 18:31:41.456466 +00:00	core	NOTICE	[kodi_driver] Session state change: Authenticated
+2026-12-01 18:31:41.455010 +00:00	core	NOTICE	[kodi_driver] Session state change: Connected
+2026-12-01 18:31:41.453541 +00:00	core	NOTICE	[kodi_driver] Connected
+2026-12-01 18:31:41.079273 +00:00	core	NOTICE	[requests] Session state change: Disconnected
+2026-12-01 18:31:41.076099 +00:00	core	NOTICE	[requests] Reconnecting in 8.645s
+2026-12-01 18:31:41.075396 +00:00	core	NOTICE	[requests] Disconnected
+2026-12-01 18:31:41.068561 +00:00	core	NOTICE	[requests] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:41.067100 +00:00	core	NOTICE	[requests] SessionAuthenticated msg
+2026-12-01 18:31:41.065355 +00:00	core	NOTICE	[requests] Session state change: Authenticated
+2026-12-01 18:31:41.063821 +00:00	core	NOTICE	[requests] Session state change: Connected
+2026-12-01 18:31:41.061651 +00:00	core	NOTICE	[requests] Connected
+2026-12-01 18:31:40.842844 +00:00	core	ERROR	[firetv] Error sending connect event: firetv session not available
+2026-12-01 18:31:40.841152 +00:00	core	ERROR	[firetv] Error sending get_driver_version request: firetv session not available
+2026-12-01 18:31:40.835592 +00:00	core	NOTICE	[firetv] Session state change: Disconnected
+2026-12-01 18:31:40.831440 +00:00	core	NOTICE	[firetv] Reconnecting in 8.397s
+2026-12-01 18:31:40.830880 +00:00	core	NOTICE	[firetv] Disconnected
+2026-12-01 18:31:40.827895 +00:00	core	NOTICE	[firetv] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:40.826280 +00:00	core	NOTICE	[firetv] SessionAuthenticated msg
+2026-12-01 18:31:40.825622 +00:00	core	NOTICE	[firetv] Session state change: Authenticated
+2026-12-01 18:31:40.823559 +00:00	core	NOTICE	[firetv] Session state change: Connected
+2026-12-01 18:31:40.821791 +00:00	core	NOTICE	[firetv] Connected
+2026-12-01 18:31:39.241248 +00:00	core	ERROR	[sonyadcp] Error sending connect event: sonyadcp session not available
+2026-12-01 18:31:39.239895 +00:00	core	ERROR	[sonyadcp] Error sending get_driver_version request: sonyadcp session not available
+2026-12-01 18:31:39.235880 +00:00	core	NOTICE	[sonyadcp] Session state change: Disconnected
+2026-12-01 18:31:39.233341 +00:00	core	NOTICE	[sonyadcp] Reconnecting in 8.43s
+2026-12-01 18:31:39.232647 +00:00	core	NOTICE	[sonyadcp] Disconnected
+2026-12-01 18:31:39.229024 +00:00	core	NOTICE	[sonyadcp] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:39.227817 +00:00	core	NOTICE	[sonyadcp] SessionAuthenticated msg
+2026-12-01 18:31:39.227126 +00:00	core	NOTICE	[sonyadcp] Session state change: Authenticated
+2026-12-01 18:31:39.221768 +00:00	core	NOTICE	[sonyadcp] Session state change: Connected
+2026-12-01 18:31:39.219168 +00:00	core	NOTICE	[sonyadcp] Connected
+2026-12-01 18:31:36.825139 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Disconnected
+2026-12-01 18:31:36.822947 +00:00	core	NOTICE	[panasonicbluray_driver] Reconnecting in 9.837s
+2026-12-01 18:31:36.822163 +00:00	core	NOTICE	[panasonicbluray_driver] Disconnected
+2026-12-01 18:31:36.813421 +00:00	core	NOTICE	[panasonicbluray_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:36.812127 +00:00	core	NOTICE	[panasonicbluray_driver] SessionAuthenticated msg
+2026-12-01 18:31:36.811370 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Authenticated
+2026-12-01 18:31:36.810139 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Connected
+2026-12-01 18:31:36.808808 +00:00	core	NOTICE	[panasonicbluray_driver] Connected
+2026-12-01 18:31:35.346818 +00:00	core	NOTICE	[UCD3-0C69FC] Reconnecting in 4.629s
+2026-12-01 18:31:35.345083 +00:00	core	NOTICE	[UCD3-0C69FC] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:31:35.213508 +00:00	core	NOTICE	[intg_manager_driver] Reconnecting in 8.927s
+2026-12-01 18:31:35.209364 +00:00	core	NOTICE	[intg_manager_driver] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:31:32.668860 +00:00	core	ERROR	[requests] Error sending connect event: requests session not available
+2026-12-01 18:31:32.667005 +00:00	core	ERROR	[requests] Error sending get_driver_version request: requests session not available
+2026-12-01 18:31:32.658157 +00:00	core	NOTICE	[requests] Session state change: Disconnected
+2026-12-01 18:31:32.655178 +00:00	core	NOTICE	[requests] Reconnecting in 8.397s
+2026-12-01 18:31:32.654520 +00:00	core	NOTICE	[requests] Disconnected
+2026-12-01 18:31:32.650977 +00:00	core	NOTICE	[requests] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:32.649597 +00:00	core	NOTICE	[requests] SessionAuthenticated msg
+2026-12-01 18:31:32.648963 +00:00	core	NOTICE	[requests] Session state change: Authenticated
+2026-12-01 18:31:32.647304 +00:00	core	NOTICE	[requests] Session state change: Connected
+2026-12-01 18:31:32.645439 +00:00	core	NOTICE	[requests] Connected
+2026-12-01 18:31:32.420399 +00:00	core	ERROR	[firetv] Error sending connect event: firetv session not available
+2026-12-01 18:31:32.418190 +00:00	core	ERROR	[firetv] Error sending get_driver_version request: firetv session not available
+2026-12-01 18:31:32.409146 +00:00	core	NOTICE	[firetv] Session state change: Disconnected
+2026-12-01 18:31:32.405554 +00:00	core	NOTICE	[firetv] Reconnecting in 8.407s
+2026-12-01 18:31:32.404841 +00:00	core	NOTICE	[firetv] Disconnected
+2026-12-01 18:31:32.401404 +00:00	core	NOTICE	[firetv] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:32.399525 +00:00	core	NOTICE	[firetv] SessionAuthenticated msg
+2026-12-01 18:31:32.398973 +00:00	core	NOTICE	[firetv] Session state change: Authenticated
+2026-12-01 18:31:32.397251 +00:00	core	NOTICE	[firetv] Session state change: Connected
+2026-12-01 18:31:32.394981 +00:00	core	NOTICE	[firetv] Connected
+2026-12-01 18:31:31.644884 +00:00	core	ERROR	[kodi_driver] Error sending connect event: kodi_driver session not available
+2026-12-01 18:31:31.643098 +00:00	core	ERROR	[kodi_driver] Error sending get_driver_version request: kodi_driver session not available
+2026-12-01 18:31:31.638615 +00:00	core	NOTICE	[kodi_driver] Session state change: Disconnected
+2026-12-01 18:31:31.636731 +00:00	core	NOTICE	[kodi_driver] Reconnecting in 9.825s
+2026-12-01 18:31:31.636103 +00:00	core	NOTICE	[kodi_driver] Disconnected
+2026-12-01 18:31:31.633459 +00:00	core	NOTICE	[kodi_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:31.627400 +00:00	core	NOTICE	[kodi_driver] SessionAuthenticated msg
+2026-12-01 18:31:31.626497 +00:00	core	NOTICE	[kodi_driver] Session state change: Authenticated
+2026-12-01 18:31:31.618897 +00:00	core	NOTICE	[kodi_driver] Session state change: Connected
+2026-12-01 18:31:31.612514 +00:00	core	NOTICE	[kodi_driver] Connected
+2026-12-01 18:31:30.190563 +00:00	core	ERROR	[sonyadcp] Error sending connect event: sonyadcp session not available
+2026-12-01 18:31:30.188580 +00:00	core	ERROR	[sonyadcp] Error sending get_driver_version request: sonyadcp session not available
+2026-12-01 18:31:30.182948 +00:00	core	NOTICE	[sonyadcp] Session state change: Disconnected
+2026-12-01 18:31:30.179941 +00:00	core	NOTICE	[sonyadcp] Reconnecting in 9.035s
+2026-12-01 18:31:30.179026 +00:00	core	NOTICE	[sonyadcp] Disconnected
+2026-12-01 18:31:30.175557 +00:00	core	NOTICE	[sonyadcp] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:30.174204 +00:00	core	NOTICE	[sonyadcp] SessionAuthenticated msg
+2026-12-01 18:31:30.173385 +00:00	core	NOTICE	[sonyadcp] Session state change: Authenticated
+2026-12-01 18:31:30.171454 +00:00	core	NOTICE	[sonyadcp] Session state change: Connected
+2026-12-01 18:31:30.169272 +00:00	core	NOTICE	[sonyadcp] Connected
+2026-12-01 18:31:29.228845 +00:00	core	NOTICE	  uccore : PWD=/opt/uc/data ; USER=root ; COMMAND=/opt/uc/integrations/extract-custom-intg.sh /tmp/upload/uc-intg-monoprice_htp1-2.5.0-aarch64.tar.gz /tmp/upload/intg
+2026-12-01 18:31:27.492410 +00:00	core	ERROR	[panasonicbluray_driver] Error sending connect event: panasonicbluray_driver session not available
+2026-12-01 18:31:27.489805 +00:00	core	ERROR	[panasonicbluray_driver] Error sending get_driver_version request: panasonicbluray_driver session not available
+2026-12-01 18:31:27.483946 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Disconnected
+2026-12-01 18:31:27.479759 +00:00	core	NOTICE	[panasonicbluray_driver] Reconnecting in 9.337s
+2026-12-01 18:31:27.478943 +00:00	core	NOTICE	[panasonicbluray_driver] Disconnected
+2026-12-01 18:31:27.464610 +00:00	core	NOTICE	[panasonicbluray_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:27.459565 +00:00	core	NOTICE	[panasonicbluray_driver] SessionAuthenticated msg
+2026-12-01 18:31:27.458764 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Authenticated
+2026-12-01 18:31:27.455216 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Connected
+2026-12-01 18:31:27.448921 +00:00	core	NOTICE	[panasonicbluray_driver] Connected
+2026-12-01 18:31:25.640339 +00:00	core	NOTICE	[UCD3-0C69FC] Reconnecting in 4.7s
+2026-12-01 18:31:25.633833 +00:00	core	NOTICE	[UCD3-0C69FC] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:31:23.922830 +00:00	core	ERROR	[firetv] Error sending connect event: firetv session not available
+2026-12-01 18:31:23.921217 +00:00	core	ERROR	[firetv] Error sending get_driver_version request: firetv session not available
+2026-12-01 18:31:23.916488 +00:00	core	NOTICE	[firetv] Session state change: Disconnected
+2026-12-01 18:31:23.914321 +00:00	core	NOTICE	[firetv] Reconnecting in 8.476s
+2026-12-01 18:31:23.913409 +00:00	core	NOTICE	[firetv] Disconnected
+2026-12-01 18:31:23.910247 +00:00	core	NOTICE	[firetv] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:23.908859 +00:00	core	NOTICE	[firetv] SessionAuthenticated msg
+2026-12-01 18:31:23.907975 +00:00	core	NOTICE	[firetv] Session state change: Authenticated
+2026-12-01 18:31:23.906382 +00:00	core	NOTICE	[firetv] Session state change: Connected
+2026-12-01 18:31:23.905302 +00:00	core	NOTICE	[firetv] Connected
+2026-12-01 18:31:23.436842 +00:00	core	ERROR	[requests] Error sending connect event: requests session not available
+2026-12-01 18:31:23.435229 +00:00	core	ERROR	[requests] Error sending get_driver_version request: requests session not available
+2026-12-01 18:31:23.431618 +00:00	core	NOTICE	[requests] Session state change: Disconnected
+2026-12-01 18:31:23.429234 +00:00	core	NOTICE	[requests] Reconnecting in 9.209s
+2026-12-01 18:31:23.428377 +00:00	core	NOTICE	[requests] Disconnected
+2026-12-01 18:31:23.424857 +00:00	core	NOTICE	[requests] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:23.422322 +00:00	core	NOTICE	[requests] SessionAuthenticated msg
+2026-12-01 18:31:23.421660 +00:00	core	NOTICE	[requests] Session state change: Authenticated
+2026-12-01 18:31:23.420313 +00:00	core	NOTICE	[requests] Session state change: Connected
+2026-12-01 18:31:23.418867 +00:00	core	NOTICE	[requests] Connected
+2026-12-01 18:31:21.728555 +00:00	core	ERROR	[kodi_driver] Error sending connect event: kodi_driver session not available
+2026-12-01 18:31:21.727089 +00:00	core	ERROR	[kodi_driver] Error sending get_driver_version request: kodi_driver session not available
+2026-12-01 18:31:21.723265 +00:00	core	NOTICE	[kodi_driver] Session state change: Disconnected
+2026-12-01 18:31:21.721099 +00:00	core	NOTICE	[kodi_driver] Reconnecting in 9.888s
+2026-12-01 18:31:21.720207 +00:00	core	NOTICE	[kodi_driver] Disconnected
+2026-12-01 18:31:21.717101 +00:00	core	NOTICE	[kodi_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:21.715487 +00:00	core	NOTICE	[kodi_driver] SessionAuthenticated msg
+2026-12-01 18:31:21.714504 +00:00	core	NOTICE	[kodi_driver] Session state change: Authenticated
+2026-12-01 18:31:21.712635 +00:00	core	NOTICE	[kodi_driver] Session state change: Connected
+2026-12-01 18:31:21.709937 +00:00	core	NOTICE	[kodi_driver] Connected
+2026-12-01 18:31:21.443166 +00:00	core	ERROR	[sonyadcp] Error sending connect event: sonyadcp session not available
+2026-12-01 18:31:21.441311 +00:00	core	ERROR	[sonyadcp] Error sending get_driver_version request: sonyadcp session not available
+2026-12-01 18:31:21.436105 +00:00	core	NOTICE	[sonyadcp] Session state change: Disconnected
+2026-12-01 18:31:21.432275 +00:00	core	NOTICE	[sonyadcp] Reconnecting in 8.735s
+2026-12-01 18:31:21.428375 +00:00	core	NOTICE	[sonyadcp] Disconnected
+2026-12-01 18:31:21.425256 +00:00	core	NOTICE	[sonyadcp] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:21.423883 +00:00	core	NOTICE	[sonyadcp] SessionAuthenticated msg
+2026-12-01 18:31:21.423213 +00:00	core	NOTICE	[sonyadcp] Session state change: Authenticated
+2026-12-01 18:31:21.421304 +00:00	core	NOTICE	[sonyadcp] Session state change: Connected
+2026-12-01 18:31:21.420275 +00:00	core	NOTICE	[sonyadcp] Connected
+2026-12-01 18:31:20.972438 +00:00	core	NOTICE	[intg_manager_driver] Reconnecting in 9.207s
+2026-12-01 18:31:20.970801 +00:00	core	NOTICE	[intg_manager_driver] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:31:18.479352 +00:00	core	ERROR	[panasonicbluray_driver] Error sending connect event: panasonicbluray_driver session not available
+2026-12-01 18:31:18.477626 +00:00	core	ERROR	[panasonicbluray_driver] Error sending get_driver_version request: panasonicbluray_driver session not available
+2026-12-01 18:31:18.473011 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Disconnected
+2026-12-01 18:31:18.470417 +00:00	core	NOTICE	[panasonicbluray_driver] Reconnecting in 8.969s
+2026-12-01 18:31:18.469535 +00:00	core	NOTICE	[panasonicbluray_driver] Disconnected
+2026-12-01 18:31:18.466154 +00:00	core	NOTICE	[panasonicbluray_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:18.464607 +00:00	core	NOTICE	[panasonicbluray_driver] SessionAuthenticated msg
+2026-12-01 18:31:18.463973 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Authenticated
+2026-12-01 18:31:18.461488 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Connected
+2026-12-01 18:31:18.459844 +00:00	core	NOTICE	[panasonicbluray_driver] Connected
+2026-12-01 18:31:16.551335 +00:00	core	NOTICE	[UCD3-0C69FC] Reconnecting in 4.074s
+2026-12-01 18:31:16.546932 +00:00	core	NOTICE	[UCD3-0C69FC] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:31:15.192637 +00:00	core	ERROR	[requests] Error sending connect event: requests session not available
+2026-12-01 18:31:15.190825 +00:00	core	ERROR	[requests] Error sending get_driver_version request: requests session not available
+2026-12-01 18:31:15.185790 +00:00	core	NOTICE	[requests] Session state change: Disconnected
+2026-12-01 18:31:15.183215 +00:00	core	NOTICE	[requests] Reconnecting in 8.23s
+2026-12-01 18:31:15.182129 +00:00	core	NOTICE	[requests] Disconnected
+2026-12-01 18:31:15.178558 +00:00	core	NOTICE	[requests] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:15.177183 +00:00	core	NOTICE	[requests] SessionAuthenticated msg
+2026-12-01 18:31:15.176193 +00:00	core	NOTICE	[requests] Session state change: Authenticated
+2026-12-01 18:31:15.174021 +00:00	core	NOTICE	[requests] Session state change: Connected
+2026-12-01 18:31:15.172256 +00:00	core	NOTICE	[requests] Connected
+2026-12-01 18:31:14.066326 +00:00	core	NOTICE	Setting rgb button backlight to: (0, 0, 0)
+2026-12-01 18:31:14.064345 +00:00	core	NOTICE	Enter low-power mode: standby in 170s
+2026-12-01 18:31:14.058542 +00:00	core	NOTICE	[power] emitting power_mode_change: mode=LOW_POWER, wakeup=false
+2026-12-01 18:31:13.947615 +00:00	core	ERROR	[firetv] Error sending connect event: firetv session not available
+2026-12-01 18:31:13.947148 +00:00	core	ERROR	[firetv] Error sending get_driver_version request: firetv session not available
+2026-12-01 18:31:13.944423 +00:00	core	NOTICE	[firetv] Session state change: Disconnected
+2026-12-01 18:31:13.943714 +00:00	core	NOTICE	[firetv] Reconnecting in 9.953s
+2026-12-01 18:31:13.943461 +00:00	core	NOTICE	[firetv] Disconnected
+2026-12-01 18:31:13.942666 +00:00	core	NOTICE	[firetv] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:13.942265 +00:00	core	NOTICE	[firetv] SessionAuthenticated msg
+2026-12-01 18:31:13.941996 +00:00	core	NOTICE	[firetv] Session state change: Authenticated
+2026-12-01 18:31:13.941317 +00:00	core	NOTICE	[firetv] Session state change: Connected
+2026-12-01 18:31:13.940773 +00:00	core	NOTICE	[firetv] Connected
+2026-12-01 18:31:13.674724 +00:00	core	ERROR	[kodi_driver] Error sending connect event: kodi_driver session not available
+2026-12-01 18:31:13.673348 +00:00	core	ERROR	[kodi_driver] Error sending get_driver_version request: kodi_driver session not available
+2026-12-01 18:31:13.666811 +00:00	core	NOTICE	[kodi_driver] Session state change: Disconnected
+2026-12-01 18:31:13.663992 +00:00	core	NOTICE	[kodi_driver] Reconnecting in 8.039s
+2026-12-01 18:31:13.663378 +00:00	core	NOTICE	[kodi_driver] Disconnected
+2026-12-01 18:31:13.661397 +00:00	core	NOTICE	[kodi_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:13.660468 +00:00	core	NOTICE	[kodi_driver] SessionAuthenticated msg
+2026-12-01 18:31:13.659982 +00:00	core	NOTICE	[kodi_driver] Session state change: Authenticated
+2026-12-01 18:31:13.658903 +00:00	core	NOTICE	[kodi_driver] Session state change: Connected
+2026-12-01 18:31:13.657816 +00:00	core	NOTICE	[kodi_driver] Connected
+2026-12-01 18:31:12.594345 +00:00	core	ERROR	[sonyadcp] Error sending connect event: sonyadcp session not available
+2026-12-01 18:31:12.592373 +00:00	core	ERROR	[sonyadcp] Error sending get_driver_version request: sonyadcp session not available
+2026-12-01 18:31:12.588375 +00:00	core	NOTICE	[sonyadcp] Session state change: Disconnected
+2026-12-01 18:31:12.585356 +00:00	core	NOTICE	[sonyadcp] Reconnecting in 8.833s
+2026-12-01 18:31:12.584473 +00:00	core	NOTICE	[sonyadcp] Disconnected
+2026-12-01 18:31:12.580417 +00:00	core	NOTICE	[sonyadcp] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:12.578444 +00:00	core	NOTICE	[sonyadcp] SessionAuthenticated msg
+2026-12-01 18:31:12.577527 +00:00	core	NOTICE	[sonyadcp] Session state change: Authenticated
+2026-12-01 18:31:12.575319 +00:00	core	NOTICE	[sonyadcp] Session state change: Connected
+2026-12-01 18:31:12.572760 +00:00	core	NOTICE	[sonyadcp] Connected
+2026-12-01 18:31:09.015376 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:09,014 | DEBUG    | ucapi.api                 | [('127.0.0.1', 49358)] <-: {"kind": "resp", "req_id": 5, "code": 200, "msg": "available_entities", "msg_data": {"available_entities": [{"entity_id": "media_player.htp1_10_0_0_56", "entity_type": "media_player", "device_id": null, "features": ["on_off", "volume", "volume_up_down", "mute_toggle", "mute", "unmute", "select_source", "select_sound_mode", "play_media", "browse_media", "search_media"], "name": {"en": "Remote HTP-1"}, "device_class": "receiver"}, {"entity_id": "remote.htp1_10_0_0_56", "entity_type": "remote", "device_id": null, "features": ["toggle", "send_cmd"], "name": {"en": "Remote HTP-1 Remote"}, "options": {"simple_commands": ["POWER", "VOLUME_UP", "VOLUME_DOWN", "Mute Toggle", "Mode None", "Mode Dolby Sur", "Mode Neural-X", "Mode Native", "Mode Auro", "Night Toggle", "Dialog Up", "Dialog Down", "Dirac Toggle", "Loudness Toggle", "User Input 1", "User Input 2", "User Input 3", "User Input 4", "User Input 5", "User Input 6", "User Input 7", "User Input 8", "User Input 9", "Last Input", "BT Pair", "HDMI+", "SPDIF+", "Analog+", "Stream+", "Red", "Green", "Yellow", "Blue", "A", "B", "C", "D", "Preset 1", "Preset 2", "Preset 3", "Preset 4", "Info", "Dim", "Loud On", "Loud Off", "Night On", "Night Off", "Dirac On", "Dirac Off", "In USB", "In AES", "TV Input", "In HDMI 1", "In HDMI 2", "In HDMI 3", "In HDMI 4", "In HDMI 5", "In HDMI 6", "In HDMI 7", "In HDMI 8", "In Bluetooth", "In Analog 1", "In Analog 2", "In Optical 1", "In Optical 2", "In Optical 3", "In Coaxial 1", "In Coaxial 2", "In Coaxial 3", "In Roon", "Tone control Toggle", "PEQ Toggle", "Tone control Bass +1", "Tone control Bass -1", "Tone control Treble +1", "Tone control Treble -1", "Lipsync +1", "Lipsync -1", "Dirac Live filter 1", "Dirac Live filter 2", "Dirac Live filter 3", "Dirac Live filter 4", "Dirac Live filter 5", "Dirac Live filter 6", "Loudness level +1", "Loudness level -1", "Seat Shaker Mute Toggle", "Seat Shaker Preset 1", "Seat Shaker Preset 2", "Seat Shaker Preset 3", "Seat Shaker Preset 4", "Seat Shaker Preset 5", "Seat Shaker Preset 6", "Seat Shaker Trim +1", "Seat Shaker Trim -1"], "button_mapping": [{"button": "VOLUME_UP", "short_press": {"cmd_id": "VOLUME_UP"}}, {"button": "VOLUME_DOWN", "short_press": {"cmd_id": "VOLUME_DOWN"}}, {"button": "CHANNEL_UP", "short_press": {"cmd_id": "Dialog Up"}}, {"button": "CHANNEL_DOWN", "short_press": {"cmd_id": "Dialog Down"}}, {"button": "MUTE", "short_press": {"cmd_id": "Mute Toggle"}}], "user_interface": {"pages": [{"page_id": "main", "name": "Main", "grid": {"width": 9, "height": 5}, "items": [{"type": "text", "text": "1", "command": {"cmd_id": "User Input 1"}, "location": {"x": 0, "y": 0}, "size": {"width": 3, "height": 1}}, {"type": "text", "text": "2", "command": {"cmd_id": "User Input 2"}, "location": {"x": 3, "y": 0}, "size": {"width": 3, "height": 1}}, {"type": "text", "text": "3", "command": {"cmd_id": "User Input 3"}, "location": {"x": 6, "y": 0}, "size": {"width": 3, "height": 1}}, {"type": "text", "text": "4", "command": {"cmd_id": "User Input 4"}, "location": {"x": 0, "y": 1}, "size": {"width": 3, "height": 1}}, {"type": "text", "text": "5", "command": {"cmd_id": "User Input 5"}, "location": {"x": 3, "y": 1}, "size": {"width": 3, "height": 1}}, {"type": "text", "text": "6", "command": {"cmd_id": "User Input 6"}, "location": {"x": 6, "y": 1}, "size": {"width": 3, "height": 1}}, {"type": "text", "text": "7", "command": {"cmd_id": "User Input 7"}, "location": {"x": 0, "y": 2}, "size": {"width": 3, "height": 1}}, {"type": "text", "text": "8", "command": {"cmd_id": "User Input 8"}, "location": {"x": 3, "y": 2}, "size": {"width": 3, "height": 1}}, {"type": "text", "text": "9", "command": {"cmd_id": "User Input 9"}, "location": {"x": 6, "y": 2}, "size": {"width": 3, "height": 1}}, {"type": "text", "text": "INFO", "command": {"cmd_id": "Info"}, "location": {"x": 0, "y": 3}, "size": {"width": 3, "height": 1}}, {"type": "text", "text": "LAST", "command": {"cmd_id": "Last Input"}, "location": {"x": 3, "y": 3}, "size": {"width": 3, "height": 1}}, {"type": "text", "text": "DIM", "command": {"cmd_id": "Dim"}, "location": {"x": 6, "y": 3}, "size": {"width": 3, "height": 1}}, {"type": "text", "text": "RED", "command": {"cmd_id": "Red"}, "location": {"x": 0, "y": 4}, "size": {"width": 2, "height": 1}}, {"type": "text", "text": "GREEN", "command": {"cmd_id": "Green"}, "location": {"x": 2, "y": 4}, "size": {"width": 2, "height": 1}}, {"type": "text", "text": "YELLOW", "command": {"cmd_id": "Yellow"}, "location": {"x": 5, "y": 4}, "size": {"width": 2, "height": 1}}, {"type": "text", "text": "BLUE", "command": {"cmd_id": "Blue"}, "location": {"x": 7, "y": 4}, "size": {"width": 2, "height": 1}}]}, {"page_id": "pad", "name": "Pad", "grid": {"width": 3, "height": 3}, "items": [{"type": "text", "text": "HDMI+", "command": {"cmd_id": "HDMI+"}, "location": {"x": 0, "y": 0}, "size": {"width": 1, "height": 1}}, {"type": "text", "text": "NATIVE", "command": {"cmd_id": "Mode Native"}, "location": {"x": 1, "y": 0}, "size": {"width": 1, "height": 1}}, {"type": "text", "text": "STRM+", "command": {"cmd_id": "Stream+"}, "location": {"x": 2, "y": 0}, "size": {"width": 1, "height": 1}}, {"type": "text", "text": "DTS", "command": {"cmd_id": "Mode Neural-X"}, "location": {"x": 0, "y": 1}, "size": {"width": 1, "height": 1}}, {"type": "text", "text": "DIRECT", "command": {"cmd_id": "Mode None"}, "location": {"x": 1, "y": 1}, "size": {"width": 1, "height": 1}}, {"type": "text", "text": "DOLBY", "command": {"cmd_id": "Mode Dolby Sur"}, "location": {"x": 2, "y": 1}, "size": {"width": 1, "height": 1}}, {"type": "text", "text": "SPDIF+", "command": {"cmd_id": "SPDIF+"}, "location": {"x": 0, "y": 2}, "size": {"width": 1, "height": 1}}, {"type": "text", "text": "AURO 3D", "command": {"cmd_id": "Mode Auro"}, "location": {"x": 1, "y": 2}, "size": {"width": 1, "height": 1}}, {"type": "text", "text": "ANA+", "command": {"cmd_id": "Analog+"}, "location": {"x": 2, "y": 2}, "size": {"width": 1, "height": 1}}]}, {"page_id": "toggles", "name": "Toggles", "grid": {"width": 3, "height": 4}, "items": [{"type": "text", "text": "DIRAC", "command": {"cmd_id": "Dirac Toggle"}, "location": {"x": 0, "y": 0}, "size": {"width": 1, "height": 1}}, {"type": "text", "text": "A", "command": {"cmd_id": "A"}, "location": {"x": 1, "y": 0}, "size": {"width": 1, "height": 1}}, {"type": "text", "text": "PRESET 1", "command": {"cmd_id": "Preset 1"}, "location": {"x": 2, "y": 0}, "size": {"width": 1, "height": 1}}, {"type": "text", "text": "NIGHT", "command": {"cmd_id": "Night Toggle"}, "location": {"x": 0, "y": 1}, "size": {"width": 1, "height": 1}}, {"type": "text", "text": "B", "command": {"cmd_id": "B"}, "location": {"x": 1, "y": 1}, "size": {"width": 1, "height": 1}}, {"type": "text", "text": "PRESET 2", "command": {"cmd_id": "Preset 2"}, "location": {"x": 2, "y": 1}, "size": {"width": 1, "height": 1}}, {"type": "text", "text": "LOUD", "command": {"cmd_id": "Loudness Toggle"}, "location": {"x": 0, "y": 2}, "size": {"width": 1, "height": 1}}, {"type": "text", "text": "C", "command": {"cmd_id": "C"}, "location": {"x": 1, "y": 2}, "size": {"width": 1, "height": 1}}, {"type": "text", "text": "PRESET 3", "command": {"cmd_id": "Preset 3"}, "location": {"x": 2, "y": 2}, "size": {"width": 1, "height": 1}}, {"type": "text", "text": "BT PAIR", "command": {"cmd_id": "BT Pair"}, "location": {"x": 0, "y": 3}, "size": {"width": 1, "height": 1}}, {"type": "text", "text": "D", "command": {"cmd_id": "D"}, "location": {"x": 1, "y": 3}, "size": {"width": 1, "height": 1}}, {"type": "text", "text": "PRESET 4", "command": {"cmd_id": "Preset 4"}, "location": {"x": 2, "y": 3}, "size": {"width": 1, "height": 1}}]}]}}}, {"entity_id": "sensor.htp1_10_0_0_56.input", "entity_type": "sensor", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Input"}, "device_class": "custom", "options": {"custom_unit": ""}}, {"entity_id": "sensor.htp1_10_0_0_56.volume", "entity_type": "sensor", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Volume"}, "device_class": "custom", "options": {"custom_unit": "dB"}}, {"entity_id": "sensor.htp1_10_0_0_56.mute", "entity_type": "sensor", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Mute"}, "device_class": "custom", "options": {"custom_unit": ""}}, {"entity_id": "sensor.htp1_10_0_0_56.ss_trim", "entity_type": "sensor", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Seat Shaker Trim"}, "device_class": "custom", "options": {"custom_unit": ""}}, {"entity_id": "sensor.htp1_10_0_0_56.ss_mute", "entity_type": "sensor", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Seat Shaker Mute"}, "device_class": "custom", "options": {"custom_unit": ""}}, {"entity_id": "sensor.htp1_10_0_0_56.ss_preset", "entity_type": "sensor", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Seat Shaker Preset"}, "device_class": "custom", "options": {"custom_unit": ""}}, {"entity_id": "sensor.htp1_10_0_0_56.loudness", "entity_type": "sensor", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Loudness"}, "device_class": "custom", "options": {"custom_unit": ""}}, {"entity_id": "sensor.htp1_10_0_0_56.night_mode", "entity_type": "sensor", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Night Mode"}, "device_class": "custom", "options": {"custom_unit": ""}}, {"entity_id": "sensor.htp1_10_0_0_56.peq", "entity_type": "sensor", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 PEQ"}, "device_class": "custom", "options": {"custom_unit": ""}}, {"entity_id": "sensor.htp1_10_0_0_56.sound_mode", "entity_type": "sensor", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Sound Mode"}, "device_class": "custom", "options": {"custom_unit": ""}}, {"entity_id": "sensor.htp1_10_0_0_56.audio_format", "entity_type": "sensor", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Audio Format"}, "device_class": "custom", "options": {"custom_unit": ""}}, {"entity_id": "sensor.htp1_10_0_0_56.output_audio_format", "entity_type": "sensor", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Output Audio Format"}, "device_class": "custom", "options": {"custom_unit": ""}}, {"entity_id": "sensor.htp1_10_0_0_56.dirac_slot", "entity_type": "sensor", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Dirac Slot"}, "device_class": "custom", "options": {"custom_unit": ""}}, {"entity_id": "sensor.htp1_10_0_0_56.video_mode", "entity_type": "sensor", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Video Mode"}, "device_class": "custom", "options": {"custom_unit": ""}}, {"entity_id": "sensor.htp1_10_0_0_56.connection", "entity_type": "sensor", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Connection"}, "device_class": "custom", "options": {"custom_unit": ""}}, {"entity_id": "sensor.htp1_10_0_0_56.beq_active", "entity_type": "sensor", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 BEQ Filter"}, "device_class": "custom", "options": {"custom_unit": ""}}, {"entity_id": "select.htp1_10_0_0_56.input", "entity_type": "select", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Input"}}, {"entity_id": "select.htp1_10_0_0_56.calibration", "entity_type": "select", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Calibration"}}, {"entity_id": "select.htp1_10_0_0_56.surround_mode", "entity_type": "select", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Surround Mode"}}, {"entity_id": "select.htp1_10_0_0_56.ss_preset", "entity_type": "select", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Seat Shaker Preset"}}, {"entity_id": "number.htp1_10_0_0_56.seat_shaker_trim", "entity_type": "number", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Seat Shaker Trim"}, "device_class": "audio_level", "options": {"min": -24, "max": 6, "step": 1, "decimals": 0, "unit": "dB", "readable": true}}, {"entity_id": "number.htp1_10_0_0_56.seat_shaker_lfe_gain", "entity_type": "number", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Seat Shaker LFE Gain"}, "device_class": "audio_level", "options": {"min": 0, "max": 12, "step": 0.5, "decimals": 1, "unit": "dB", "readable": true}}, {"entity_id": "number.htp1_10_0_0_56.center_channel_trim", "entity_type": "number", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Center Channel Trim"}, "device_class": "audio_level", "options": {"min": -12, "max": 12, "step": 0.25, "decimals": 2, "unit": "dB", "readable": true}}, {"entity_id": "number.htp1_10_0_0_56.main_lfe_channel_trim", "entity_type": "number", "device_id": null, "features": [], "name": {"en": "Remote HTP-1 Main LFE Channel Trim"}, "device_class": "audio_level", "options": {"min": -12, "max": 12, "step": 0.25, "decimals": 2, "unit": "dB", "readable": true}}]}}
+2026-12-01 18:31:09.003246 +00:00	core	ERROR	[panasonicbluray_driver] Error sending connect event: panasonicbluray_driver session not available
+2026-12-01 18:31:09.002459 +00:00	core	ERROR	[panasonicbluray_driver] Error sending get_driver_version request: panasonicbluray_driver session not available
+2026-12-01 18:31:08.999766 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Disconnected
+2026-12-01 18:31:08.998191 +00:00	core	NOTICE	[panasonicbluray_driver] Reconnecting in 9.463s
+2026-12-01 18:31:08.997764 +00:00	core	NOTICE	[panasonicbluray_driver] Disconnected
+2026-12-01 18:31:08.991335 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:31:08,988 | DEBUG    | ucapi.api                 | [('127.0.0.1', 49358)] ->: {"kind": "req", "id": 5, "msg": "get_available_entities", "msg_data": {}}
+2026-12-01 18:31:08.987492 +00:00	core	NOTICE	[monoprice_htp1.main] Waiting for available entities with request id: 5
+2026-12-01 18:31:08.985816 +00:00	core	NOTICE	[panasonicbluray_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:08.984266 +00:00	core	NOTICE	[panasonicbluray_driver] SessionAuthenticated msg
+2026-12-01 18:31:08.983322 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Authenticated
+2026-12-01 18:31:08.982165 +00:00	core	NOTICE	[panasonicbluray_driver] Session state change: Connected
+2026-12-01 18:31:08.980309 +00:00	core	NOTICE	[panasonicbluray_driver] Connected
+2026-12-01 18:31:08.063911 +00:00	core	NOTICE	Setting rgb button backlight to: (0, 0, 0)
+2026-12-01 18:31:08.062445 +00:00	core	NOTICE	Enter idle mode: standby in 175s
+2026-12-01 18:31:08.061558 +00:00	core	NOTICE	[power] emitting power_mode_change: mode=IDLE, wakeup=false
+2026-12-01 18:31:06.541995 +00:00	core	NOTICE	[UCD3-0C69FC] Reconnecting in 4.995s
+2026-12-01 18:31:06.541563 +00:00	core	WARN	[UCD3-0C69FC] 10 consecutive connection failures: clearing resolved dock URL to trigger a fresh hostname lookup
+2026-12-01 18:31:06.540553 +00:00	core	NOTICE	[UCD3-0C69FC] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:31:06.067204 +00:00	core	NOTICE	[intg_manager_driver] Reconnecting in 9.895s
+2026-12-01 18:31:06.065636 +00:00	core	NOTICE	[intg_manager_driver] Error: WebSocket error: IO error: failed to lookup address information: Name or service not known
+2026-12-01 18:31:05.734600 +00:00	core	ERROR	[requests] Error sending connect event: requests session not available
+2026-12-01 18:31:05.733729 +00:00	core	ERROR	[requests] Error sending get_driver_version request: requests session not available
+2026-12-01 18:31:05.731346 +00:00	core	NOTICE	[requests] Session state change: Disconnected
+2026-12-01 18:31:05.728359 +00:00	core	NOTICE	[requests] Reconnecting in 9.436s
+2026-12-01 18:31:05.727645 +00:00	core	NOTICE	[requests] Disconnected
+2026-12-01 18:31:05.725578 +00:00	core	NOTICE	[requests] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:05.724536 +00:00	core	NOTICE	[requests] SessionAuthenticated msg
+2026-12-01 18:31:05.724038 +00:00	core	NOTICE	[requests] Session state change: Authenticated
+2026-12-01 18:31:05.723195 +00:00	core	NOTICE	[requests] Session state change: Connected
+2026-12-01 18:31:05.721908 +00:00	core	NOTICE	[requests] Connected
+2026-12-01 18:31:04.678566 +00:00	core	ERROR	[kodi_driver] Error sending connect event: kodi_driver session not available
+2026-12-01 18:31:04.678095 +00:00	core	ERROR	[kodi_driver] Error sending get_driver_version request: kodi_driver session not available
+2026-12-01 18:31:04.674190 +00:00	core	NOTICE	[kodi_driver] Session state change: Disconnected
+2026-12-01 18:31:04.672957 +00:00	core	NOTICE	[kodi_driver] Reconnecting in 8.981s
+2026-12-01 18:31:04.672380 +00:00	core	NOTICE	[kodi_driver] Disconnected
+2026-12-01 18:31:04.670785 +00:00	core	NOTICE	[kodi_driver] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:04.670222 +00:00	core	NOTICE	[kodi_driver] SessionAuthenticated msg
+2026-12-01 18:31:04.669929 +00:00	core	NOTICE	[kodi_driver] Session state change: Authenticated
+2026-12-01 18:31:04.668981 +00:00	core	NOTICE	[kodi_driver] Session state change: Connected
+2026-12-01 18:31:04.668091 +00:00	core	NOTICE	[kodi_driver] Connected
+2026-12-01 18:31:04.093949 +00:00	core	ERROR	[firetv] Error sending connect event: firetv session not available
+2026-12-01 18:31:04.092542 +00:00	core	ERROR	[firetv] Error sending get_driver_version request: firetv session not available
+2026-12-01 18:31:04.088929 +00:00	core	NOTICE	[firetv] Session state change: Disconnected
+2026-12-01 18:31:04.087200 +00:00	core	NOTICE	[firetv] Reconnecting in 9.857s
+2026-12-01 18:31:04.086528 +00:00	core	NOTICE	[firetv] Disconnected
+2026-12-01 18:31:04.083137 +00:00	core	NOTICE	[firetv] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:04.081908 +00:00	core	NOTICE	[firetv] SessionAuthenticated msg
+2026-12-01 18:31:04.080605 +00:00	core	NOTICE	[firetv] Session state change: Authenticated
+2026-12-01 18:31:04.078543 +00:00	core	NOTICE	[firetv] Session state change: Connected
+2026-12-01 18:31:04.077215 +00:00	core	NOTICE	[firetv] Connected
+2026-12-01 18:31:03.026175 +00:00	core	ERROR	[sonyadcp] Error sending connect event: sonyadcp session not available
+2026-12-01 18:31:03.025790 +00:00	core	ERROR	[sonyadcp] Error sending get_driver_version request: sonyadcp session not available
+2026-12-01 18:31:03.023376 +00:00	core	NOTICE	[sonyadcp] Session state change: Disconnected
+2026-12-01 18:31:03.022906 +00:00	core	NOTICE	[sonyadcp] Reconnecting in 9.541s
+2026-12-01 18:31:03.022536 +00:00	core	NOTICE	[sonyadcp] Disconnected
+2026-12-01 18:31:03.021594 +00:00	core	NOTICE	[sonyadcp] Session became active: sending subscribe_events, get_driver_version, connect
+2026-12-01 18:31:03.020625 +00:00	core	NOTICE	[sonyadcp] SessionAuthenticated msg
+2026-12-01 18:31:03.020233 +00:00	core	NOTICE	[sonyadcp] Session state change: Authenticated
