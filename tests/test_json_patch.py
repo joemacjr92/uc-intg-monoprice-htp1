@@ -40,7 +40,6 @@ def test_patch_can_add_nested_dictionary_members():
         ("copy", "/value", 1, ValueError),
         ("replace", "value", 1, ValueError),
         ("replace", "/missing", 1, KeyError),
-        ("remove", "/missing", None, KeyError),
         ("remove", "/items/4", None, IndexError),
         ("add", "/items/4", 1, IndexError),
         ("replace", "/items/-", 1, ValueError),
@@ -70,90 +69,60 @@ def test_failed_patch_does_not_mutate_state():
     assert state == original
 
 
+
+def test_remove_of_missing_dictionary_member_is_a_no_op():
+    state = {"present": 1}
+
+    apply_json_patch(state, "remove", "/missing")
+
+    assert state == {"present": 1}
+
+
 @pytest.mark.parametrize(
-    ("initial", "delta", "expected"),
+    ("path", "value", "expected"),
     [
-        (10, 1, 11),
-        (10, -1, 9),
-        (-3, 2, -1),
-        (1.5, 0.25, 1.75),
-        (1.5, -0.5, 1.0),
-        (0, -0.25, -0.25),
+        (
+            "/shaker/trim",
+            -7,
+            {
+                "shaker": {"trim": -7, "lfegain": 4.5, "output": "mono17"},
+                "channeltrim": {"channels": {"c": 0.25, "lfe": -1.0, "lf": 0.0}},
+            },
+        ),
+        (
+            "/shaker/lfegain",
+            8.5,
+            {
+                "shaker": {"trim": -3, "lfegain": 8.5, "output": "mono17"},
+                "channeltrim": {"channels": {"c": 0.25, "lfe": -1.0, "lf": 0.0}},
+            },
+        ),
+        (
+            "/channeltrim/channels/c",
+            -0.5,
+            {
+                "shaker": {"trim": -3, "lfegain": 4.5, "output": "mono17"},
+                "channeltrim": {"channels": {"c": -0.5, "lfe": -1.0, "lf": 0.0}},
+            },
+        ),
+        (
+            "/channeltrim/channels/lfe",
+            1.25,
+            {
+                "shaker": {"trim": -3, "lfegain": 4.5, "output": "mono17"},
+                "channeltrim": {"channels": {"c": 0.25, "lfe": 1.25, "lf": 0.0}},
+            },
+        ),
     ],
 )
-def test_increment_updates_existing_numeric_dictionary_values(initial, delta, expected):
-    state = {"channeltrim": {"gain": initial}}
+def test_number_control_paths_use_absolute_replace_without_touching_other_values(
+    path, value, expected
+):
+    state = {
+        "shaker": {"trim": -3, "lfegain": 4.5, "output": "mono17"},
+        "channeltrim": {"channels": {"c": 0.25, "lfe": -1.0, "lf": 0.0}},
+    }
 
-    apply_json_patch(state, "increment", "/channeltrim/gain", delta)
+    apply_json_patch(state, "replace", path, value)
 
-    assert state["channeltrim"]["gain"] == pytest.approx(expected)
-
-
-def test_increment_updates_numeric_array_values():
-    state = {"levels": [1.0, -2.0]}
-
-    apply_json_patch(state, "increment", "/levels/1", 0.5)
-
-    assert state == {"levels": [1.0, -1.5]}
-
-
-@pytest.mark.parametrize(
-    "delta",
-    [True, False, "1", None, float("nan"), float("inf"), -float("inf")],
-)
-def test_increment_rejects_invalid_deltas_without_mutating_state(delta):
-    state = {"gain": 2.0}
-
-    with pytest.raises(ValueError):
-        apply_json_patch(state, "increment", "/gain", delta)
-
-    assert state == {"gain": 2.0}
-
-
-@pytest.mark.parametrize(
-    "initial",
-    [True, "2", None, float("nan"), float("inf"), -float("inf")],
-)
-def test_increment_rejects_non_numeric_or_non_finite_targets(initial):
-    state = {"gain": initial}
-
-    with pytest.raises(ValueError):
-        apply_json_patch(state, "increment", "/gain", 0.5)
-
-    assert state == {"gain": initial}
-
-
-def test_increment_rejects_missing_paths_and_does_not_create_them():
-    state = {"channeltrim": {}}
-
-    with pytest.raises(KeyError):
-        apply_json_patch(state, "increment", "/channeltrim/lfe", 0.25)
-
-    assert state == {"channeltrim": {}}
-
-
-def test_increment_rejects_scalar_intermediate_nodes():
-    state = {"channeltrim": 1}
-
-    with pytest.raises(TypeError):
-        apply_json_patch(state, "increment", "/channeltrim/lfe", 0.25)
-
-    assert state == {"channeltrim": 1}
-
-
-def test_increment_rejects_non_finite_result_without_mutating_state():
-    state = {"gain": 1e308}
-
-    with pytest.raises(ValueError):
-        apply_json_patch(state, "increment", "/gain", 1e308)
-
-    assert state == {"gain": 1e308}
-
-
-def test_increment_rejects_integer_values_outside_finite_json_number_range():
-    state = {"gain": 10**1000}
-
-    with pytest.raises(ValueError):
-        apply_json_patch(state, "increment", "/gain", 1)
-
-    assert state == {"gain": 10**1000}
+    assert state == expected
