@@ -40,7 +40,7 @@ class FakeDevice:
 
 
 def make_number(device):
-    return HTP1Number(
+    entity = HTP1Number(
         "number.test.seat_shaker_trim",
         "Test Seat Shaker Trim",
         device,
@@ -50,6 +50,9 @@ def make_number(device):
         1,
         0,
     )
+    # Framework API wiring is supplied by the driver in production.
+    entity.update = lambda *_args, **_kwargs: None
+    return entity
 
 
 @pytest.mark.asyncio
