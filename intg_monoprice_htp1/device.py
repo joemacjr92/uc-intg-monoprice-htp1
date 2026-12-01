@@ -1301,7 +1301,8 @@ class HTP1Device(WebSocketDevice):
             return False
         step_multiple = increment / spec["step"]
         valid_step = (
-            math.isclose(
+            step_multiple >= 1
+            and math.isclose(
                 step_multiple, round(step_multiple), rel_tol=0, abs_tol=1e-8
             )
             if _is_finite_number(step_multiple)
