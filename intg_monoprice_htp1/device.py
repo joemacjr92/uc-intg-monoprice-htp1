@@ -1214,6 +1214,38 @@ class HTP1Device(WebSocketDevice):
         value = self._json_pointer_value(self._state, spec["path"])
         return value if _is_finite_number(value) else None
 
+    async def _write_number_value_locked(
+        self, control: str, spec: dict[str, Any], value: int | float
+    ) -> bool:
+        """Write a validated Number target while the transaction lock is held."""
+        path = spec["path"]
+        current = self._json_pointer_value(self._state, path)
+        if not _is_finite_number(current):
+            _LOG.warning(
+                "[%s] Cannot set %s without a valid live MSO value", self.log_id, control
+            )
+            return False
+
+        if spec["requires_shaker_output"]:
+            shaker = _as_dict(self._state.get("shaker"))
+            output = shaker.get("output")
+            if (
+                not isinstance(output, str)
+                or output.strip().lower() not in ACTIVE_SEAT_SHAKER_OUTPUTS
+            ):
+                _LOG.warning(
+                    "[%s] Rejecting %s write while seat shaker output is off or unknown",
+                    self.log_id,
+                    control,
+                )
+                return False
+
+        _LOG.info("[%s] Setting %s to %s dB", self.log_id, control, value)
+        return await self._execute_transaction_locked(
+            [{"op": "replace", "path": path, "value": value}],
+            refresh_after_update=False,
+        )
+
     async def set_number_value(self, control: str, value: int | float) -> bool:
         """Set an absolute Number value using live state and out-of-band confirmation."""
         spec = NUMBER_CONTROL_SPECS.get(control)
@@ -1224,10 +1256,14 @@ class HTP1Device(WebSocketDevice):
         maximum = spec["max"]
         step = spec["step"]
         if not minimum <= value <= maximum:
-            _LOG.warning("[%s] Rejecting out-of-range %s value: %r", self.log_id, control, value)
+            _LOG.warning(
+                "[%s] Rejecting out-of-range %s value: %r", self.log_id, control, value
+            )
             return False
         step_position = (value - minimum) / step
-        if not math.isclose(step_position, round(step_position), rel_tol=0, abs_tol=1e-8):
+        if not math.isclose(
+            step_position, round(step_position), rel_tol=0, abs_tol=1e-8
+        ):
             _LOG.warning("[%s] Rejecting off-step %s value: %r", self.log_id, control, value)
             return False
 
@@ -1238,25 +1274,78 @@ class HTP1Device(WebSocketDevice):
                 return False
             if not isinstance(self._state, dict):
                 return False
+            return await self._write_number_value_locked(control, spec, value)
 
-            path = spec["path"]
-            current = self._json_pointer_value(self._state, path)
-            if not _is_finite_number(current):
-                _LOG.warning("[%s] Cannot set %s without a valid live MSO value", self.log_id, control)
+    async def adjust_number_value(
+        self, control: str, direction: int, step: int | float | None = None
+    ) -> bool:
+        """Increment or decrement a Number using its latest cached live MSO value."""
+        spec = NUMBER_CONTROL_SPECS.get(control)
+        if (
+            spec is None
+            or isinstance(direction, bool)
+            or direction not in (-1, 1)
+        ):
+            return False
+
+        increment = spec["step"] if step is None else step
+        if not _is_finite_number(increment) or increment <= 0:
+            return False
+        step_multiple = increment / spec["step"]
+        if not math.isclose(
+            step_multiple, round(step_multiple), rel_tol=0, abs_tol=1e-8
+        ):
+            _LOG.warning(
+                "[%s] Rejecting incompatible %s adjustment step: %r",
+                self.log_id,
+                control,
+                increment,
+            )
+            return False
+
+        if self._dirac_commands_blocked():
+            return False
+        async with self._transaction_lock:
+            if self._dirac_commands_blocked() or not self.is_connected:
+                return False
+            if not isinstance(self._state, dict):
                 return False
 
-            if spec["requires_shaker_output"]:
-                shaker = _as_dict(self._state.get("shaker"))
-                output = shaker.get("output")
-                if not isinstance(output, str) or output.strip().lower() not in ACTIVE_SEAT_SHAKER_OUTPUTS:
-                    _LOG.warning("[%s] Rejecting %s write while seat shaker output is off or unknown", self.log_id, control)
-                    return False
+            current = self._json_pointer_value(self._state, spec["path"])
+            if not _is_finite_number(current):
+                _LOG.warning(
+                    "[%s] Cannot adjust %s without a valid live MSO value",
+                    self.log_id,
+                    control,
+                )
+                return False
 
-            _LOG.info("[%s] Setting %s to %s dB", self.log_id, control, value)
-            return await self._execute_transaction_locked(
-                [{"op": "replace", "path": path, "value": value}],
-                refresh_after_update=False,
+            minimum = spec["min"]
+            maximum = spec["max"]
+            base_step = spec["step"]
+            current_position = (current - minimum) / base_step
+            if (
+                not minimum <= current <= maximum
+                or not math.isclose(
+                    current_position, round(current_position), rel_tol=0, abs_tol=1e-8
+                )
+            ):
+                _LOG.warning(
+                    "[%s] Cannot adjust %s from invalid or off-step live value: %r",
+                    self.log_id,
+                    control,
+                    current,
+                )
+                return False
+
+            target = min(maximum, max(minimum, current + direction * increment))
+            target = round(
+                minimum + round((target - minimum) / base_step) * base_step, 10
             )
+            if math.isclose(target, current, rel_tol=0, abs_tol=1e-10):
+                return True
+
+            return await self._write_number_value_locked(control, spec, target)
 
     async def set_ss_trim(self, trim: int) -> bool:
         if (
