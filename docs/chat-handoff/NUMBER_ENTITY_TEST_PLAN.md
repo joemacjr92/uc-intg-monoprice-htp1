@@ -4,7 +4,7 @@
 **Test-only branch:** `tests-and-docs`  
 **Status:** Test cases defined; runtime tests not yet executed.
 
-This branch intentionally keeps test and handoff material separate from implementation branches. Its integration source is older than `dev-number-entities` and does not contain `number.py` or `HTP1Device.set_number_value()`. The tests added here therefore cover the shared JSON-patch behavior. The implementation-specific cases below are acceptance criteria for the next test pass against the feature source; they must not be represented as already tested.
+This branch intentionally keeps test and handoff material separate from implementation branches. Its integration source is older than `dev-number-entities` and does not contain `number.py` or `HTP1Device.set_number_value()`. The JSON-patch tests run against the source on this branch. Two additional test modules now define the Number entity and device-write cases; they use module-level skips because the implementation is intentionally absent here. Those tests become active when run with the matching feature source and pinned dependencies. They have not yet been executed.
 
 ## Controls and expected metadata
 
@@ -60,6 +60,8 @@ Invalid commands must not send `changemso`.
 ## Branch and validation rules
 
 - Keep this file and all tests on `tests-and-docs`.
+- `tests/test_number_entities.py` covers live-value synchronization, the device UPDATE subscription, unavailable state, command validation, and unsupported increment/decrement commands.
+- `tests/test_number_device.py` covers exact replace paths, range/step checks, output gating, Dirac/disconnect protection, and transaction confirmation/read fallback. It skips on this branch because the matching device implementation is not present.
 - Do not merge `tests-and-docs` into `main`, `feature-validation`, or an upstream branch.
 - The implementation-specific tests require a test environment containing the matching `dev-number-entities` source and the pinned `ucapi==0.8.0` / `ucapi-framework==1.10.0` dependencies. Do not copy implementation code into this branch merely to make the tests runnable.
 - No CI workflows or remote builds are part of this test-preparation pass.
