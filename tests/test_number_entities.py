@@ -70,10 +70,10 @@ async def test_number_subscriber_publishes_out_of_band_device_updates():
     entity = make_number(device)
 
     device.value = -4
-    await entity.sync_state()
+    assert len(device.events.listeners) == 1
+    await device.events.listeners[0]()
 
     assert entity.attributes[Attributes.VALUE] == -4
-    assert len(device.events.listeners) == 1
 
 
 @pytest.mark.asyncio
