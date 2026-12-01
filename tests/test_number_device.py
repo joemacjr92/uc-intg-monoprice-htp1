@@ -102,7 +102,7 @@ async def test_invalid_number_target_is_rejected_before_transaction(control, val
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("output", ["off", None, "", 1, "unknown-output", "mono18"])
+@pytest.mark.parametrize("output", ["off", " OFF ", None, "", 1, "unknown-output", "mono0", "mono18"])
 async def test_seat_shaker_number_write_fails_closed_when_output_is_not_active(output):
     device = make_device()
     device._state["shaker"]["output"] = output
@@ -111,6 +111,35 @@ async def test_seat_shaker_number_write_fails_closed_when_output_is_not_active(o
 
     assert await device.set_number_value("seat_shaker_trim", -4) is False
     assert await device.set_number_value("seat_shaker_lfe_gain", 5) is False
+    execute.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("output", ["mono1", "mono8", "mono16", "mono17"])
+async def test_seat_shaker_number_writes_allow_any_valid_mono_output(output):
+    device = make_device()
+    device._state["shaker"]["output"] = output
+    execute = AsyncMock(return_value=True)
+    device._execute_transaction_locked = execute
+
+    assert await device.set_number_value("seat_shaker_trim", -4) is True
+    assert await device.set_number_value("seat_shaker_lfe_gain", 5) is True
+    assert execute.await_count == 2
+
+
+@pytest.mark.asyncio
+async def test_captured_off_fixture_blocks_seat_shaker_number_writes():
+    from pathlib import Path
+
+    fixture = Path(__file__).parent / "fixtures" / "htp1_seat_shaker_output_off_mso.json"
+    state = json.loads(fixture.read_text(encoding="utf-8"))
+    device = make_device(state)
+    execute = AsyncMock(return_value=True)
+    device._execute_transaction_locked = execute
+
+    assert state["shaker"]["output"] == "off"
+    assert await device.set_number_value("seat_shaker_trim", -4) is False
+    assert await device.adjust_number_value("seat_shaker_lfe_gain", 1) is False
     execute.assert_not_awaited()
 
 
@@ -330,7 +359,7 @@ async def test_number_adjustment_rejects_invalid_current_value():
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("output", ["off", None, "unknown-output"])
+@pytest.mark.parametrize("output", ["off", " OFF ", None, "", "unknown-output", "mono0", "mono18"])
 async def test_seat_shaker_adjustment_fails_closed_when_output_is_not_active(output):
     device = make_device()
     device._state["shaker"]["output"] = output
@@ -340,6 +369,19 @@ async def test_seat_shaker_adjustment_fails_closed_when_output_is_not_active(out
     assert await device.adjust_number_value("seat_shaker_trim", 1) is False
     assert await device.adjust_number_value("seat_shaker_lfe_gain", 1) is False
     execute.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("output", ["mono1", "mono8", "mono16", "mono17"])
+async def test_seat_shaker_adjustments_allow_any_valid_mono_output(output):
+    device = make_device()
+    device._state["shaker"]["output"] = output
+    execute = AsyncMock(return_value=True)
+    device._execute_transaction_locked = execute
+
+    assert await device.adjust_number_value("seat_shaker_trim", 1) is True
+    assert await device.adjust_number_value("seat_shaker_lfe_gain", 1) is True
+    assert execute.await_count == 2
 
 
 @pytest.mark.asyncio
