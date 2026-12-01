@@ -96,7 +96,8 @@ class HTP1Number(NumberEntity):
                     return StatusCodes.BAD_REQUEST
                 step_multiple = step / self._step
                 valid_step = (
-                    math.isclose(
+                    step_multiple >= 1
+                    and math.isclose(
                         step_multiple,
                         round(step_multiple),
                         rel_tol=0,
