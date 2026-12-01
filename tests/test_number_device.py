@@ -303,6 +303,7 @@ async def test_number_adjustment_clamps_to_minimum_and_avoids_redundant_write():
         ("center_channel_trim", 1, 0),
         ("center_channel_trim", 1, -0.25),
         ("center_channel_trim", 1, 0.1),
+        ("center_channel_trim", 1, 1e-9),
         ("center_channel_trim", 1, True),
         ("center_channel_trim", 1, float("nan")),
         ("center_channel_trim", 1, float("inf")),
