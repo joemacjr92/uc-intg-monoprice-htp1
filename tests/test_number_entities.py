@@ -30,12 +30,17 @@ class FakeDevice:
         self.log_id = "test"
         self.value = value
         self.write_calls = []
+        self.adjust_calls = []
 
     def get_number_value(self, _control):
         return self.value
 
     async def set_number_value(self, control, value):
         self.write_calls.append((control, value))
+        return True
+
+    async def adjust_number_value(self, control, direction, step=None):
+        self.adjust_calls.append((control, direction, step))
         return True
 
 
@@ -132,13 +137,68 @@ async def test_invalid_set_value_is_rejected_without_device_write(value):
 
 
 @pytest.mark.asyncio
-async def test_increment_and_decrement_commands_are_not_supported():
+@pytest.mark.parametrize(
+    ("command", "direction"),
+    [(Commands.INCREMENT, 1), (Commands.DECREMENT, -1)],
+)
+async def test_increment_and_decrement_delegate_to_device(command, direction):
+    device = FakeDevice()
+    entity = make_number(device)
+
+    result = await entity._handle_command(entity, command, {})
+
+    assert result == StatusCodes.OK
+    assert device.adjust_calls == [("seat_shaker_trim", direction, None)]
+    assert device.write_calls == []
+
+
+@pytest.mark.asyncio
+async def test_increment_and_decrement_accept_valid_step_override():
     device = FakeDevice()
     entity = make_number(device)
 
     result = await entity._handle_command(
-        entity, Commands.INCREMENT, {}
+        entity, Commands.INCREMENT, {"step": 2}
     )
 
-    assert result == StatusCodes.NOT_IMPLEMENTED
-    assert device.write_calls == []
+    assert result == StatusCodes.OK
+    assert device.adjust_calls == [("seat_shaker_trim", 1, 2)]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "params",
+    [
+        {"step": 0},
+        {"step": -1},
+        {"step": 0.5},
+        {"step": True},
+        {"step": "1"},
+        {"step": None, "unexpected": True},  # None means use the configured step.
+    ],
+)
+async def test_increment_rejects_invalid_step_overrides(params):
+    device = FakeDevice()
+    entity = make_number(device)
+
+    result = await entity._handle_command(
+        entity, Commands.INCREMENT, params
+    )
+
+    if params == {"step": None, "unexpected": True}:
+        assert result == StatusCodes.OK
+        assert device.adjust_calls == [("seat_shaker_trim", 1, None)]
+    else:
+        assert result == StatusCodes.BAD_REQUEST
+        assert device.adjust_calls == []
+
+
+@pytest.mark.asyncio
+async def test_increment_rejects_non_dictionary_params():
+    device = FakeDevice()
+
+    result = await make_number(device)._handle_command(
+        None, Commands.INCREMENT, ["invalid"]
+    )
+
+    assert result == StatusCodes.BAD_REQUEST
