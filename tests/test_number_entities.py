@@ -174,7 +174,6 @@ async def test_increment_and_decrement_accept_valid_step_override():
         {"step": 0.5},
         {"step": True},
         {"step": "1"},
-        {"step": None, "unexpected": True},  # None means use the configured step.
     ],
 )
 async def test_increment_rejects_invalid_step_overrides(params):
@@ -185,12 +184,8 @@ async def test_increment_rejects_invalid_step_overrides(params):
         entity, Commands.INCREMENT, params
     )
 
-    if params == {"step": None, "unexpected": True}:
-        assert result == StatusCodes.OK
-        assert device.adjust_calls == [("seat_shaker_trim", 1, None)]
-    else:
-        assert result == StatusCodes.BAD_REQUEST
-        assert device.adjust_calls == []
+    assert result == StatusCodes.BAD_REQUEST
+    assert device.adjust_calls == []
 
 
 @pytest.mark.asyncio
@@ -202,3 +197,16 @@ async def test_increment_rejects_non_dictionary_params():
     )
 
     assert result == StatusCodes.BAD_REQUEST
+
+
+@pytest.mark.asyncio
+async def test_increment_accepts_explicit_none_as_default_step():
+    device = FakeDevice()
+    entity = make_number(device)
+
+    result = await entity._handle_command(
+        entity, Commands.INCREMENT, {"step": None}
+    )
+
+    assert result == StatusCodes.OK
+    assert device.adjust_calls == [("seat_shaker_trim", 1, None)]
