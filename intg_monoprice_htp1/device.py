@@ -1300,7 +1300,7 @@ class HTP1Device(WebSocketDevice):
         if not _is_finite_number(increment) or increment <= 0:
             return False
         step_multiple = increment / spec["step"]
-        if not math.isclose(
+        if not _is_finite_number(step_multiple) or not math.isclose(
             step_multiple, round(step_multiple), rel_tol=0, abs_tol=1e-8
         ):
             _LOG.warning(
