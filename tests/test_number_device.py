@@ -19,11 +19,10 @@ if not hasattr(device_module.HTP1Device, "set_number_value"):
     )
 
 HTP1Device = device_module.HTP1Device
-NUMBER_CONTROL_SPECS = device_module.NUMBER_CONTROL_SPECS
 apply_json_patch = device_module.apply_json_patch
 
 
-class TestableHTP1Device(HTP1Device):
+class _TestableHTP1Device(HTP1Device):
     @property
     def is_connected(self):
         return self.connected
@@ -33,7 +32,7 @@ class TestableHTP1Device(HTP1Device):
 
 
 def make_device(state=None, *, connected=True, dirac_blocked=False):
-    device = TestableHTP1Device.__new__(TestableHTP1Device)
+    device = _TestableHTP1Device.__new__(_TestableHTP1Device)
     device.connected = connected
     device.dirac_blocked = dirac_blocked
     device.log_id = "test"
