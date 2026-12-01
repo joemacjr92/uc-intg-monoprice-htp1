@@ -349,3 +349,15 @@ async def test_number_adjustment_rejects_dirac_and_disconnected_states():
 
         assert await device.adjust_number_value("center_channel_trim", 1) is False
         execute.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_boundary_adjustment_still_enforces_seat_shaker_output_gate():
+    device = make_device()
+    device._state["shaker"]["output"] = "off"
+    device._state["shaker"]["trim"] = -24
+    execute = AsyncMock(return_value=True)
+    device._execute_transaction_locked = execute
+
+    assert await device.adjust_number_value("seat_shaker_trim", -1) is False
+    execute.assert_not_awaited()
