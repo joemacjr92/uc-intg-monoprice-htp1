@@ -69,6 +69,37 @@ _DIRAC_LIFECYCLE_TRANSITIONS = {
 SEAT_SHAKER_TRIM_MIN = -24
 SEAT_SHAKER_TRIM_MAX = 6
 
+NUMBER_CONTROL_SPECS = {
+    "seat_shaker_trim": {
+        "path": "/shaker/trim",
+        "min": -24,
+        "max": 6,
+        "step": 1,
+        "requires_shaker_output": True,
+    },
+    "seat_shaker_lfe_gain": {
+        "path": "/shaker/lfegain",
+        "min": 0,
+        "max": 12,
+        "step": 0.5,
+        "requires_shaker_output": True,
+    },
+    "center_channel_trim": {
+        "path": "/channeltrim/channels/c",
+        "min": -12,
+        "max": 12,
+        "step": 0.25,
+        "requires_shaker_output": False,
+    },
+    "main_lfe_channel_trim": {
+        "path": "/channeltrim/channels/lfe",
+        "min": -12,
+        "max": 12,
+        "step": 0.25,
+        "requires_shaker_output": False,
+    },
+}
+
 
 def _as_dict(value: Any) -> dict:
     """Return a nested state object only when it has the expected shape."""
@@ -740,6 +771,7 @@ class HTP1Device(WebSocketDevice):
         operations: list[dict[str, Any]],
         *,
         allow_during_dirac: bool = False,
+        refresh_after_update: bool = True,
     ) -> bool:
         """Write, await live convergence, then confirm one receiver snapshot."""
         if not operations:
@@ -778,8 +810,14 @@ class HTP1Device(WebSocketDevice):
                 self._transaction_error,
             )
             return False
-        if not await self._refresh_state_locked():
-            return False
+        # Number controls can trust a matching out-of-band patch as confirmation.
+        # Keep the full getmso fallback when no matching update arrived.
+        if not (
+            not refresh_after_update
+            and self._transaction_matches_state(expected_state, operations)
+        ):
+            if not await self._refresh_state_locked():
+                return False
         if self._transaction_error:
             _LOG.warning(
                 "[%s] Receiver rejected state transaction: %s",
@@ -1166,6 +1204,58 @@ class HTP1Device(WebSocketDevice):
             {"op": "replace", "path": "/shaker/mute", "value": status}
         ])
     
+    def get_number_value(self, control: str) -> int | float | None:
+        """Return a Number control's live MSO value without preset fallbacks."""
+        spec = NUMBER_CONTROL_SPECS.get(control)
+        if spec is None or not isinstance(self._state, dict):
+            return None
+        value = self._json_pointer_value(self._state, spec["path"])
+        return value if _is_finite_number(value) else None
+
+    async def set_number_value(self, control: str, value: int | float) -> bool:
+        """Set an absolute Number value using live state and out-of-band confirmation."""
+        spec = NUMBER_CONTROL_SPECS.get(control)
+        if spec is None or not _is_finite_number(value):
+            return False
+
+        minimum = spec["min"]
+        maximum = spec["max"]
+        step = spec["step"]
+        if not minimum <= value <= maximum:
+            _LOG.warning("[%s] Rejecting out-of-range %s value: %r", self.log_id, control, value)
+            return False
+        step_position = (value - minimum) / step
+        if not math.isclose(step_position, round(step_position), rel_tol=0, abs_tol=1e-8):
+            _LOG.warning("[%s] Rejecting off-step %s value: %r", self.log_id, control, value)
+            return False
+
+        if self._dirac_commands_blocked():
+            return False
+        async with self._transaction_lock:
+            if self._dirac_commands_blocked() or not self.is_connected:
+                return False
+            if not isinstance(self._state, dict):
+                return False
+
+            path = spec["path"]
+            current = self._json_pointer_value(self._state, path)
+            if not _is_finite_number(current):
+                _LOG.warning("[%s] Cannot set %s without a valid live MSO value", self.log_id, control)
+                return False
+
+            if spec["requires_shaker_output"]:
+                shaker = _as_dict(self._state.get("shaker"))
+                output = shaker.get("output")
+                if output is not True and output != "on":
+                    _LOG.warning("[%s] Rejecting %s write while seat shaker output is off or unknown", self.log_id, control)
+                    return False
+
+            _LOG.info("[%s] Setting %s to %s dB", self.log_id, control, value)
+            return await self._execute_transaction_locked(
+                [{"op": "replace", "path": path, "value": value}],
+                refresh_after_update=False,
+            )
+
     async def set_ss_trim(self, trim: int) -> bool:
         if (
             isinstance(trim, bool)
