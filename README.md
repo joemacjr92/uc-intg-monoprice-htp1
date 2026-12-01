@@ -95,6 +95,19 @@ The **Dirac Slot** sensor reports the receiver's confirmed Dirac state and also 
 
 The HTP-1 can report the requested slot index before its DSP has finished applying that calibration. During this interval, the sensor displays **Loading <target>** rather than presenting the requested slot as already active. After the change completes, the integration reads the receiver's state and displays the confirmed result. If the change fails, the sensor displays **Not applied: <reason>**—it does not continue to show the previous calibration name. The integration retains the last confirmed calibration internally, so the failed target is not treated as active. Common reasons include **standby**, **busy**, and **timeout**; other failures display the available error text.
 
+### Number entities
+
+The integration provides Number entities for adjusting these live HTP-1 settings:
+
+| Number control | Range | Step |
+|---|---:|---:|
+| Seat Shaker Trim | -24 to +6 dB | 1 dB |
+| Seat Shaker LFE Gain | 0 to +12 dB | 0.5 dB |
+| Center Channel Trim | -12 to +12 dB | 0.25 dB |
+| Main LFE Channel Trim | -12 to +12 dB | 0.25 dB |
+
+These controls reflect the receiver's current values and stay synchronized when settings are changed on the HTP-1. Adjustments change the current settings; they do not modify saved presets. Seat Shaker adjustments are accepted only when the integration confirms that a supported Seat Shaker output is active.
+
 ## Requirements and network access
 
 - An Unfolded Circle Remote 2 or Remote 3.
@@ -168,7 +181,7 @@ The Docker host must be able to reach the HTP-1 and access the internet for the 
 5. Enter a device name, the HTP-1's IP address, and its HTTP / WebSocket port. The port defaults to **80**; change it if your HTP-1 is configured to use a different port.
 6. The integration checks the connection using the supplied address and port before saving the configuration. If the check fails, confirm the address, port, network access, and that the HTP-1 is powered on, then try again.
 
-After setup, the integration creates a media player, a Remote entity, select entities, and sensor entities for the receiver.
+After setup, the integration creates a media player, a Remote entity, select entities, sensor entities, and Number entities for the receiver.
 
 ## Using the integration
 
