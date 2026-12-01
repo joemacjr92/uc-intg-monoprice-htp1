@@ -1214,6 +1214,24 @@ class HTP1Device(WebSocketDevice):
         value = self._json_pointer_value(self._state, spec["path"])
         return value if _is_finite_number(value) else None
 
+    def _number_output_is_active(self, control: str, spec: dict[str, Any]) -> bool:
+        """Fail closed unless a seat-shaker control has a confirmed active output."""
+        if not spec["requires_shaker_output"]:
+            return True
+        shaker = _as_dict(self._state.get("shaker"))
+        output = shaker.get("output")
+        if (
+            not isinstance(output, str)
+            or output.strip().lower() not in ACTIVE_SEAT_SHAKER_OUTPUTS
+        ):
+            _LOG.warning(
+                "[%s] Rejecting %s write while seat shaker output is off or unknown",
+                self.log_id,
+                control,
+            )
+            return False
+        return True
+
     async def _write_number_value_locked(
         self, control: str, spec: dict[str, Any], value: int | float
     ) -> bool:
@@ -1226,19 +1244,8 @@ class HTP1Device(WebSocketDevice):
             )
             return False
 
-        if spec["requires_shaker_output"]:
-            shaker = _as_dict(self._state.get("shaker"))
-            output = shaker.get("output")
-            if (
-                not isinstance(output, str)
-                or output.strip().lower() not in ACTIVE_SEAT_SHAKER_OUTPUTS
-            ):
-                _LOG.warning(
-                    "[%s] Rejecting %s write while seat shaker output is off or unknown",
-                    self.log_id,
-                    control,
-                )
-                return False
+        if not self._number_output_is_active(control, spec):
+            return False
 
         _LOG.info("[%s] Setting %s to %s dB", self.log_id, control, value)
         return await self._execute_transaction_locked(
@@ -1284,6 +1291,7 @@ class HTP1Device(WebSocketDevice):
         if (
             spec is None
             or isinstance(direction, bool)
+            or not isinstance(direction, int)
             or direction not in (-1, 1)
         ):
             return False
@@ -1336,6 +1344,9 @@ class HTP1Device(WebSocketDevice):
                     control,
                     current,
                 )
+                return False
+
+            if not self._number_output_is_active(control, spec):
                 return False
 
             target = min(maximum, max(minimum, current + direction * increment))
