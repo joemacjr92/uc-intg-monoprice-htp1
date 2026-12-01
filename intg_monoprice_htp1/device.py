@@ -68,8 +68,9 @@ _DIRAC_LIFECYCLE_TRANSITIONS = {
 }
 SEAT_SHAKER_TRIM_MIN = -24
 SEAT_SHAKER_TRIM_MAX = 6
-# Only this active output is confirmed by the saved HTP-1 state evidence.
-ACTIVE_SEAT_SHAKER_OUTPUTS = frozenset({"mono17"})
+# The HTP-1 has 16 XLR outputs plus the Mix Out. MSO identifies these
+# selectable outputs as mono1 through mono17; any of them can carry the shaker.
+VALID_SEAT_SHAKER_OUTPUTS = frozenset(f"mono{index}" for index in range(1, 18))
 
 NUMBER_CONTROL_SPECS = {
     "seat_shaker_trim": {
@@ -1215,19 +1216,18 @@ class HTP1Device(WebSocketDevice):
         return value if _is_finite_number(value) else None
 
     def _number_output_is_active(self, control: str, spec: dict[str, Any]) -> bool:
-        """Fail closed unless a seat-shaker control has a confirmed active output."""
+        """Allow shaker writes only when MSO reports a valid, non-off output."""
         if not spec["requires_shaker_output"]:
             return True
         shaker = _as_dict(self._state.get("shaker"))
         output = shaker.get("output")
-        if (
-            not isinstance(output, str)
-            or output.strip().lower() not in ACTIVE_SEAT_SHAKER_OUTPUTS
-        ):
+        normalized_output = output.strip().lower() if isinstance(output, str) else ""
+        if normalized_output not in VALID_SEAT_SHAKER_OUTPUTS:
             _LOG.warning(
-                "[%s] Rejecting %s write while seat shaker output is off or unknown",
+                "[%s] Rejecting %s write while seat shaker output is off or invalid: %r",
                 self.log_id,
                 control,
+                output,
             )
             return False
         return True
