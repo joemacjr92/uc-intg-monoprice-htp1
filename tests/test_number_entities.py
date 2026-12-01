@@ -174,7 +174,6 @@ async def test_increment_and_decrement_accept_valid_step_override():
         {"step": 0.5},
         {"step": True},
         {"step": "1"},
-        {"step": 1e308},
     ],
 )
 async def test_increment_rejects_invalid_step_overrides(params):
@@ -211,3 +210,16 @@ async def test_increment_accepts_explicit_none_as_default_step():
 
     assert result == StatusCodes.OK
     assert device.adjust_calls == [("seat_shaker_trim", 1, None)]
+
+
+@pytest.mark.asyncio
+async def test_increment_accepts_large_finite_step_override_for_device_clamping():
+    device = FakeDevice()
+    entity = make_number(device)
+
+    result = await entity._handle_command(
+        entity, Commands.INCREMENT, {"step": 1e308}
+    )
+
+    assert result == StatusCodes.OK
+    assert device.adjust_calls == [("seat_shaker_trim", 1, 1e308)]
