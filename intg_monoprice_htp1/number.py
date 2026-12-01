@@ -23,6 +23,16 @@ if TYPE_CHECKING:
 _LOG = logging.getLogger(__name__)
 
 
+def _is_finite_number(value: Any) -> bool:
+    """Validate numeric command values without accepting booleans or overflow."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
 class HTP1Number(NumberEntity):
     """Generic HTP-1 Number entity using the sensor/select subscribe pattern."""
 
@@ -84,7 +94,7 @@ class HTP1Number(NumberEntity):
         if (
             isinstance(value, bool)
             or not isinstance(value, (int, float))
-            or not math.isfinite(value)
+            or not _is_finite_number(value)
             or not self._minimum <= value <= self._maximum
         ):
             return StatusCodes.BAD_REQUEST
