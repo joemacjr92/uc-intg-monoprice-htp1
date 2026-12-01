@@ -306,6 +306,7 @@ async def test_number_adjustment_clamps_to_minimum_and_avoids_redundant_write():
         ("center_channel_trim", 1, True),
         ("center_channel_trim", 1, float("nan")),
         ("center_channel_trim", 1, float("inf")),
+        ("center_channel_trim", 1, 1e308),
     ],
 )
 async def test_invalid_number_adjustment_is_rejected(control, direction, step):
