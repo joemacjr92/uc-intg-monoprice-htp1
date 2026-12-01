@@ -1,5 +1,3 @@
-import math
-
 import pytest
 
 from intg_monoprice_htp1.device import apply_json_patch
