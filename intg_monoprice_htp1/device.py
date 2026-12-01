@@ -68,6 +68,8 @@ _DIRAC_LIFECYCLE_TRANSITIONS = {
 }
 SEAT_SHAKER_TRIM_MIN = -24
 SEAT_SHAKER_TRIM_MAX = 6
+# Only this active output is confirmed by the saved HTP-1 state evidence.
+ACTIVE_SEAT_SHAKER_OUTPUTS = frozenset({"mono17"})
 
 NUMBER_CONTROL_SPECS = {
     "seat_shaker_trim": {
@@ -1246,7 +1248,7 @@ class HTP1Device(WebSocketDevice):
             if spec["requires_shaker_output"]:
                 shaker = _as_dict(self._state.get("shaker"))
                 output = shaker.get("output")
-                if not isinstance(output, str) or not output.strip() or output.strip().lower() == "off":
+                if not isinstance(output, str) or output.strip().lower() not in ACTIVE_SEAT_SHAKER_OUTPUTS:
                     _LOG.warning("[%s] Rejecting %s write while seat shaker output is off or unknown", self.log_id, control)
                     return False
 
