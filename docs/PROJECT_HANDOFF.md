@@ -835,7 +835,7 @@ Add QA coverage on `tests-and-docs` and run it against the selected production b
 
 - The full Output Off MSO snapshot is saved as `tests/fixtures/htp1_seat_shaker_output_off_mso.json` on `tests-and-docs`.
 - Fixture commit: `d1826ec4a832ea3ece4a1e7f5f249812a9130b14` — `test: add Seat Shaker output-off MSO fixture`.
-- That commit is the verified `tests-and-docs` branch head at the time this handoff update is being prepared. The handoff update must be committed on the same QA/docs branch.
+- The fixture commit is followed by the handoff documentation update `42a8955050faee9464c43f4da869cb876ed872a3` on `tests-and-docs`. Verify the live branch head before beginning implementation.
 - The active mute-on, live Trim change, live LFE Gain change, and preset-selection snapshots were reviewed but were not saved as fixtures.
 - No test suite or workflow was run as part of Pass 1. No production code, production branch, upstream PR, release, or deployment was changed.
 
