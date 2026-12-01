@@ -306,7 +306,6 @@ async def test_number_adjustment_clamps_to_minimum_and_avoids_redundant_write():
         ("center_channel_trim", 1, True),
         ("center_channel_trim", 1, float("nan")),
         ("center_channel_trim", 1, float("inf")),
-        ("center_channel_trim", 1, 1e308),
     ],
 )
 async def test_invalid_number_adjustment_is_rejected(control, direction, step):
@@ -362,3 +361,22 @@ async def test_boundary_adjustment_still_enforces_seat_shaker_output_gate():
 
     assert await device.adjust_number_value("seat_shaker_trim", -1) is False
     execute.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_number_adjustment_large_step_override_clamps_to_maximum():
+    device = make_device()
+    calls = []
+
+    async def execute(operations, *, refresh_after_update=True):
+        calls.append(operations)
+        return True
+
+    device._execute_transaction_locked = execute
+
+    assert await device.adjust_number_value(
+        "center_channel_trim", 1, 1e308
+    ) is True
+    assert calls == [
+        [{"op": "replace", "path": "/channeltrim/channels/c", "value": 12}]
+    ]
