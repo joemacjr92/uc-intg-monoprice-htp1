@@ -91,18 +91,27 @@ class HTP1Number(NumberEntity):
             if params is not None and not isinstance(params, dict):
                 return StatusCodes.BAD_REQUEST
             step = params.get("step") if isinstance(params, dict) else None
-            if step is not None and (
-                not _is_finite_number(step)
-                or step <= 0
-                or not _is_finite_number(step / self._step)
-                or not math.isclose(
-                    step / self._step,
-                    round(step / self._step),
-                    rel_tol=0,
-                    abs_tol=1e-8,
+            if step is not None:
+                if not _is_finite_number(step) or step <= 0:
+                    return StatusCodes.BAD_REQUEST
+                step_multiple = step / self._step
+                valid_step = (
+                    math.isclose(
+                        step_multiple,
+                        round(step_multiple),
+                        rel_tol=0,
+                        abs_tol=1e-8,
+                    )
+                    if _is_finite_number(step_multiple)
+                    else math.isclose(
+                        math.fmod(step, self._step),
+                        0,
+                        rel_tol=0,
+                        abs_tol=1e-8,
+                    )
                 )
-            ):
-                return StatusCodes.BAD_REQUEST
+                if not valid_step:
+                    return StatusCodes.BAD_REQUEST
             if not self._device.is_connected:
                 return StatusCodes.SERVER_ERROR
             try:
