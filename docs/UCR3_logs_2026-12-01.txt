@@ -1,45 +1,29 @@
-2026-12-01 18:52:05.775709 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:52:05,775 | DEBUG    | ucapi.api                 | [('127.0.0.1', 55476)] <-: {"kind": "resp", "req_id": 5, "code": 200, "msg": "media_browse", "msg_data": {"media": {"media_id": "root", "title": "Remote HTP-1", "subtitle": null, "artist": null, "album": null, "media_class": "directory", "media_type": "root", "can_browse": true, "can_play": null, "can_search": true, "thumbnail": null, "duration": null, "items": [{"media_id": "beq_categories", "title": "BEQ Catalogue", "subtitle": "Bass EQ correction filters for movies & TV", "artist": null, "album": null, "media_class": "directory", "media_type": "beq_categories", "can_browse": true, "can_play": false, "can_search": null, "thumbnail": null, "duration": null, "items": null}]}, "pagination": {"page": 1, "limit": 1, "count": 1}}}
-2026-12-01 18:52:01.616236 +00:00	ui	INFO	qml: Test HTP-1 button mapping short press: VOLUME_DOWN -> {"cmd_id":"media_player.volume_down","entity_id":"monoprice_htp1.main.media_player.htp1_10_0_0_56","params":{}}
-2026-12-01 18:52:01.615821 +00:00	ui	INFO	qml: Test HTP-1 button mapping short press: VOLUME_UP -> {"cmd_id":"media_player.volume_up","entity_id":"monoprice_htp1.main.media_player.htp1_10_0_0_56","params":{}}
-2026-12-01 18:52:01.615375 +00:00	ui	INFO	qml: Setting up button mappings for activity: Test HTP-1
-2026-12-01 18:52:01.275971 +00:00	ui	INFO	qml: Test HTP-1 button mapping short press: VOLUME_DOWN -> {"cmd_id":"media_player.volume_down","entity_id":"monoprice_htp1.main.media_player.htp1_10_0_0_56","params":{}}
-2026-12-01 18:52:01.275822 +00:00	ui	INFO	qml: Test HTP-1 button mapping short press: VOLUME_UP -> {"cmd_id":"media_player.volume_up","entity_id":"monoprice_htp1.main.media_player.htp1_10_0_0_56","params":{}}
-2026-12-01 18:52:01.275386 +00:00	ui	INFO	qml: Setting up button mappings for activity: Test HTP-1
-2026-12-01 18:51:59.496988 +00:00	core	NOTICE	Removed standby inhibitor: activity 'Test HTP-1' (on) (max 305s)
-2026-12-01 18:51:59.496584 +00:00	core	NOTICE	[Test HTP-1] activity finished
-2026-12-01 18:51:59.496344 +00:00	core	NOTICE	Added standby inhibitor: activity 'Test HTP-1' (on) (max 305s)
-2026-12-01 18:51:59.495874 +00:00	core	NOTICE	Started activity 'Test HTP-1' (uc.main.14fe1e02-afd8-4ca7-9d84-735e1e37a0cc) with error policy 'continue_transition' and timeout of 300s
-2026-12-01 18:51:59.481814 +00:00	core	NOTICE	[uc.main.14fe1e02-afd8-4ca7-9d84-735e1e37a0cc] readiness of activity.on 'Test HTP-1' (continue_transition): ready=true steps=0 transition=0 blocked=0 aborting=0 skipped=0 omitted=0 first_blocked='-'
-2026-12-01 18:45:47.484314 +00:00	core	NOTICE	Removed standby inhibitor: activity 'Test HTP-1' (off) (max 305s)
-2026-12-01 18:45:47.483724 +00:00	core	NOTICE	[Test HTP-1] activity finished
-2026-12-01 18:45:47.483312 +00:00	core	NOTICE	Added standby inhibitor: activity 'Test HTP-1' (off) (max 305s)
-2026-12-01 18:45:47.482295 +00:00	core	NOTICE	Started activity 'Test HTP-1' (uc.main.14fe1e02-afd8-4ca7-9d84-735e1e37a0cc) with error policy 'continue_transition' and timeout of 300s
-2026-12-01 18:45:47.458443 +00:00	core	NOTICE	[uc.main.14fe1e02-afd8-4ca7-9d84-735e1e37a0cc] readiness of activity.off 'Test HTP-1' (continue_transition): ready=true steps=0 transition=0 blocked=0 aborting=0 skipped=0 omitted=0 first_blocked='-'
-2026-12-01 18:43:29.685341 +00:00	ui	INFO	qml: Test HTP-1 button mapping short press: VOLUME_DOWN -> {"cmd_id":"media_player.volume_down","entity_id":"monoprice_htp1.main.media_player.htp1_10_0_0_56","params":{}}
-2026-12-01 18:43:29.685153 +00:00	ui	INFO	qml: Test HTP-1 button mapping short press: VOLUME_UP -> {"cmd_id":"media_player.volume_up","entity_id":"monoprice_htp1.main.media_player.htp1_10_0_0_56","params":{}}
-2026-12-01 18:43:29.684713 +00:00	ui	INFO	qml: Setting up button mappings for activity: Test HTP-1
-2026-12-01 18:43:29.203109 +00:00	ui	INFO	qml: Test HTP-1 button mapping short press: VOLUME_DOWN -> {"cmd_id":"media_player.volume_down","entity_id":"monoprice_htp1.main.media_player.htp1_10_0_0_56","params":{}}
-2026-12-01 18:43:29.202686 +00:00	ui	INFO	qml: Test HTP-1 button mapping short press: VOLUME_UP -> {"cmd_id":"media_player.volume_up","entity_id":"monoprice_htp1.main.media_player.htp1_10_0_0_56","params":{}}
-2026-12-01 18:43:29.201328 +00:00	ui	INFO	qml: Setting up button mappings for activity: Test HTP-1
-2026-12-01 18:43:27.327524 +00:00	core	NOTICE	Removed standby inhibitor: activity 'Test HTP-1' (on) (max 305s)
-2026-12-01 18:43:27.326032 +00:00	core	NOTICE	[Test HTP-1] activity finished
-2026-12-01 18:43:27.324794 +00:00	core	NOTICE	Added standby inhibitor: activity 'Test HTP-1' (on) (max 305s)
-2026-12-01 18:43:27.323608 +00:00	core	NOTICE	Started activity 'Test HTP-1' (uc.main.14fe1e02-afd8-4ca7-9d84-735e1e37a0cc) with error policy 'continue_transition' and timeout of 300s
-2026-12-01 18:43:27.277585 +00:00	core	NOTICE	[uc.main.14fe1e02-afd8-4ca7-9d84-735e1e37a0cc] readiness of activity.on 'Test HTP-1' (continue_transition): ready=true steps=0 transition=0 blocked=0 aborting=0 skipped=0 omitted=0 first_blocked='-'
-2026-12-01 18:42:50.195448 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:42:50,191 | DEBUG    | ucapi_framework.device    | [Remote HTP-1 (10.0.0.56)] WebSocket connection task already running
-2026-12-01 18:42:49.787678 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:42:49,783 | DEBUG    | ucapi.api                 | [('127.0.0.1', 55476)] <-: {"kind": "resp", "req_id": 2, "code": 200, "msg": "driver_version", "msg_data": {"name": "Monoprice HTP-1", "version": {"api": "0.22.0", "driver": "2.5.0"}}}
-2026-12-01 18:42:48.689851 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:42:48,689 | INFO     | intg_monoprice_htp1.device | [Remote HTP-1 (10.0.0.56)] Initial state received
-2026-12-01 18:42:48.677715 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:42:48,657 | DEBUG    | intg_monoprice_htp1.device | [Remote HTP-1 (10.0.0.56)] Received full state
-2026-12-01 18:42:48.514856 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:42:48,514 | DEBUG    | intg_monoprice_htp1.device | [Remote HTP-1 (10.0.0.56)] Sent: getmso
-2026-12-01 18:42:48.411057 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:42:48,410 | INFO     | intg_monoprice_htp1.device | [Remote HTP-1 (10.0.0.56)] WebSocket connected
-2026-12-01 18:42:48.408816 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:42:48,408 | DEBUG    | ucapi_framework.device    | [Remote HTP-1 (10.0.0.56)] WebSocket message loop started
-2026-12-01 18:42:48.406658 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:42:48,404 | INFO     | ucapi_framework.device    | [Remote HTP-1 (10.0.0.56)] WebSocket connected
-2026-12-01 18:42:48.255398 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:42:48,253 | INFO     | intg_monoprice_htp1.device | [Remote HTP-1 (10.0.0.56)] Creating WebSocket connection to ws://10.0.0.56:18082/ws/controller
-2026-12-01 18:42:48.253209 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:42:48,252 | DEBUG    | ucapi_framework.device    | [Remote HTP-1 (10.0.0.56)] Establishing WebSocket connection
-2026-12-01 18:42:48.253209 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:42:48,249 | INFO     | __main__                  | Monoprice HTP-1 integration started - 1 device(s) configured
-2026-12-01 18:42:48.192813 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:42:48,189 | INFO     | intg_monoprice_htp1.number | Created 4 Number entities for Remote HTP-1
-2026-12-01 18:42:48.167972 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:42:48,167 | INFO     | intg_monoprice_htp1.selector | Created 4 select entities for Remote HTP-1
-2026-12-01 18:42:48.155673 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:42:48,155 | INFO     | intg_monoprice_htp1.sensor | Created 16 sensor entities for Remote HTP-1
-2026-12-01 18:42:48.121146 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:42:48,120 | DEBUG    | ucapi_framework.device    | [Remote HTP-1 (10.0.0.56)] Starting WebSocket connection to 10.0.0.56
-2026-12-01 18:42:48.117248 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:42:48,116 | INFO     | ucapi_framework.driver    | Adding device instance: htp1_10_0_0_56 (Remote HTP-1)
-2026-12-01 18:42:48.095450 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 13:42:48,094 | INFO     | __main__                  | Starting Monoprice HTP-1 Integration v2.5.0
+2026-12-01 19:30:55.629195 +00:00	ui	INFO	qml: Test HTP-1 button mapping short press: VOLUME_DOWN -> {"cmd_id":"media_player.volume_down","entity_id":"monoprice_htp1.main.media_player.htp1_10_0_0_56","params":{}}
+2026-12-01 19:30:55.629017 +00:00	ui	INFO	qml: Test HTP-1 button mapping short press: VOLUME_UP -> {"cmd_id":"media_player.volume_up","entity_id":"monoprice_htp1.main.media_player.htp1_10_0_0_56","params":{}}
+2026-12-01 19:30:55.628577 +00:00	ui	INFO	qml: Setting up button mappings for activity: Test HTP-1
+2026-12-01 19:30:55.203634 +00:00	ui	INFO	qml: Test HTP-1 button mapping short press: VOLUME_DOWN -> {"cmd_id":"media_player.volume_down","entity_id":"monoprice_htp1.main.media_player.htp1_10_0_0_56","params":{}}
+2026-12-01 19:30:55.202984 +00:00	ui	INFO	qml: Test HTP-1 button mapping short press: VOLUME_UP -> {"cmd_id":"media_player.volume_up","entity_id":"monoprice_htp1.main.media_player.htp1_10_0_0_56","params":{}}
+2026-12-01 19:30:55.201427 +00:00	ui	INFO	qml: Setting up button mappings for activity: Test HTP-1
+2026-12-01 19:30:53.176506 +00:00	core	NOTICE	Removed standby inhibitor: activity 'Test HTP-1' (on) (max 305s)
+2026-12-01 19:30:53.175004 +00:00	core	NOTICE	[Test HTP-1] activity finished
+2026-12-01 19:30:53.174090 +00:00	core	NOTICE	Added standby inhibitor: activity 'Test HTP-1' (on) (max 305s)
+2026-12-01 19:30:53.173086 +00:00	core	NOTICE	Started activity 'Test HTP-1' (uc.main.14fe1e02-afd8-4ca7-9d84-735e1e37a0cc) with error policy 'continue_transition' and timeout of 300s
+2026-12-01 19:30:53.130092 +00:00	core	NOTICE	[uc.main.14fe1e02-afd8-4ca7-9d84-735e1e37a0cc] readiness of activity.on 'Test HTP-1' (continue_transition): ready=true steps=0 transition=0 blocked=0 aborting=0 skipped=0 omitted=0 first_blocked='-'
+2026-12-01 19:30:13.410060 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 14:30:13,408 | INFO     | intg_monoprice_htp1.device | [Remote HTP-1 (X.X.X.56)] Initial state received
+2026-12-01 19:30:13.301586 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 14:30:13,293 | DEBUG    | intg_monoprice_htp1.device | [Remote HTP-1 (X.X.X.56)] Received full state
+2026-12-01 19:30:13.128238 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 14:30:13,126 | DEBUG    | intg_monoprice_htp1.device | [Remote HTP-1 (X.X.X.56)] Sent: getmso
+2026-12-01 19:30:13.023428 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 14:30:13,022 | INFO     | intg_monoprice_htp1.device | [Remote HTP-1 (X.X.X.56)] WebSocket connected
+2026-12-01 19:30:13.022368 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 14:30:13,021 | DEBUG    | ucapi_framework.device    | [Remote HTP-1 (X.X.X.56)] WebSocket connection task already running
+2026-12-01 19:30:13.020185 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 14:30:13,019 | DEBUG    | ucapi_framework.device    | [Remote HTP-1 (X.X.X.56)] WebSocket message loop started
+2026-12-01 19:30:13.016488 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 14:30:13,015 | INFO     | ucapi_framework.device    | [Remote HTP-1 (X.X.X.56)] WebSocket connected
+2026-12-01 19:30:12.978001 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 14:30:12,977 | DEBUG    | ucapi_framework.device    | [Remote HTP-1 (X.X.X.56)] WebSocket connection task already running
+2026-12-01 19:30:12.969167 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 14:30:12,968 | DEBUG    | ucapi.api                 | [('127.0.0.1', 36362)] <-: {"kind": "resp", "req_id": 2, "code": 200, "msg": "driver_version", "msg_data": {"name": "Monoprice HTP-1", "version": {"api": "0.22.0", "driver": "2.5.0"}}}
+2026-12-01 19:30:12.705911 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 14:30:12,703 | INFO     | intg_monoprice_htp1.device | [Remote HTP-1 (X.X.X.56)] Creating WebSocket connection to ws://X.X.X.56:18082/ws/controller
+2026-12-01 19:30:12.702908 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 14:30:12,702 | DEBUG    | ucapi_framework.device    | [Remote HTP-1 (X.X.X.56)] Establishing WebSocket connection
+2026-12-01 19:30:12.700256 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 14:30:12,699 | INFO     | __main__                  | Monoprice HTP-1 integration started - 1 device(s) configured
+2026-12-01 19:30:12.656662 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 14:30:12,656 | INFO     | intg_monoprice_htp1.number | Created 4 Number entities for Remote HTP-1
+2026-12-01 19:30:12.646523 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 14:30:12,644 | INFO     | intg_monoprice_htp1.selector | Created 4 select entities for Remote HTP-1
+2026-12-01 19:30:12.633046 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 14:30:12,632 | INFO     | intg_monoprice_htp1.sensor | Created 16 sensor entities for Remote HTP-1
+2026-12-01 19:30:12.585060 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 14:30:12,584 | DEBUG    | ucapi_framework.device    | [Remote HTP-1 (X.X.X.56)] Starting WebSocket connection to X.X.X.56
+2026-12-01 19:30:12.579531 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 14:30:12,576 | INFO     | ucapi_framework.driver    | Adding device instance: htp1_10_0_0_56 (Remote HTP-1)
+2026-12-01 19:30:12.543163 +00:00	custom-intg-monoprice_htp1	INFO	2026-12-01 14:30:12,539 | INFO     | __main__                  | Starting Monoprice HTP-1 Integration v2.5.0
