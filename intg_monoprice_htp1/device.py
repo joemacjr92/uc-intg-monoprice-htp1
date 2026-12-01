@@ -773,7 +773,7 @@ class HTP1Device(WebSocketDevice):
         allow_during_dirac: bool = False,
         refresh_after_update: bool = True,
     ) -> bool:
-        """Write, await live convergence, then confirm one receiver snapshot."""
+        """Write and confirm via live updates, with an optional full-state fallback."""
         if not operations:
             return True
         if self._dirac_commands_blocked() and not allow_during_dirac:
@@ -1246,7 +1246,7 @@ class HTP1Device(WebSocketDevice):
             if spec["requires_shaker_output"]:
                 shaker = _as_dict(self._state.get("shaker"))
                 output = shaker.get("output")
-                if not isinstance(output, str) or not output.strip() or output.lower() == "off":
+                if not isinstance(output, str) or not output.strip() or output.strip().lower() == "off":
                     _LOG.warning("[%s] Rejecting %s write while seat shaker output is off or unknown", self.log_id, control)
                     return False
 
