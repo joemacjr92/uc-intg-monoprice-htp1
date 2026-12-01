@@ -24,6 +24,10 @@ apply_json_patch = device_module.apply_json_patch
 
 class _TestableHTP1Device(HTP1Device):
     @property
+    def log_id(self):
+        return "test"
+
+    @property
     def is_connected(self):
         return self.connected
 
@@ -35,7 +39,6 @@ def make_device(state=None, *, connected=True, dirac_blocked=False):
     device = _TestableHTP1Device.__new__(_TestableHTP1Device)
     device.connected = connected
     device.dirac_blocked = dirac_blocked
-    device.log_id = "test"
     device._state = state if state is not None else {
         "shaker": {"trim": -3, "lfegain": 4.5, "output": "mono17"},
         "channeltrim": {"channels": {"c": 0.25, "lfe": -1.0}},
