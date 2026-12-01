@@ -1,0 +1,141 @@
+"""Tests for the HTP-1 Number entities.
+
+These tests are kept on tests-and-docs. The test-only branch intentionally does
+not carry the Number implementation; module-level importorskip lets the suite
+remain usable there while enabling the tests when paired with the feature source.
+"""
+
+import pytest
+
+number_module = pytest.importorskip("intg_monoprice_htp1.number")
+
+from ucapi import StatusCodes
+from ucapi.number import Attributes, Commands, States
+
+HTP1Number = number_module.HTP1Number
+
+
+class FakeEvents:
+    def __init__(self):
+        self.listeners = []
+
+    def on(self, _event, callback):
+        self.listeners.append(callback)
+
+
+class FakeDevice:
+    def __init__(self, value=-3):
+        self.events = FakeEvents()
+        self.is_connected = True
+        self.log_id = "test"
+        self.value = value
+        self.write_calls = []
+
+    def get_number_value(self, _control):
+        return self.value
+
+    async def set_number_value(self, control, value):
+        self.write_calls.append((control, value))
+        return True
+
+
+def make_number(device):
+    return HTP1Number(
+        "number.test.seat_shaker_trim",
+        "Test Seat Shaker Trim",
+        device,
+        "seat_shaker_trim",
+        -24,
+        6,
+        1,
+        0,
+    )
+
+
+@pytest.mark.asyncio
+async def test_number_sync_reads_live_value_without_writing_to_device():
+    device = FakeDevice(value=-7)
+    entity = make_number(device)
+
+    await entity.sync_state()
+
+    assert entity.attributes[Attributes.STATE] == States.ON
+    assert entity.attributes[Attributes.VALUE] == -7
+    assert device.write_calls == []
+
+
+@pytest.mark.asyncio
+async def test_number_subscriber_publishes_out_of_band_device_updates():
+    device = FakeDevice(value=-7)
+    entity = make_number(device)
+
+    device.value = -4
+    await entity.sync_state()
+
+    assert entity.attributes[Attributes.VALUE] == -4
+    assert len(device.events.listeners) == 1
+
+
+@pytest.mark.asyncio
+async def test_number_becomes_unavailable_when_device_disconnects():
+    device = FakeDevice()
+    entity = make_number(device)
+    device.is_connected = False
+
+    await entity.sync_state()
+
+    assert entity.attributes[Attributes.STATE] == States.UNAVAILABLE
+    assert entity.attributes[Attributes.VALUE] is None
+
+
+@pytest.mark.asyncio
+async def test_valid_set_value_command_delegates_absolute_target_to_device():
+    device = FakeDevice()
+    entity = make_number(device)
+
+    result = await entity._handle_command(
+        entity, Commands.SET_VALUE, {"value": -8}
+    )
+
+    assert result == StatusCodes.OK
+    assert device.write_calls == [("seat_shaker_trim", -8)]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "value",
+    [
+        -25,
+        7,
+        -7.5,
+        True,
+        "3",
+        None,
+        float("nan"),
+        float("inf"),
+        -float("inf"),
+    ],
+)
+async def test_invalid_set_value_is_rejected_without_device_write(value):
+    device = FakeDevice()
+    entity = make_number(device)
+
+    result = await entity._handle_command(
+        entity, Commands.SET_VALUE, {"value": value}
+    )
+
+    assert result == StatusCodes.BAD_REQUEST
+    assert device.write_calls == []
+
+
+@pytest.mark.asyncio
+async def test_increment_and_decrement_commands_are_not_supported():
+    device = FakeDevice()
+    entity = make_number(device)
+
+    result = await entity._handle_command(
+        entity, Commands.INCREMENT, {}
+    )
+
+    assert result == StatusCodes.NOT_IMPLEMENTED
+    assert device.write_calls == []
