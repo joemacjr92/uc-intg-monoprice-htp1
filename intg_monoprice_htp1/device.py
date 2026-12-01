@@ -1246,7 +1246,7 @@ class HTP1Device(WebSocketDevice):
             if spec["requires_shaker_output"]:
                 shaker = _as_dict(self._state.get("shaker"))
                 output = shaker.get("output")
-                if output is not True and output != "on":
+                if not isinstance(output, str) or not output.strip() or output.lower() == "off":
                     _LOG.warning("[%s] Rejecting %s write while seat shaker output is off or unknown", self.log_id, control)
                     return False
 
