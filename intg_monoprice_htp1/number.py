@@ -1,0 +1,155 @@
+"""
+Monoprice HTP-1 Number entities.
+
+:copyright: (c) 2026 by Meir Miyara.
+:license: MPL-2.0, see LICENSE for more details.
+"""
+
+from __future__ import annotations
+
+import logging
+import math
+from collections.abc import Awaitable, Callable
+from typing import TYPE_CHECKING, Any
+
+from ucapi import StatusCodes
+from ucapi.number import Attributes, Commands, DeviceClasses, Options, States
+from ucapi_framework import NumberEntity
+
+if TYPE_CHECKING:
+    from intg_monoprice_htp1.config import HTP1Config
+    from intg_monoprice_htp1.device import HTP1Device
+
+_LOG = logging.getLogger(__name__)
+
+
+class HTP1Number(NumberEntity):
+    """Generic HTP-1 Number entity using the sensor/select subscribe pattern."""
+
+    def __init__(
+        self,
+        entity_id: str,
+        name: str,
+        device: HTP1Device,
+        control: str,
+        minimum: int | float,
+        maximum: int | float,
+        step: int | float,
+        decimals: int,
+    ):
+        super().__init__(
+            entity_id,
+            name,
+            [],
+            {
+                Attributes.STATE: States.UNKNOWN,
+                Attributes.VALUE: None,
+            },
+            device_class=DeviceClasses.AUDIO_LEVEL,
+            options={
+                Options.MIN: minimum,
+                Options.MAX: maximum,
+                Options.STEP: step,
+                Options.DECIMALS: decimals,
+                Options.UNIT: "dB",
+                Options.READABLE: True,
+            },
+            cmd_handler=self._handle_command,
+        )
+        self._device = device
+        self._control = control
+        self._minimum = minimum
+        self._maximum = maximum
+        self._step = step
+        self.subscribe_to_device(device)
+
+    async def sync_state(self):
+        if not self._device.is_connected:
+            self.set_attributes(state=States.UNAVAILABLE, value=None, update=True)
+            return
+
+        value = self._device.get_number_value(self._control)
+        self.set_attributes(state=States.ON, value=value, update=True)
+
+    async def _handle_command(
+        self,
+        entity: Any,
+        cmd_id: str,
+        params: dict[str, Any] | None,
+        websocket: Any | None = None,
+    ) -> StatusCodes:
+        if cmd_id != Commands.SET_VALUE:
+            return StatusCodes.NOT_IMPLEMENTED
+        value = params.get("value") if isinstance(params, dict) else None
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, (int, float))
+            or not math.isfinite(value)
+            or not self._minimum <= value <= self._maximum
+        ):
+            return StatusCodes.BAD_REQUEST
+
+        step_position = (value - self._minimum) / self._step
+        if not math.isclose(step_position, round(step_position), rel_tol=0, abs_tol=1e-8):
+            return StatusCodes.BAD_REQUEST
+        if not self._device.is_connected:
+            return StatusCodes.SERVER_ERROR
+
+        try:
+            success = await self._device.set_number_value(self._control, value)
+            return StatusCodes.OK if success else StatusCodes.SERVER_ERROR
+        except Exception as err:
+            _LOG.error("[%s] Failed to set %s to %s: %s", self._device.log_id, self.name, value, err)
+            return StatusCodes.SERVER_ERROR
+
+
+def create_numbers(config: HTP1Config, device: HTP1Device) -> list[HTP1Number]:
+    """Create live MSO Number entities for HTP-1 controls."""
+    device_id = config.identifier
+    name = config.name
+
+    entities = [
+        HTP1Number(
+            f"number.{device_id}.seat_shaker_trim",
+            f"{name} Seat Shaker Trim",
+            device,
+            "seat_shaker_trim",
+            -24,
+            6,
+            1,
+            0,
+        ),
+        HTP1Number(
+            f"number.{device_id}.seat_shaker_lfe_gain",
+            f"{name} Seat Shaker LFE Gain",
+            device,
+            "seat_shaker_lfe_gain",
+            0,
+            12,
+            0.5,
+            1,
+        ),
+        HTP1Number(
+            f"number.{device_id}.center_channel_trim",
+            f"{name} Center Channel Trim",
+            device,
+            "center_channel_trim",
+            -12,
+            12,
+            0.25,
+            2,
+        ),
+        HTP1Number(
+            f"number.{device_id}.main_lfe_channel_trim",
+            f"{name} Main LFE Channel Trim",
+            device,
+            "main_lfe_channel_trim",
+            -12,
+            12,
+            0.25,
+            2,
+        ),
+    ]
+
+    _LOG.info("Created %d Number entities for %s", len(entities), name)
+    return entities
