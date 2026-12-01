@@ -231,3 +231,121 @@ async def test_idempotent_number_write_does_not_trigger_an_extra_getmso():
 
     assert success is True
     device._refresh_state_locked.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("control", "direction", "expected_path", "expected_value"),
+    [
+        ("seat_shaker_trim", 1, "/shaker/trim", -2),
+        ("seat_shaker_lfe_gain", -1, "/shaker/lfegain", 4.0),
+        ("center_channel_trim", 1, "/channeltrim/channels/c", 0.5),
+        ("main_lfe_channel_trim", 1, "/channeltrim/channels/lfe", -0.75),
+    ],
+)
+async def test_number_adjustment_uses_configured_step_and_absolute_replace(
+    control, direction, expected_path, expected_value
+):
+    device = make_device()
+    calls = []
+
+    async def execute(operations, *, refresh_after_update=True):
+        calls.append((operations, refresh_after_update))
+        return True
+
+    device._execute_transaction_locked = execute
+
+    assert await device.adjust_number_value(control, direction) is True
+    assert calls == [
+        (
+            [{"op": "replace", "path": expected_path, "value": expected_value}],
+            False,
+        )
+    ]
+
+
+@pytest.mark.asyncio
+async def test_number_adjustment_accepts_step_override_and_clamps_to_maximum():
+    device = make_device()
+    device._state["channeltrim"]["channels"]["c"] = 11.5
+    calls = []
+
+    async def execute(operations, *, refresh_after_update=True):
+        calls.append(operations)
+        return True
+
+    device._execute_transaction_locked = execute
+
+    assert await device.adjust_number_value("center_channel_trim", 1, 1.0) is True
+    assert calls == [
+        [{"op": "replace", "path": "/channeltrim/channels/c", "value": 12}]
+    ]
+
+
+@pytest.mark.asyncio
+async def test_number_adjustment_clamps_to_minimum_and_avoids_redundant_write():
+    device = make_device()
+    device._state["shaker"]["trim"] = -24
+    execute = AsyncMock(return_value=True)
+    device._execute_transaction_locked = execute
+
+    assert await device.adjust_number_value("seat_shaker_trim", -1) is True
+    execute.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("control", "direction", "step"),
+    [
+        ("center_channel_trim", 0, None),
+        ("center_channel_trim", 2, None),
+        ("center_channel_trim", True, None),
+        ("center_channel_trim", 1, 0),
+        ("center_channel_trim", 1, -0.25),
+        ("center_channel_trim", 1, 0.1),
+        ("center_channel_trim", 1, True),
+        ("center_channel_trim", 1, float("nan")),
+        ("center_channel_trim", 1, float("inf")),
+    ],
+)
+async def test_invalid_number_adjustment_is_rejected(control, direction, step):
+    device = make_device()
+    execute = AsyncMock(return_value=True)
+    device._execute_transaction_locked = execute
+
+    assert await device.adjust_number_value(control, direction, step) is False
+    execute.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_number_adjustment_rejects_invalid_current_value():
+    device = make_device()
+    device._state["channeltrim"]["channels"]["c"] = 0.1
+    execute = AsyncMock(return_value=True)
+    device._execute_transaction_locked = execute
+
+    assert await device.adjust_number_value("center_channel_trim", 1) is False
+    execute.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("output", ["off", None, "unknown-output"])
+async def test_seat_shaker_adjustment_fails_closed_when_output_is_not_active(output):
+    device = make_device()
+    device._state["shaker"]["output"] = output
+    execute = AsyncMock(return_value=True)
+    device._execute_transaction_locked = execute
+
+    assert await device.adjust_number_value("seat_shaker_trim", 1) is False
+    assert await device.adjust_number_value("seat_shaker_lfe_gain", 1) is False
+    execute.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_number_adjustment_rejects_dirac_and_disconnected_states():
+    for device in (make_device(dirac_blocked=True), make_device(connected=False)):
+        execute = AsyncMock(return_value=True)
+        device._execute_transaction_locked = execute
+
+        assert await device.adjust_number_value("center_channel_trim", 1) is False
+        execute.assert_not_awaited()
