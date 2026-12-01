@@ -94,6 +94,7 @@ class HTP1Number(NumberEntity):
             if step is not None and (
                 not _is_finite_number(step)
                 or step <= 0
+                or not _is_finite_number(step / self._step)
                 or not math.isclose(
                     step / self._step,
                     round(step / self._step),
