@@ -12,7 +12,7 @@ import math
 from typing import TYPE_CHECKING, Any
 
 from ucapi import StatusCodes
-from ucapi.number import Attributes, Commands, DeviceClasses, Options, States
+from ucapi.number import Attributes, Commands, DeviceClasses, DisplayMode, Options, States
 from ucapi_framework import NumberEntity
 
 if TYPE_CHECKING:
@@ -62,6 +62,7 @@ class HTP1Number(NumberEntity):
                 Options.DECIMALS: decimals,
                 Options.UNIT: "dB",
                 Options.READABLE: True,
+                Options.DISPLAY_MODE: DisplayMode.STEPPER,
             },
             cmd_handler=self._handle_command,
         )
@@ -87,6 +88,14 @@ class HTP1Number(NumberEntity):
         params: dict[str, Any] | None,
         websocket: Any | None = None,
     ) -> StatusCodes:
+        _LOG.info(
+            "[%s] Number command received: entity=%s control=%s command=%s params=%r",
+            self._device.log_id,
+            self.id,
+            self._control,
+            cmd_id,
+            params,
+        )
         if cmd_id in (Commands.INCREMENT, Commands.DECREMENT):
             if params is not None and not isinstance(params, dict):
                 return StatusCodes.BAD_REQUEST
@@ -120,7 +129,16 @@ class HTP1Number(NumberEntity):
                 success = await self._device.adjust_number_value(
                     self._control, direction, step
                 )
-                return StatusCodes.OK if success else StatusCodes.SERVER_ERROR
+                status = StatusCodes.OK if success else StatusCodes.SERVER_ERROR
+                _LOG.info(
+                    "[%s] Number command completed: control=%s command=%s success=%s status=%s",
+                    self._device.log_id,
+                    self._control,
+                    cmd_id,
+                    success,
+                    status,
+                )
+                return status
             except Exception as err:
                 _LOG.error(
                     "[%s] Failed to adjust %s: %s",
