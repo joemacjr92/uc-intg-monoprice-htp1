@@ -1300,9 +1300,16 @@ class HTP1Device(WebSocketDevice):
         if not _is_finite_number(increment) or increment <= 0:
             return False
         step_multiple = increment / spec["step"]
-        if not _is_finite_number(step_multiple) or not math.isclose(
-            step_multiple, round(step_multiple), rel_tol=0, abs_tol=1e-8
-        ):
+        valid_step = (
+            math.isclose(
+                step_multiple, round(step_multiple), rel_tol=0, abs_tol=1e-8
+            )
+            if _is_finite_number(step_multiple)
+            else math.isclose(
+                math.fmod(increment, spec["step"]), 0, rel_tol=0, abs_tol=1e-8
+            )
+        )
+        if not valid_step:
             _LOG.warning(
                 "[%s] Rejecting incompatible %s adjustment step: %r",
                 self.log_id,
