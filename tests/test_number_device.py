@@ -102,7 +102,7 @@ async def test_invalid_number_target_is_rejected_before_transaction(control, val
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("output", ["off", None, "", 1])
+@pytest.mark.parametrize("output", ["off", None, "", 1, "unknown-output", "mono18"])
 async def test_seat_shaker_number_write_fails_closed_when_output_is_not_active(output):
     device = make_device()
     device._state["shaker"]["output"] = output
