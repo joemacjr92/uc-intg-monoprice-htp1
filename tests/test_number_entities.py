@@ -172,6 +172,7 @@ async def test_increment_and_decrement_accept_valid_step_override():
         {"step": 0},
         {"step": -1},
         {"step": 0.5},
+        {"step": 1e-9},
         {"step": True},
         {"step": "1"},
     ],
