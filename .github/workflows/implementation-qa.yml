@@ -71,6 +71,14 @@ jobs:
           ]))
           PY
 
+      - name: Run Phase 2 utility extraction tests
+        working-directory: implementation
+        run: |
+          python -m pytest -q \
+            ../qa/tests/test_json_patch.py \
+            ../qa/tests/phase0/test_configurable_port.py \
+            ../qa/tests/phase1/test_websocket_probe.py
+
       - name: Run Phase 0 compatibility tests
         working-directory: implementation
         run: python -m pytest -q ../qa/tests/phase0
