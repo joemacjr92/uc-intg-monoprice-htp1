@@ -195,6 +195,56 @@ async def test_coordinator_does_not_delegate_transaction_logic_back_to_device():
 
 
 @pytest.mark.asyncio
+async def test_coordinator_uses_only_the_explicit_device_boundary():
+    """Transaction logic must not depend on HTP1Device's private transport fields."""
+
+    class BoundaryDevice:
+        __slots__ = (
+            "transaction_state",
+            "transaction_commands_blocked",
+            "log_id",
+            "coordinator",
+            "refresh_timeout",
+        )
+
+        def __init__(self):
+            self.transaction_state = {"volume": -30}
+            self.transaction_commands_blocked = False
+            self.log_id = "Boundary HTP-1"
+            self.coordinator = None
+            self.refresh_timeout = None
+
+        async def send_message(self, message):
+            assert message.startswith("changemso ")
+            self.transaction_state["volume"] = -29
+            self.coordinator.state_update_paths.add("/volume")
+            self.coordinator.state_update_event.set()
+            return True
+
+        async def refresh_transaction_state(self, timeout):
+            self.refresh_timeout = timeout
+            return True
+
+    device = BoundaryDevice()
+    coordinator = HTP1TransactionCoordinator(
+        device,
+        state_refresh_timeout=0.125,
+        write_convergence_timeout=0.01,
+    )
+    device.coordinator = coordinator
+
+    result = await coordinator.execute_locked(
+        [{"op": "replace", "path": "/volume", "value": -29}],
+        refresh_after_update=False,
+    )
+
+    assert result is True
+    assert device.transaction_state["volume"] == -29
+    assert await coordinator.refresh_state_locked() is True
+    assert device.refresh_timeout == 0.125
+
+
+@pytest.mark.asyncio
 async def test_execute_falls_back_to_full_refresh_when_live_patch_is_missing():
     device = make_device({"volume": -30}, convergence_timeout=0.001)
 
