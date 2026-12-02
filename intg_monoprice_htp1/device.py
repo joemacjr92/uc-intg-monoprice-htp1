@@ -31,7 +31,6 @@ BEQ_SLOT_START = 0
 BEQ_SLOT_END = 15
 KEEPALIVE_INTERVAL = 20
 KEEPALIVE_TIMEOUT = 10
-PROBE_TIMEOUT = 5.0
 STATE_REFRESH_TIMEOUT = 5.0
 VOLUME_STATE_MAX_AGE = 0.5
 VOLUME_STATE_PATHS = ("/volume", "/cal/vpl", "/cal/vph", "/cal/zeroPoint")
@@ -91,32 +90,6 @@ def _is_finite_number(value: Any) -> bool:
 def _number(value: Any, default: float = 0) -> float:
     """Read a finite numeric state value without accepting booleans or strings."""
     return value if _is_finite_number(value) else default
-
-
-async def probe_htp1(
-    host: str, timeout: float = PROBE_TIMEOUT, *, port: int = 80
-) -> str | None:
-    """Open a WebSocket to the HTP-1, request its state and close again.
-
-    :return: None on success, otherwise a short human readable error.
-    """
-    url = f"ws://{host}:{port}/ws/controller"
-
-    async def _probe() -> None:
-        async with websockets.connect(url, ping_interval=None, close_timeout=2) as ws:
-            await ws.send("getmso")
-            while True:
-                message = await ws.recv()
-                if isinstance(message, str) and message.startswith("mso "):
-                    return
-
-    try:
-        await asyncio.wait_for(_probe(), timeout=timeout)
-        return None
-    except asyncio.TimeoutError:
-        return f"No response from {host}:{port} within {int(timeout)} seconds"
-    except Exception as err:  # pylint: disable=broad-exception-caught
-        return f"Could not connect to {host}:{port}: {err}"
 
 
 class HTP1Device(WebSocketDevice):
