@@ -79,6 +79,10 @@ jobs:
             ../qa/tests/phase0/test_configurable_port.py \
             ../qa/tests/phase1/test_websocket_probe.py
 
+      - name: Run Phase 3 BEQ operation and sub1 routing harness
+        working-directory: implementation
+        run: python -m pytest -q ../qa/tests/test_beq_operations.py
+
       - name: Run Phase 0 compatibility tests
         working-directory: implementation
         run: python -m pytest -q ../qa/tests/phase0
@@ -98,6 +102,7 @@ jobs:
           python -m pytest -q --import-mode=importlib ../qa/tests/phase1 \
             --cov=intg_monoprice_htp1.device \
             --cov=intg_monoprice_htp1.browser \
+            --cov=intg_monoprice_htp1.beq \
             --cov-report=term-missing \
             --cov-report=xml:coverage.xml
 
