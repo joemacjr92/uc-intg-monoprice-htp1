@@ -236,8 +236,15 @@ async def test_missing_out_of_band_confirmation_uses_one_getmso_fallback():
         return True
 
     device.send_message = send_message
-    coordinator = device._ensure_transactions()
-    coordinator.refresh_state_locked = AsyncMock(side_effect=refresh_state)
+    if hasattr(device, "_ensure_transactions"):
+        # Phase 5 owns refresh coordination directly; earlier implementation
+        # refs still route this call through the device compatibility adapter.
+        coordinator = device._ensure_transactions()
+        coordinator.refresh_state_locked = AsyncMock(side_effect=refresh_state)
+        refresh_mock = coordinator.refresh_state_locked
+    else:
+        device._refresh_state_locked = AsyncMock(side_effect=refresh_state)
+        refresh_mock = device._refresh_state_locked
 
     success = await device._execute_transaction_locked(
         [{"op": "replace", "path": "/channeltrim/channels/c", "value": 0.5}],
@@ -245,7 +252,7 @@ async def test_missing_out_of_band_confirmation_uses_one_getmso_fallback():
     )
 
     assert success is True
-    coordinator.refresh_state_locked.assert_awaited_once()
+    refresh_mock.assert_awaited_once()
 
 
 @pytest.mark.asyncio
