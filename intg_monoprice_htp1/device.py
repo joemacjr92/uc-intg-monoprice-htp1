@@ -10,9 +10,7 @@ import copy
 import json
 import logging
 import math
-from enum import Enum
-import re
-import time
+from enum import Enumimport time
 from typing import Any
 
 import aiohttp
@@ -24,6 +22,7 @@ from intg_monoprice_htp1.displayvalues import sound_mode_native_values
 from intg_monoprice_htp1.number_specs import NUMBER_CONTROL_SPECS, VALID_SEAT_SHAKER_OUTPUTS
 from intg_monoprice_htp1.json_patch import apply_json_patch
 from intg_monoprice_htp1.state_parser import parse_state
+from intg_monoprice_htp1.transactions import HTP1TransactionCoordinator
 from intg_monoprice_htp1.beq import (
     BEQ_CHANNELS,
     BEQ_SLOT_START,
