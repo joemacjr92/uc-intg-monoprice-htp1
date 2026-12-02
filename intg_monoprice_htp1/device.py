@@ -20,9 +20,10 @@ import websockets
 
 from ucapi_framework import WebSocketDevice, DeviceEvents
 from intg_monoprice_htp1.config import HTP1Config
-from intg_monoprice_htp1.displayvalues import sound_mode_display_values, sound_mode_native_values
+from intg_monoprice_htp1.displayvalues import sound_mode_native_values
 from intg_monoprice_htp1.number_specs import NUMBER_CONTROL_SPECS, VALID_SEAT_SHAKER_OUTPUTS
 from intg_monoprice_htp1.json_patch import apply_json_patch
+from intg_monoprice_htp1.state_parser import parse_state
 from intg_monoprice_htp1.beq import (
     BEQ_CHANNELS,
     BEQ_SLOT_START,
@@ -412,153 +413,42 @@ class HTP1Device(WebSocketDevice):
         return cal["vpl"] < cal["vph"]
 
     def _parse_state(self) -> None:
-        """Orchestrate the parsing of the HTP-1 state dictionary."""
+        """Parse the current MSO snapshot and publish its derived device values."""
         if not self._state:
             return
 
-        parsers = (
-            self._parse_power_and_volume,
-            self._parse_seat_shakers,
-            self._parse_inputs,
-            self._parse_audio_and_dirac,
-            self._parse_video_stats,
-            self._update_sensor_data,
+        parsed = parse_state(
+            self._state,
+            dirac_display_held=self._dirac_display_held,
+            current_dirac_slot_name=self.dirac_slot_name,
+            dirac_status_text=self.dirac_status_text,
+            is_connected=self.is_connected,
+            log_id=self.log_id,
         )
-        for parser in parsers:
-            try:
-                parser()
-            except (AttributeError, IndexError, KeyError, TypeError, ValueError, OverflowError) as err:
-                _LOG.warning("[%s] Ignoring malformed state section in %s: %s", self.log_id, parser.__name__, err)
+        if parsed is None:
+            return
 
-    def _parse_power_and_volume(self) -> None:
-        state = _as_dict(self._state)
-        power = state.get("powerIsOn", False)
-        muted = state.get("muted", False)
-        self.power = power if isinstance(power, bool) else False
-        self.muted = muted if isinstance(muted, bool) else False
-        cal = _as_dict(state.get("cal"))
-        self.zp = _number(cal.get("zeroPoint"), 0)
-        self.vpl = _number(cal.get("vpl"), -80)
-        self.vph = _number(cal.get("vph"), 12)
-        self.volume_db = _number(state.get("volume"), 0) - self.zp
-    def _parse_seat_shakers(self) -> None:
-        shaker = _as_dict(_as_dict(self._state).get("shaker"))
-        mute = shaker.get("mute", "off")
-        self.ss_mute = mute if isinstance(mute, str) else "off"
-        active = _number(shaker.get("activePreset"), -1)
-        active_index = int(active)
-        self.ss_preset = active_index + 1 if 0 <= active_index <= 5 else 0
-        presets = _as_dict(shaker.get("presets"))
-        preset = _as_dict(presets.get(str(active_index)))
-        # The top-level shaker trim is the currently applied value. Preset
-        # trim is only the saved value for that preset and may lag until saved.
-        self.ss_trim = _number(shaker.get("trim"), _number(preset.get("trim"), 0))
-
-    @staticmethod
-    def _is_eligible_input(info: Any) -> bool:
-        """Return whether an input can be selected directly by the user.
-
-        Add-on audio sources are started by their owning player and are
-        intentionally hidden from manual input selection, even if malformed
-        or older state reports them as visible.
-        """
-        return (
-            isinstance(info, dict)
-            and info.get("visible") is True
-            and not info.get("addon")
-        )
-
-    def _parse_inputs(self) -> None:
-        state = _as_dict(self._state)
-        input_id = state.get("input", "")
-        self.source_list = []
-        self.current_source = ""
-        for inp_id, info in _as_dict(state.get("inputs")).items():
-            if not isinstance(info, dict):
-                continue
-            label = info.get("label", inp_id)
-            if not isinstance(label, str):
-                continue
-            if self._is_eligible_input(info):
-                self.source_list.append(label)
-            if inp_id == input_id:
-                self.current_source = label
-
-    def _parse_audio_and_dirac(self) -> None:
-        state = _as_dict(self._state)
-        audio = _as_dict(state.get("status"))
-        codec = audio.get("DECSourceProgram", "")
-        channels = audio.get("DECProgramFormat", "")
-        codec = codec if isinstance(codec, str) else ""
-        channels = channels if isinstance(channels, str) else ""
-        self.audio_format = f"{channels} {codec}".strip() if codec else (channels or "none")
-        out_codec = audio.get("SurroundMode", "")
-        out_channels = audio.get("ENCListeningFormat", "")
-        out_codec = out_codec if isinstance(out_codec, str) else ""
-        out_channels = out_channels if isinstance(out_channels, str) else ""
-        self.output_audio_format = f"{out_channels} {out_codec}".strip() if out_codec else out_channels
-        upmix = _as_dict(state.get("upmix"))
-        selected = upmix.get("select", "")
-        self.surround_mode = selected if isinstance(selected, str) else ""
-        self.sound_mode_display = sound_mode_display_values.get(self.surround_mode, self.surround_mode)
-        cal = _as_dict(state.get("cal"))
-        dirac_status = cal.get("diracactive", False)
-        self.slot_names = []
-        self._slot_index = {}
-        slots = _as_list(cal.get("slots"))
-        for idx, slot in enumerate(slots):
-            if not isinstance(slot, dict) or slot.get("valid") is not True:
-                continue
-            name = slot.get("name", "")
-            if isinstance(name, str) and name:
-                self.slot_names.append(name)
-                self._slot_index.setdefault(name, idx)
-        # The HTP-1 changes currentdiracslot before its correction has
-        # finished applying. Keep the last confirmed display value until the
-        # background lifecycle monitor verifies the final receiver snapshot.
-        if not self._dirac_display_held:
-            self.dirac_slot_name = "Dirac Off"
-            slot_idx = cal.get("currentdiracslot", 0)
-            if dirac_status == "on" and isinstance(slot_idx, int) and not isinstance(slot_idx, bool):
-                if 0 <= slot_idx < len(slots):
-                    name = _as_dict(slots[slot_idx]).get("name", "Unknown")
-                    self.dirac_slot_name = name if isinstance(name, str) else "Unknown"
-            elif dirac_status == "bypass":
-                self.dirac_slot_name = "Dirac Bypass"
-            else:
-                self.dirac_slot_name = "Dirac Off"
-
-    def _parse_video_stats(self) -> None:
-        vi = _as_dict(_as_dict(self._state).get("videostat"))
-        keys = ("VideoResolution", "HDRstatus", "VideoColorSpace", "VideoMode", "VideoBitDepth")
-        parts = [vi.get(key, "") for key in keys]
-        self.video_mode = " ".join(p for p in parts if isinstance(p, str) and p) or "-----"
-
-    def _update_sensor_data(self) -> None:
-        state = _as_dict(self._state)
-        loudness = state.get("loudness", "off")
-        night = state.get("night", "off")
-        peq = _as_dict(state.get("peq"))
-        active = peq.get("beqActive", "")
-        self.beq_active = active if isinstance(active, str) else ""
-        self._sensor_data = {
-            "input": self.current_source,
-            "volume": str(self.volume_db),
-            "mute": "On" if self.muted else "Off",
-            "ss_trim": str(self.ss_trim),
-            "ss_mute": self.ss_mute.capitalize(),
-            "ss_preset": self.ss_preset,
-            "loudness": loudness.capitalize() if isinstance(loudness, str) else ("On" if loudness is True else "Off"),
-            "night_mode": night.capitalize() if isinstance(night, str) else ("On" if night is True else "Off"),
-            "peq": "On" if peq.get("peqsw") is True else "Off",
-            "sound_mode": self.sound_mode_display,
-            "audio_format": getattr(self, "audio_format", "none"),
-            "output_audio_format": getattr(self, "output_audio_format", ""),
-            "dirac_slot": self.dirac_status_text,
-            "video_mode": getattr(self, "video_mode", "-----"),
-            "connection": "Connected" if self.is_connected else "Disconnected",
-            "beq_active": self.beq_active or "None",
-        }
+        self.power = parsed.power
+        self.muted = parsed.muted
+        self.zp = parsed.zp
+        self.vpl = parsed.vpl
+        self.vph = parsed.vph
+        self.volume_db = parsed.volume_db
+        self.ss_mute = parsed.ss_mute
+        self.ss_preset = parsed.ss_preset
+        self.ss_trim = parsed.ss_trim
+        self.current_source = parsed.current_source
+        self.source_list = parsed.source_list
+        self.slot_names = parsed.slot_names
+        self._slot_index = parsed.slot_index
+        self.dirac_slot_name = parsed.dirac_slot_name
+        self.sound_mode_display = parsed.sound_mode_display
+        self.surround_mode = parsed.surround_mode
+        self.audio_format = parsed.audio_format
+        self.output_audio_format = parsed.output_audio_format
+        self.video_mode = parsed.video_mode
+        self.beq_active = parsed.beq_active
+        self._sensor_data = parsed.sensor_data
 
     async def send_message(self, message: str) -> bool:
         """Send one complete WebSocket message without overlapping other writes."""
