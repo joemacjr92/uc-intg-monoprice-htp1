@@ -102,7 +102,6 @@ class HTP1Device(WebSocketDevice):
         self._volume_state_max_age = VOLUME_STATE_MAX_AGE
         self._clock = time.monotonic
         self._state_ready = asyncio.Event()
-        self._write_convergence_timeout = WRITE_CONVERGENCE_TIMEOUT
         self._dirac_switch_timeout = DIRAC_SWITCH_TIMEOUT
         self._dirac_request_id: str | None = None
         self._dirac_request_slot: int | None = None
@@ -120,7 +119,11 @@ class HTP1Device(WebSocketDevice):
         self._dirac_volume_absolute_db: float | None = None
         self._ws: Any | None = None
         self._send_lock = asyncio.Lock()
-        self._transactions = HTP1TransactionCoordinator(self)
+        self._transactions = HTP1TransactionCoordinator(
+            self,
+            state_refresh_timeout=STATE_REFRESH_TIMEOUT,
+            write_convergence_timeout=WRITE_CONVERGENCE_TIMEOUT,
+        )
         self._state_update_event = self._transactions.state_update_event
         self._state_update_paths = self._transactions.state_update_paths
         self._transaction_lock = self._transactions.lock
@@ -500,6 +503,14 @@ class HTP1Device(WebSocketDevice):
         except Exception as err:
             _LOG.error("[%s] Send error: %s", self.log_id, err)
             return False
+
+    @property
+    def _write_convergence_timeout(self) -> float:
+        return self._transactions.write_convergence_timeout
+
+    @_write_convergence_timeout.setter
+    def _write_convergence_timeout(self, value: float) -> None:
+        self._transactions.write_convergence_timeout = value
 
     @property
     def _transaction_error(self) -> str | None:

@@ -25,13 +25,20 @@ class HTP1TransactionCoordinator:
 
     MISSING = object()
 
-    def __init__(self, device: Any):
+    def __init__(
+        self,
+        device: Any,
+        *,
+        state_refresh_timeout: float = STATE_REFRESH_TIMEOUT,
+        write_convergence_timeout: float = WRITE_CONVERGENCE_TIMEOUT,
+    ):
         self.device = device
         self.lock = asyncio.Lock()
         self.state_update_event = asyncio.Event()
         self.state_update_paths: set[str] = set()
         self.error: str | None = None
-        self.write_convergence_timeout = WRITE_CONVERGENCE_TIMEOUT
+        self.state_refresh_timeout = state_refresh_timeout
+        self.write_convergence_timeout = write_convergence_timeout
 
     async def refresh_state_locked(self) -> bool:
         """Request a fresh receiver snapshot while holding the transaction lock."""
@@ -48,7 +55,7 @@ class HTP1TransactionCoordinator:
         waiter = asyncio.create_task(device._state_ready.wait())
         try:
             done, _pending = await asyncio.wait(
-                {waiter}, timeout=STATE_REFRESH_TIMEOUT
+                {waiter}, timeout=self.state_refresh_timeout
             )
             if not done:
                 _LOG.warning(

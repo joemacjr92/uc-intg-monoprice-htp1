@@ -86,6 +86,7 @@ jobs:
                 --hidden-import intg_${INTG_NAME}.probe \
                 --hidden-import intg_${INTG_NAME}.beq \
                 --hidden-import intg_${INTG_NAME}.state_parser \
+                --hidden-import intg_${INTG_NAME}.transactions \
                 --hidden-import intg_${INTG_NAME}.config \
                 --hidden-import intg_${INTG_NAME}.media_player \
                 --hidden-import intg_${INTG_NAME}.remote \
