@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "cleanup/**"
+      - "refactor/**"
       - feature-validation
       - dev-number-entities
   pull_request:
