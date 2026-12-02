@@ -347,6 +347,51 @@ class HTP1Device(WebSocketDevice):
             self._parse_state()
             self.push_update()
 
+    @property
+    def transaction_state(self) -> dict[str, Any] | None:
+        """Expose the current receiver snapshot through the transaction boundary."""
+        return self._state
+
+    @property
+    def transaction_commands_blocked(self) -> bool:
+        """Expose the device's Dirac write gate to the transaction coordinator."""
+        return self._dirac_commands_blocked()
+
+    async def refresh_transaction_state(self, timeout: float) -> bool:
+        """Refresh and validate the receiver snapshot without exposing transport internals."""
+        if not self._ws or not self.is_connected:
+            self._invalidate_state("cannot refresh while disconnected")
+            return False
+
+        generation = self._connection_generation
+        self._state_ready.clear()
+        if not await self.send_message("getmso"):
+            self._invalidate_state("failed to request fresh receiver state")
+            return False
+        waiter = asyncio.create_task(self._state_ready.wait())
+        try:
+            done, _pending = await asyncio.wait({waiter}, timeout=timeout)
+            if not done:
+                _LOG.warning(
+                    "[%s] Timed out waiting for fresh HTP-1 state", self.log_id
+                )
+                self._invalidate_state("timed out waiting for fresh receiver state")
+                return False
+            await waiter
+        finally:
+            if not waiter.done():
+                waiter.cancel()
+                await asyncio.gather(waiter, return_exceptions=True)
+
+        refreshed = (
+            self.is_connected
+            and self._connection_generation == generation
+            and isinstance(self._state, dict)
+        )
+        if not refreshed:
+            self._invalidate_state("connection changed during state refresh")
+        return refreshed
+
     def _invalidate_state(self, reason: str) -> None:
         """Discard an untrustworthy snapshot until a new full mso arrives."""
         if self._state is not None:
