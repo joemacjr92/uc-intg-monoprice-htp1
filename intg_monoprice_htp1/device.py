@@ -504,26 +504,47 @@ class HTP1Device(WebSocketDevice):
             _LOG.error("[%s] Send error: %s", self.log_id, err)
             return False
 
+    def _ensure_transactions(self) -> HTP1TransactionCoordinator:
+        """Lazily initialize the coordinator for lightweight test/device instances."""
+        transactions = getattr(self, "_transactions", None)
+        if transactions is None:
+            transactions = HTP1TransactionCoordinator(
+                self,
+                state_refresh_timeout=STATE_REFRESH_TIMEOUT,
+                write_convergence_timeout=WRITE_CONVERGENCE_TIMEOUT,
+            )
+            if hasattr(self, "_transaction_lock"):
+                transactions.lock = self._transaction_lock
+            if hasattr(self, "_state_update_event"):
+                transactions.state_update_event = self._state_update_event
+            if hasattr(self, "_state_update_paths"):
+                transactions.state_update_paths = self._state_update_paths
+            self._transactions = transactions
+            self._transaction_lock = transactions.lock
+            self._state_update_event = transactions.state_update_event
+            self._state_update_paths = transactions.state_update_paths
+        return transactions
+
     @property
     def _write_convergence_timeout(self) -> float:
-        return self._transactions.write_convergence_timeout
+        return self._ensure_transactions().write_convergence_timeout
 
     @_write_convergence_timeout.setter
     def _write_convergence_timeout(self, value: float) -> None:
-        self._transactions.write_convergence_timeout = value
+        self._ensure_transactions().write_convergence_timeout = value
 
     @property
     def _transaction_error(self) -> str | None:
-        return self._transactions.error
+        return self._ensure_transactions().error
 
     @_transaction_error.setter
     def _transaction_error(self, value: str | None) -> None:
-        self._transactions.error = value
+        self._ensure_transactions().error = value
 
     _MISSING = HTP1TransactionCoordinator.MISSING
 
     async def _refresh_state_locked(self) -> bool:
-        return await self._transactions.refresh_state_locked()
+        return await self._ensure_transactions().refresh_state_locked()
 
     @staticmethod
     def _json_pointer_value(state: Any, path: str) -> Any:
@@ -532,12 +553,12 @@ class HTP1Device(WebSocketDevice):
     def _transaction_mismatch_path(
         self, expected_state: dict[str, Any], operations: list[dict[str, Any]]
     ) -> str | None:
-        return self._transactions.mismatch_path(expected_state, operations)
+        return self._ensure_transactions().mismatch_path(expected_state, operations)
 
     def _transaction_matches_state(
         self, expected_state: dict[str, Any], operations: list[dict[str, Any]]
     ) -> bool:
-        return self._transactions.matches_state(expected_state, operations)
+        return self._ensure_transactions().matches_state(expected_state, operations)
 
     @staticmethod
     def _paths_overlap(first: str, second: str) -> bool:
@@ -546,7 +567,7 @@ class HTP1Device(WebSocketDevice):
     async def _wait_for_transaction_update_locked(
         self, expected_state: dict[str, Any], operations: list[dict[str, Any]]
     ) -> None:
-        await self._transactions.wait_for_update_locked(expected_state, operations)
+        await self._ensure_transactions().wait_for_update_locked(expected_state, operations)
 
     async def _execute_transaction_locked(
         self,
@@ -555,7 +576,7 @@ class HTP1Device(WebSocketDevice):
         allow_during_dirac: bool = False,
         refresh_after_update: bool = True,
     ) -> bool:
-        return await self._transactions.execute_locked(
+        return await self._ensure_transactions().execute_locked(
             operations,
             allow_during_dirac=allow_during_dirac,
             refresh_after_update=refresh_after_update,
