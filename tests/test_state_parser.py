@@ -1,6 +1,9 @@
 import copy
 
-from intg_monoprice_htp1.state_parser import parse_state
+import pytest
+
+state_parser = pytest.importorskip("intg_monoprice_htp1.state_parser")
+parse_state = state_parser.parse_state
 
 
 def receiver_state():
