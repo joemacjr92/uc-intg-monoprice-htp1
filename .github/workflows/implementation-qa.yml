@@ -83,6 +83,10 @@ jobs:
         working-directory: implementation
         run: python -m pytest -q ../qa/tests/test_beq_operations.py --cov=intg_monoprice_htp1.beq --cov-report=term-missing
 
+      - name: Run Phase 4 state parsing harness
+        working-directory: implementation
+        run: python -m pytest -q ../qa/tests/test_state_parser.py --cov=intg_monoprice_htp1.state_parser --cov-report=term-missing
+
       - name: Run Phase 0 compatibility tests
         working-directory: implementation
         run: python -m pytest -q ../qa/tests/phase0
@@ -103,6 +107,7 @@ jobs:
             --cov=intg_monoprice_htp1.device \
             --cov=intg_monoprice_htp1.browser \
             --cov=intg_monoprice_htp1.beq \
+            --cov=intg_monoprice_htp1.state_parser \
             --cov-report=term-missing \
             --cov-report=xml:coverage.xml
 
