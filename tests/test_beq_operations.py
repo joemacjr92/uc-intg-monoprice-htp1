@@ -1,5 +1,8 @@
 """Focused tests for pure BEQ operation construction and the sub1 routing invariant."""
 
+import json
+from pathlib import Path
+
 import pytest
 
 beq = pytest.importorskip("intg_monoprice_htp1.beq")
@@ -168,3 +171,32 @@ def test_malformed_existing_beq_tag_aborts_entire_load_preflight():
 
     assert operations is None
     assert error == "unable to safely clear existing BEQ filters"
+
+
+def test_realistic_mso_fixture_keeps_new_beq_operations_on_sub1():
+    fixture = Path(__file__).parent / "fixtures" / "mso_beq_pre_active.json"
+    state = json.loads(fixture.read_text(encoding="utf-8"))
+
+    operations, error = beq.build_load_beq_ops(
+        state,
+        "Real MSO sub1 routing harness",
+        [{"type": "PeakingEQ", "freq": 31, "gain": 3.5, "q": 1.0}],
+    )
+
+    assert error is None and operations is not None
+    new_tag_paths = [
+        operation["path"]
+        for operation in operations
+        if operation.get("op") == "add" and operation.get("path", "").endswith("/beq")
+    ]
+    assert len(new_tag_paths) == 1
+    assert new_tag_paths[0].startswith("/peq/slots/")
+    assert new_tag_paths[0].endswith("/channels/sub1/beq")
+    assert all(
+        "/channels/sub1/" in path
+        for path in channel_paths(operations)
+        if path not in {
+            "/peq/slots/0/channels/sub1/Fc",
+            "/peq/slots/0/channels/sub1/gaindB",
+        }
+    )
