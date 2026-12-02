@@ -102,9 +102,6 @@ class HTP1Device(WebSocketDevice):
         self._volume_state_max_age = VOLUME_STATE_MAX_AGE
         self._clock = time.monotonic
         self._state_ready = asyncio.Event()
-        self._state_update_event = asyncio.Event()
-        self._state_update_paths: set[str] = set()
-        self._transaction_error: str | None = None
         self._write_convergence_timeout = WRITE_CONVERGENCE_TIMEOUT
         self._dirac_switch_timeout = DIRAC_SWITCH_TIMEOUT
         self._dirac_request_id: str | None = None
@@ -123,7 +120,10 @@ class HTP1Device(WebSocketDevice):
         self._dirac_volume_absolute_db: float | None = None
         self._ws: Any | None = None
         self._send_lock = asyncio.Lock()
-        self._transaction_lock = asyncio.Lock()
+        self._transactions = HTP1TransactionCoordinator(self)
+        self._state_update_event = self._transactions.state_update_event
+        self._state_update_paths = self._transactions.state_update_paths
+        self._transaction_lock = self._transactions.lock
         self._connection_generation = 0
 
         self.events.on(DeviceEvents.CONNECTED, self._on_connected)
@@ -501,140 +501,41 @@ class HTP1Device(WebSocketDevice):
             _LOG.error("[%s] Send error: %s", self.log_id, err)
             return False
 
+    @property
+    def _transaction_error(self) -> str | None:
+        return self._transactions.error
+
+    @_transaction_error.setter
+    def _transaction_error(self, value: str | None) -> None:
+        self._transactions.error = value
+
+    _MISSING = HTP1TransactionCoordinator.MISSING
+
     async def _refresh_state_locked(self) -> bool:
-        """Request a fresh receiver snapshot while holding the transaction lock."""
-        if not self._ws or not self.is_connected:
-            self._invalidate_state("cannot refresh while disconnected")
-            return False
-
-        generation = self._connection_generation
-        self._state_ready.clear()
-        if not await self.send_message("getmso"):
-            self._invalidate_state("failed to request fresh receiver state")
-            return False
-        waiter = asyncio.create_task(self._state_ready.wait())
-        try:
-            done, _pending = await asyncio.wait(
-                {waiter}, timeout=STATE_REFRESH_TIMEOUT
-            )
-            if not done:
-                _LOG.warning(
-                    "[%s] Timed out waiting for fresh HTP-1 state", self.log_id
-                )
-                self._invalidate_state("timed out waiting for fresh receiver state")
-                return False
-            await waiter
-        finally:
-            if not waiter.done():
-                waiter.cancel()
-                await asyncio.gather(waiter, return_exceptions=True)
-
-        refreshed = (
-            self.is_connected
-            and self._connection_generation == generation
-            and isinstance(self._state, dict)
-        )
-        if not refreshed:
-            self._invalidate_state("connection changed during state refresh")
-        return refreshed
-
-    _MISSING = object()
+        return await self._transactions.refresh_state_locked()
 
     @staticmethod
     def _json_pointer_value(state: Any, path: str) -> Any:
-        """Read a JSON Pointer path, returning a sentinel when it is absent."""
-        missing = HTP1Device._MISSING
-        if not isinstance(path, str) or not path.startswith("/"):
-            return missing
-        current = state
-        for raw_segment in path[1:].split("/"):
-            if re.search(r"~(?![01])", raw_segment):
-                return missing
-            segment = raw_segment.replace("~1", "/").replace("~0", "~")
-            if isinstance(current, dict):
-                if segment not in current:
-                    return missing
-                current = current[segment]
-            elif isinstance(current, list):
-                if not segment.isdecimal():
-                    return missing
-                index = int(segment)
-                if index >= len(current):
-                    return missing
-                current = current[index]
-            else:
-                return missing
-        return current
+        return HTP1TransactionCoordinator.json_pointer_value(state, path)
 
     def _transaction_mismatch_path(
         self, expected_state: dict[str, Any], operations: list[dict[str, Any]]
     ) -> str | None:
-        """Return the first touched path that differs, without logging transient state."""
-        if not isinstance(self._state, dict):
-            return "<no state>"
-        for path in dict.fromkeys(operation["path"] for operation in operations):
-            expected = self._json_pointer_value(expected_state, path)
-            actual = self._json_pointer_value(self._state, path)
-            if expected is self._MISSING or actual is self._MISSING:
-                if expected is not actual:
-                    return path
-            elif expected != actual:
-                return path
-        return None
+        return self._transactions.mismatch_path(expected_state, operations)
 
     def _transaction_matches_state(
         self, expected_state: dict[str, Any], operations: list[dict[str, Any]]
     ) -> bool:
-        """Quiet predicate used while waiting for live receiver-state convergence."""
-        return self._transaction_mismatch_path(expected_state, operations) is None
+        return self._transactions.matches_state(expected_state, operations)
 
     @staticmethod
     def _paths_overlap(first: str, second: str) -> bool:
-        """Return whether two JSON Pointer paths refer to overlapping state."""
-        return (
-            first == second
-            or first.startswith(second.rstrip("/") + "/")
-            or second.startswith(first.rstrip("/") + "/")
-        )
+        return HTP1TransactionCoordinator.paths_overlap(first, second)
 
     async def _wait_for_transaction_update_locked(
         self, expected_state: dict[str, Any], operations: list[dict[str, Any]]
     ) -> None:
-        """Wait briefly for a relevant live patch; the full snapshot remains authoritative."""
-        paths = [operation["path"] for operation in operations]
-        if self._transaction_matches_state(expected_state, operations):
-            # An idempotent write still receives a confirming getmso below.
-            return
-
-        deadline = asyncio.get_running_loop().time() + self._write_convergence_timeout
-        while True:
-            if self._transaction_error:
-                return
-            relevant_update = any(
-                self._paths_overlap(updated, target)
-                for updated in self._state_update_paths
-                for target in paths
-            )
-            if relevant_update and self._transaction_matches_state(expected_state, operations):
-                return
-
-            remaining = deadline - asyncio.get_running_loop().time()
-            if remaining <= 0:
-                _LOG.warning(
-                    "[%s] Timed out waiting for live state convergence; confirming with getmso",
-                    self.log_id,
-                )
-                return
-
-            self._state_update_event.clear()
-            try:
-                await asyncio.wait_for(self._state_update_event.wait(), timeout=remaining)
-            except asyncio.TimeoutError:
-                _LOG.warning(
-                    "[%s] Timed out waiting for live state convergence; confirming with getmso",
-                    self.log_id,
-                )
-                return
+        await self._transactions.wait_for_update_locked(expected_state, operations)
 
     async def _execute_transaction_locked(
         self,
@@ -643,79 +544,11 @@ class HTP1Device(WebSocketDevice):
         allow_during_dirac: bool = False,
         refresh_after_update: bool = True,
     ) -> bool:
-        """Write and confirm via live updates, with an optional full-state fallback."""
-        if not operations:
-            return True
-        if self._dirac_commands_blocked() and not allow_during_dirac:
-            _LOG.warning("[%s] Rejecting state write while Dirac is applying", self.log_id)
-            return False
-        if not isinstance(self._state, dict):
-            return False
-
-        expected_state = copy.deepcopy(self._state)
-        try:
-            for operation in operations:
-                apply_json_patch(
-                    expected_state,
-                    operation["op"],
-                    operation["path"],
-                    operation.get("value"),
-                )
-        except (KeyError, IndexError, TypeError, ValueError) as err:
-            _LOG.error("[%s] Cannot prepare transaction readback: %s", self.log_id, err)
-            return False
-
-        payload = json.dumps(operations, separators=(",", ":"))
-        self._state_update_paths.clear()
-        self._state_update_event.clear()
-        self._transaction_error = None
-        if not await self.send_message(f"changemso {payload}"):
-            return False
-
-        await self._wait_for_transaction_update_locked(expected_state, operations)
-        if self._transaction_error:
-            _LOG.warning(
-                "[%s] Receiver rejected state transaction: %s",
-                self.log_id,
-                self._transaction_error,
-            )
-            return False
-        # Number controls can trust a matching out-of-band patch as confirmation.
-        # Keep the full getmso fallback when no matching update arrived.
-        if not (
-            not refresh_after_update
-            and self._transaction_matches_state(expected_state, operations)
-        ):
-            if not await self._refresh_state_locked():
-                return False
-        if self._transaction_error:
-            _LOG.warning(
-                "[%s] Receiver rejected state transaction: %s",
-                self.log_id,
-                self._transaction_error,
-            )
-            return False
-        mismatch_path = self._transaction_mismatch_path(expected_state, operations)
-        if mismatch_path is None:
-            return True
-        if mismatch_path == "<no state>":
-            _LOG.error("[%s] Receiver did not apply transaction path: no state returned", self.log_id)
-        else:
-            expected = self._json_pointer_value(expected_state, mismatch_path)
-            actual = self._json_pointer_value(self._state, mismatch_path)
-            if expected is self._MISSING or actual is self._MISSING:
-                _LOG.error(
-                    "[%s] Receiver did not apply transaction path %s",
-                    self.log_id,
-                    mismatch_path,
-                )
-            else:
-                _LOG.error(
-                    "[%s] Receiver state mismatch after transaction at %s",
-                    self.log_id,
-                    mismatch_path,
-                )
-        return False
+        return await self._transactions.execute_locked(
+            operations,
+            allow_during_dirac=allow_during_dirac,
+            refresh_after_update=refresh_after_update,
+        )
 
     def _set_dirac_lifecycle_state(self, state: DiracLifecycleState) -> None:
         """Apply a legal lifecycle transition and publish visible status changes."""
