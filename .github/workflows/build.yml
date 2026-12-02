@@ -82,6 +82,7 @@ jobs:
                 --hidden-import intg_${INTG_NAME}.driver \
                 --hidden-import intg_${INTG_NAME}.device \
                 --hidden-import intg_${INTG_NAME}.number_specs \
+                --hidden-import intg_${INTG_NAME}.json_patch \
                 --hidden-import intg_${INTG_NAME}.config \
                 --hidden-import intg_${INTG_NAME}.media_player \
                 --hidden-import intg_${INTG_NAME}.remote \
