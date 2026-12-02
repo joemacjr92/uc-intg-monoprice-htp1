@@ -8,7 +8,14 @@ import pytest
 from ucapi_framework import BaseConfigManager
 
 from intg_monoprice_htp1.config import HTP1Config
-from intg_monoprice_htp1.device import HTP1Device, probe_htp1
+from intg_monoprice_htp1.device import HTP1Device
+
+try:
+    from intg_monoprice_htp1.probe import probe_htp1
+except ModuleNotFoundError as err:
+    if err.name != "intg_monoprice_htp1.probe":
+        raise
+    from intg_monoprice_htp1.device import probe_htp1
 
 
 def test_config_port_defaults_to_http_default():
