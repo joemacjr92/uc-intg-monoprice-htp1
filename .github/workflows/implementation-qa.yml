@@ -10,7 +10,7 @@ on:
   pull_request:
     branches:
       - feature-validation
-      - main
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -19,11 +19,15 @@ concurrency:
   group: implementation-qa-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  INTG_NAME: monoprice_htp1
+  PYTHON_VER: 3.11.12-0.3.0
+
 jobs:
   regression:
-    name: Regression and compatibility tests
+    name: Full regression and compatibility matrix
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout QA suite
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -54,7 +58,7 @@ jobs:
       - name: Run focused Ruff correctness checks
         run: ruff check --select F implementation/intg_monoprice_htp1 qa/tests qa/tools
 
-      - name: Run complete regression suite
+      - name: Run complete general regression suite
         working-directory: implementation
         run: |
           python - <<'PY'
@@ -71,45 +75,45 @@ jobs:
           ]))
           PY
 
-      - name: Run Phase 2 utility extraction tests
+      - name: Run Phase 2 JSON Patch and compatibility tests
         working-directory: implementation
         run: |
-          python -m pytest -q \
-            ../qa/tests/test_json_patch.py \
-            ../qa/tests/phase0/test_configurable_port.py \
-            ../qa/tests/phase1/test_websocket_probe.py
+          python -m pytest -q             ../qa/tests/test_json_patch.py             ../qa/tests/phase0/test_configurable_port.py             ../qa/tests/phase1/test_websocket_probe.py
 
       - name: Run Phase 3 BEQ operation and sub1 routing harness
         working-directory: implementation
-        run: python -m pytest -q ../qa/tests/test_beq_operations.py --cov=intg_monoprice_htp1.beq --cov-report=term-missing
+        run: |
+          python -m pytest -q ../qa/tests/test_beq_operations.py             --cov=intg_monoprice_htp1.beq --cov-report=term-missing
 
       - name: Run Phase 4 state parsing harness
         working-directory: implementation
-        run: python -m pytest -q ../qa/tests/test_state_parser.py --cov=intg_monoprice_htp1.state_parser --cov-report=term-missing
+        run: |
+          python -m pytest -q ../qa/tests/test_state_parser.py             --cov=intg_monoprice_htp1.state_parser --cov-report=term-missing
 
-      - name: Run Phase 0 compatibility tests
+      - name: Run Phase 0 compatibility suite
         working-directory: implementation
         run: python -m pytest -q ../qa/tests/phase0
 
       - name: Run Phase 1 regression-gap tests
         working-directory: implementation
         run: |
-          python -m pytest -q --import-mode=importlib \
-            ../qa/tests/phase1/test_power_toggle_regressions.py \
-            ../qa/tests/phase1/test_http_ir_commands.py \
-            ../qa/tests/phase1/test_remote_command_sequences.py \
-            ../qa/tests/phase1/test_websocket_probe.py
+          python -m pytest -q --import-mode=importlib             ../qa/tests/phase1/test_power_toggle_regressions.py             ../qa/tests/phase1/test_http_ir_commands.py             ../qa/tests/phase1/test_remote_command_sequences.py             ../qa/tests/phase1/test_websocket_probe.py
 
-      - name: Run full Phase 1 test suite
+      - name: Run full Phase 1 WebSocket safety suite
         working-directory: implementation
         run: |
-          python -m pytest -q --import-mode=importlib ../qa/tests/phase1 \
-            --cov=intg_monoprice_htp1.device \
-            --cov=intg_monoprice_htp1.browser \
-            --cov=intg_monoprice_htp1.beq \
-            --cov=intg_monoprice_htp1.state_parser \
-            --cov-report=term-missing \
-            --cov-report=xml:coverage.xml
+          python -m pytest -q --import-mode=importlib ../qa/tests/phase1             --cov=intg_monoprice_htp1.device             --cov=intg_monoprice_htp1.browser             --cov=intg_monoprice_htp1.beq             --cov=intg_monoprice_htp1.state_parser             --cov-report=term-missing             --cov-report=xml:coverage-phase1.xml
+
+      - name: Run focused Number Entity and command-dispatch suite
+        working-directory: implementation
+        run: |
+          python -m pytest -q             ../qa/tests/test_json_patch.py             ../qa/tests/test_number_entities.py             ../qa/tests/test_number_device.py             ../qa/tests/test_number_command_dispatch.py
+
+      - name: Run focused Phase 5 transaction coordinator suite
+        working-directory: implementation
+        run: |
+          ruff check --select F intg_monoprice_htp1/transactions.py ../qa/tests/test_transactions.py
+          python -m pytest -q --import-mode=importlib ../qa/tests/test_transactions.py
 
       - name: Run verified TLS regression tests
         working-directory: implementation
@@ -121,7 +125,127 @@ jobs:
         run: |
           for run in 1 2 3 4 5; do
             echo "Isolated Dirac stress run $run/5 (20 attempts per run)"
-            python -m pytest -q --import-mode=importlib \
-              ../qa/tests/phase1/test_dirac_switch_lifecycle.py \
-              -k test_dirac_acceptance_and_concurrent_volume_stress || exit 1
+            python -m pytest -q --import-mode=importlib               ../qa/tests/phase1/test_dirac_switch_lifecycle.py               -k test_dirac_acceptance_and_concurrent_volume_stress || exit 1
           done
+
+  build-validation:
+    name: ARM64 integration packaging validation
+    if: github.ref == 'refs/heads/feature-validation' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout implementation under test
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Build using the Unfolded Circle ARM64 PyInstaller image
+        run: |
+          docker run --rm --platform=linux/arm64             --user="$(id -u):$(id -g)"             -v "$GITHUB_WORKSPACE:/workspace"             "docker.io/unfoldedcircle/r2-pyinstaller:${PYTHON_VER}"             bash -c "
+              cd /workspace &&
+              python -m pip install -r requirements.txt &&
+              pyinstaller --clean --onedir --name driver \
+                --add-data driver.json:. \
+                --collect-all zeroconf \
+                --collect-all ucapi \
+                --collect-all ucapi_framework \
+                --collect-all certifi \
+                --hidden-import intg_${INTG_NAME}.driver \
+                --hidden-import intg_${INTG_NAME}.device \
+                --hidden-import intg_${INTG_NAME}.number_specs \
+                --hidden-import intg_${INTG_NAME}.json_patch \
+                --hidden-import intg_${INTG_NAME}.probe \
+                --hidden-import intg_${INTG_NAME}.beq \
+                --hidden-import intg_${INTG_NAME}.state_parser \
+                --hidden-import intg_${INTG_NAME}.transactions \
+                --hidden-import intg_${INTG_NAME}.config \
+                --hidden-import intg_${INTG_NAME}.media_player \
+                --hidden-import intg_${INTG_NAME}.remote \
+                --hidden-import intg_${INTG_NAME}.sensor \
+                --hidden-import intg_${INTG_NAME}.selector \
+                --hidden-import intg_${INTG_NAME}.browser \
+                --hidden-import intg_${INTG_NAME}.displayvalues \
+                --hidden-import intg_${INTG_NAME}.setup_flow \
+                --paths . \
+                intg_${INTG_NAME}/__init__.py
+            "
+
+      - name: Verify packaged runtime files and create install archive
+        run: |
+          test -f driver.json
+          find dist/driver -type f -path '*/certifi/cacert.pem' -print -quit | grep -q .
+          mkdir -p artifacts/bin
+          cp -a dist/driver/. artifacts/bin/
+          cp driver.json artifacts/
+          if [ -f assets/monoprice-logo.png ]; then
+            cp assets/monoprice-logo.png artifacts/
+          fi
+          tar czf uc-intg-${INTG_NAME}-validation-aarch64.tar.gz -C artifacts .
+          tar tzf uc-intg-${INTG_NAME}-validation-aarch64.tar.gz
+          test -s uc-intg-${INTG_NAME}-validation-aarch64.tar.gz
+
+      - name: Upload validation package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: htp1-arm64-validation-package
+          path: uc-intg-${INTG_NAME}-validation-aarch64.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  beq-catalogue-validation:
+    name: Read-only upstream BEQ catalogue validation
+    if: github.ref == 'refs/heads/feature-validation' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout implementation under test
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Fetch upstream BEQ catalogue
+        run: |
+          curl --fail --show-error --location \
+            --retry 3 --retry-all-errors --connect-timeout 10 --max-time 180 \
+            https://beqcatalogue.readthedocs.io/en/latest/database.json \
+            --output /tmp/beq-database.json
+
+      - name: Build and structurally validate without publishing
+        run: |
+          python tools/build_beq_catalogue.py \
+            --source /tmp/beq-database.json \
+            --output /tmp/beq-validation
+          python tools/validate_beq_catalogue.py /tmp/beq-validation | tee /tmp/beq-validation-summary.json
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          summary = json.loads(Path("/tmp/beq-validation-summary.json").read_text())
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
+              output.write("## Upstream BEQ catalogue validation\n\n")
+              output.write(f"- Source version: `{summary['version']}`\n")
+              output.write(f"- Playable entries: {summary['entry_count']:,}\n")
+              output.write(f"- Filterless entries: {summary['filterless_count']:,}\n")
+              output.write(f"- Unsupported entries: {summary['unsupported_count']:,}\n")
+              output.write(f"- Entries with normalized values: {summary['adjusted_count']:,}\n")
+              output.write(f"- Payload files checked: {summary['payload_files_checked']:,}\n")
+              output.write("\nNo GitHub Pages deployment or repository write is performed.\n")
+          PY
+
+      - name: Upload BEQ validation reports
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: beq-catalogue-validation-reports
+          path: |
+            /tmp/beq-validation/manifest.json
+            /tmp/beq-validation/filterless-entries.json
+            /tmp/beq-validation/filterless-entries.txt
+            /tmp/beq-validation/unsupported-entries.json
+            /tmp/beq-validation/unsupported-entries.txt
+            /tmp/beq-validation/adjusted-entries.json
+            /tmp/beq-validation/adjusted-entries.txt
+          if-no-files-found: error
+          retention-days: 14
