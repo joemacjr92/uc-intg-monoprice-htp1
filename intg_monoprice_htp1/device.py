@@ -174,7 +174,7 @@ class HTP1Device(WebSocketDevice):
         self._state = None
         self._volume_state_timestamps.clear()
         self._state_ready.set()
-        self._state_update_event.set()
+        self._transactions.wake_waiters()
         self._dirac_update_event.set()
         self._sensor_data = {}
         self.push_update()
@@ -240,8 +240,9 @@ class HTP1Device(WebSocketDevice):
         self._connection_generation += 1
         self._state = None
         self._volume_state_timestamps.clear()
-        # Wake in-flight state and Dirac lifecycle waiters on disconnect.
+        # Wake in-flight state, transaction, and Dirac lifecycle waiters.
         self._state_ready.set()
+        self._transactions.wake_waiters()
         self._dirac_update_event.set()
         self._sensor_data = {}
         self.push_update()
@@ -260,8 +261,7 @@ class HTP1Device(WebSocketDevice):
                 self._dirac_error = error
                 self._dirac_update_event.set()
             else:
-                self._transaction_error = error
-                self._state_update_event.set()
+                self._transactions.notify_receiver_error(error)
             _LOG.warning("[%s] HTP-1 command error: %s", self.log_id, error)
             return
 
@@ -337,12 +337,12 @@ class HTP1Device(WebSocketDevice):
                 for piece in data
                 if isinstance(piece, dict) and isinstance(piece.get("path"), str)
             )
-            self._state_update_paths.update(
+            update_paths = [
                 piece["path"]
                 for piece in data
                 if isinstance(piece, dict) and isinstance(piece.get("path"), str)
-            )
-            self._state_update_event.set()
+            ]
+            self._transactions.notify_state_update(update_paths)
             self._dirac_update_event.set()
             self._parse_state()
             self.push_update()
@@ -401,7 +401,7 @@ class HTP1Device(WebSocketDevice):
         self._state_ready.clear()
         # Wake waiters so they can observe that the current snapshot is no
         # longer usable instead of continuing with stale cached values.
-        self._state_update_event.set()
+        self._transactions.wake_waiters()
         self._dirac_update_event.set()
 
     def _record_volume_state_observation(self, paths=None) -> None:
