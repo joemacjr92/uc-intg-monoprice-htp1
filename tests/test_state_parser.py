@@ -110,6 +110,13 @@ def test_parses_realistic_receiver_snapshot_without_mutating_it():
     assert state == original
 
 
+def test_idle_sensor_display_uses_the_newly_parsed_dirac_slot():
+    parsed = parse_state(receiver_state())
+
+    assert parsed.dirac_slot_name == "Movie"
+    assert parsed.sensor_data["dirac_slot"] == "Movie"
+
+
 def test_dirac_display_hold_preserves_last_confirmed_name():
     parsed = parse_state(
         receiver_state(),
