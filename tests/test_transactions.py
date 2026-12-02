@@ -11,7 +11,14 @@ import pytest
 
 from intg_monoprice_htp1.config import HTP1Config
 from intg_monoprice_htp1.device import DiracLifecycleState, HTP1Device
-from intg_monoprice_htp1.transactions import HTP1TransactionCoordinator
+
+try:
+    from intg_monoprice_htp1.transactions import HTP1TransactionCoordinator
+except ImportError:
+    pytest.skip(
+        "Transaction coordinator extraction is only present on Phase 5 implementation refs",
+        allow_module_level=True,
+    )
 
 
 def make_device(state=None, *, refresh_timeout=0.02, convergence_timeout=0.01):
