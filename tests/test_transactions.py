@@ -278,3 +278,70 @@ async def test_concurrent_callers_serialize_through_the_shared_device_lock():
     release_first.set()
     await asyncio.gather(first, second)
     assert entered == [1, 2]
+
+
+
+@pytest.mark.asyncio
+async def test_default_transaction_requires_authoritative_full_snapshot_match():
+    device = make_device({"volume": -30})
+
+    async def send(message):
+        if message.startswith("changemso "):
+            device._state["volume"] = -29
+            device._state_update_paths.add("/volume")
+            device._state_update_event.set()
+        elif message == "getmso":
+            # Simulate a stale or rejected full-state readback despite a live patch.
+            device._state = {"volume": -30}
+            device._state_ready.set()
+        return True
+
+    device.send_message = AsyncMock(side_effect=send)
+
+    result = await device._execute_transaction_locked(
+        [{"op": "replace", "path": "/volume", "value": -29}]
+    )
+
+    assert result is False
+    assert [call.args[0] for call in device.send_message.await_args_list] == [
+        'changemso [{"op":"replace","path":"/volume","value":-29}]',
+        "getmso",
+    ]
+
+
+@pytest.mark.asyncio
+async def test_invalid_patch_is_rejected_before_any_receiver_write():
+    device = make_device({"volume": -30})
+
+    result = await device._execute_transaction_locked(
+        [{"op": "replace", "path": "/missing/child", "value": -29}]
+    )
+
+    assert result is False
+    device.send_message.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_empty_transaction_is_a_noop_even_without_receiver_state():
+    device = make_device(state=None)
+    device._state = None
+
+    result = await device._execute_transaction_locked([])
+
+    assert result is True
+    device.send_message.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_transaction_is_blocked_during_dirac_unless_explicitly_allowed():
+    device = make_device({"volume": -30})
+    device._dirac_lifecycle_state = __import__(
+        "intg_monoprice_htp1.device", fromlist=["DiracLifecycleState"]
+    ).DiracLifecycleState.APPLYING
+
+    result = await device._execute_transaction_locked(
+        [{"op": "replace", "path": "/volume", "value": -29}]
+    )
+
+    assert result is False
+    device.send_message.assert_not_awaited()
