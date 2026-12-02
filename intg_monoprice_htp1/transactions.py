@@ -21,24 +21,24 @@ WRITE_CONVERGENCE_TIMEOUT = 2.0
 
 
 class _TransactionDevice(Protocol):
-    """Explicit HTP-1 device boundary required by transaction coordination."""
+    """Device operations required by transaction coordination.
 
-    _ws: Any
-    _state: dict[str, Any] | None
-    _state_ready: asyncio.Event
-    _connection_generation: int
+    Transport lifecycle and receiver snapshot synchronization stay inside the
+    device implementation; the coordinator consumes only this narrow contract.
+    """
 
     @property
-    def is_connected(self) -> bool: ...
+    def transaction_state(self) -> dict[str, Any] | None: ...
+
+    @property
+    def transaction_commands_blocked(self) -> bool: ...
 
     @property
     def log_id(self) -> str: ...
 
     async def send_message(self, message: str) -> bool: ...
 
-    def _invalidate_state(self, reason: str) -> None: ...
-
-    def _dirac_commands_blocked(self) -> bool: ...
+    async def refresh_transaction_state(self, timeout: float) -> bool: ...
 
 
 class HTP1TransactionCoordinator:
@@ -62,42 +62,8 @@ class HTP1TransactionCoordinator:
         self.write_convergence_timeout = write_convergence_timeout
 
     async def refresh_state_locked(self) -> bool:
-        """Request a fresh receiver snapshot while holding the transaction lock."""
-        device = self.device
-        if not device._ws or not device.is_connected:
-            device._invalidate_state("cannot refresh while disconnected")
-            return False
-
-        generation = device._connection_generation
-        device._state_ready.clear()
-        if not await device.send_message("getmso"):
-            device._invalidate_state("failed to request fresh receiver state")
-            return False
-        waiter = asyncio.create_task(device._state_ready.wait())
-        try:
-            done, _pending = await asyncio.wait(
-                {waiter}, timeout=self.state_refresh_timeout
-            )
-            if not done:
-                _LOG.warning(
-                    "[%s] Timed out waiting for fresh HTP-1 state", device.log_id
-                )
-                device._invalidate_state("timed out waiting for fresh receiver state")
-                return False
-            await waiter
-        finally:
-            if not waiter.done():
-                waiter.cancel()
-                await asyncio.gather(waiter, return_exceptions=True)
-
-        refreshed = (
-            device.is_connected
-            and device._connection_generation == generation
-            and isinstance(device._state, dict)
-        )
-        if not refreshed:
-            device._invalidate_state("connection changed during state refresh")
-        return refreshed
+        """Request a fresh receiver snapshot through the device boundary."""
+        return await self.device.refresh_transaction_state(self.state_refresh_timeout)
 
     @staticmethod
     def json_pointer_value(state: Any, path: str) -> Any:
@@ -130,11 +96,11 @@ class HTP1TransactionCoordinator:
     ) -> str | None:
         """Return the first touched path that differs, without logging transient state."""
         device = self.device
-        if not isinstance(device._state, dict):
+        if not isinstance(device.transaction_state, dict):
             return "<no state>"
         for path in dict.fromkeys(operation["path"] for operation in operations):
             expected = self.json_pointer_value(expected_state, path)
-            actual = self.json_pointer_value(device._state, path)
+            actual = self.json_pointer_value(device.transaction_state, path)
             if expected is self.MISSING or actual is self.MISSING:
                 if expected is not actual:
                     return path
@@ -209,13 +175,13 @@ class HTP1TransactionCoordinator:
         device = self.device
         if not operations:
             return True
-        if device._dirac_commands_blocked() and not allow_during_dirac:
+        if device.transaction_commands_blocked and not allow_during_dirac:
             _LOG.warning("[%s] Rejecting state write while Dirac is applying", device.log_id)
             return False
-        if not isinstance(device._state, dict):
+        if not isinstance(device.transaction_state, dict):
             return False
 
-        expected_state = copy.deepcopy(device._state)
+        expected_state = copy.deepcopy(device.transaction_state)
         try:
             for operation in operations:
                 apply_json_patch(
@@ -265,7 +231,7 @@ class HTP1TransactionCoordinator:
             _LOG.error("[%s] Receiver did not apply transaction path: no state returned", device.log_id)
         else:
             expected = self.json_pointer_value(expected_state, mismatch_path)
-            actual = self.json_pointer_value(device._state, mismatch_path)
+            actual = self.json_pointer_value(device.transaction_state, mismatch_path)
             if expected is self.MISSING or actual is self.MISSING:
                 _LOG.error(
                     "[%s] Receiver did not apply transaction path %s",
