@@ -54,6 +54,24 @@ def test_device_and_coordinator_share_one_lock_and_update_channel():
     assert device._ensure_transactions() is coordinator
 
 
+def test_coordinator_owns_receiver_update_and_error_notifications():
+    device = make_device()
+    coordinator = device._transactions
+
+    coordinator.notify_state_update(["/volume", "/cal/vpl"])
+    assert coordinator.state_update_paths == {"/volume", "/cal/vpl"}
+    assert coordinator.state_update_event.is_set()
+
+    coordinator.state_update_event.clear()
+    coordinator.notify_receiver_error("receiver rejected command")
+    assert coordinator.error == "receiver rejected command"
+    assert coordinator.state_update_event.is_set()
+
+    coordinator.state_update_event.clear()
+    coordinator.wake_waiters()
+    assert coordinator.state_update_event.is_set()
+
+
 def test_device_compatibility_properties_delegate_error_and_timeout():
     device = make_device()
     coordinator = device._transactions
