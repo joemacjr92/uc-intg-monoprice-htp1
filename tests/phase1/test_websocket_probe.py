@@ -5,7 +5,12 @@ import socket
 
 import websockets
 
-from intg_monoprice_htp1.device import probe_htp1
+try:
+    from intg_monoprice_htp1.probe import probe_htp1
+except ModuleNotFoundError as err:
+    if err.name != "intg_monoprice_htp1.probe":
+        raise
+    from intg_monoprice_htp1.device import probe_htp1
 
 
 def test_probe_succeeds_on_configured_port_and_requests_state():
