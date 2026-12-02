@@ -550,6 +550,8 @@ class HTP1Device(WebSocketDevice):
     def _json_pointer_value(state: Any, path: str) -> Any:
         return HTP1TransactionCoordinator.json_pointer_value(state, path)
 
+    # Retained as compatibility helpers for existing device-level tests and
+    # callers. The coordinator deliberately calls its own implementations.
     def _transaction_mismatch_path(
         self, expected_state: dict[str, Any], operations: list[dict[str, Any]]
     ) -> str | None:
@@ -563,11 +565,6 @@ class HTP1Device(WebSocketDevice):
     @staticmethod
     def _paths_overlap(first: str, second: str) -> bool:
         return HTP1TransactionCoordinator.paths_overlap(first, second)
-
-    async def _wait_for_transaction_update_locked(
-        self, expected_state: dict[str, Any], operations: list[dict[str, Any]]
-    ) -> None:
-        await self._ensure_transactions().wait_for_update_locked(expected_state, operations)
 
     async def _execute_transaction_locked(
         self,

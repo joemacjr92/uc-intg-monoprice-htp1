@@ -10,7 +10,7 @@ import copy
 import json
 import logging
 import re
-from typing import Any
+from typing import Any, Protocol
 
 from intg_monoprice_htp1.json_patch import apply_json_patch
 
@@ -20,6 +20,27 @@ STATE_REFRESH_TIMEOUT = 5.0
 WRITE_CONVERGENCE_TIMEOUT = 2.0
 
 
+class _TransactionDevice(Protocol):
+    """Explicit HTP-1 device boundary required by transaction coordination."""
+
+    _ws: Any
+    _state: dict[str, Any] | None
+    _state_ready: asyncio.Event
+    _connection_generation: int
+
+    @property
+    def is_connected(self) -> bool: ...
+
+    @property
+    def log_id(self) -> str: ...
+
+    async def send_message(self, message: str) -> bool: ...
+
+    def _invalidate_state(self, reason: str) -> None: ...
+
+    def _dirac_commands_blocked(self) -> bool: ...
+
+
 class HTP1TransactionCoordinator:
     """Serialize and verify state-changing operations against the HTP-1."""
 
@@ -27,7 +48,7 @@ class HTP1TransactionCoordinator:
 
     def __init__(
         self,
-        device: Any,
+        device: _TransactionDevice,
         *,
         state_refresh_timeout: float = STATE_REFRESH_TIMEOUT,
         write_convergence_timeout: float = WRITE_CONVERGENCE_TIMEOUT,
@@ -114,7 +135,7 @@ class HTP1TransactionCoordinator:
         for path in dict.fromkeys(operation["path"] for operation in operations):
             expected = self.json_pointer_value(expected_state, path)
             actual = self.json_pointer_value(device._state, path)
-            if expected is device._MISSING or actual is device._MISSING:
+            if expected is self.MISSING or actual is self.MISSING:
                 if expected is not actual:
                     return path
             elif expected != actual:
@@ -142,7 +163,7 @@ class HTP1TransactionCoordinator:
         """Wait briefly for a relevant live patch; full snapshot remains authoritative."""
         device = self.device
         paths = [operation["path"] for operation in operations]
-        if device._transaction_matches_state(expected_state, operations):
+        if self.matches_state(expected_state, operations):
             return
 
         deadline = asyncio.get_running_loop().time() + self.write_convergence_timeout
@@ -150,11 +171,11 @@ class HTP1TransactionCoordinator:
             if self.error:
                 return
             relevant_update = any(
-                device._paths_overlap(updated, target)
+                self.paths_overlap(updated, target)
                 for updated in self.state_update_paths
                 for target in paths
             )
-            if relevant_update and device._transaction_matches_state(expected_state, operations):
+            if relevant_update and self.matches_state(expected_state, operations):
                 return
 
             remaining = deadline - asyncio.get_running_loop().time()
@@ -214,7 +235,7 @@ class HTP1TransactionCoordinator:
         if not await device.send_message(f"changemso {payload}"):
             return False
 
-        await device._wait_for_transaction_update_locked(expected_state, operations)
+        await self.wait_for_update_locked(expected_state, operations)
         if self.error:
             _LOG.warning(
                 "[%s] Receiver rejected state transaction: %s",
@@ -226,9 +247,9 @@ class HTP1TransactionCoordinator:
         # Keep the full getmso fallback when no matching update arrived.
         if not (
             not refresh_after_update
-            and device._transaction_matches_state(expected_state, operations)
+            and self.matches_state(expected_state, operations)
         ):
-            if not await device._refresh_state_locked():
+            if not await self.refresh_state_locked():
                 return False
         if self.error:
             _LOG.warning(
@@ -237,14 +258,14 @@ class HTP1TransactionCoordinator:
                 self.error,
             )
             return False
-        mismatch_path = device._transaction_mismatch_path(expected_state, operations)
+        mismatch_path = self.mismatch_path(expected_state, operations)
         if mismatch_path is None:
             return True
         if mismatch_path == "<no state>":
             _LOG.error("[%s] Receiver did not apply transaction path: no state returned", device.log_id)
         else:
-            expected = device._json_pointer_value(expected_state, mismatch_path)
-            actual = device._json_pointer_value(device._state, mismatch_path)
+            expected = self.json_pointer_value(expected_state, mismatch_path)
+            actual = self.json_pointer_value(device._state, mismatch_path)
             if expected is self.MISSING or actual is self.MISSING:
                 _LOG.error(
                     "[%s] Receiver did not apply transaction path %s",
