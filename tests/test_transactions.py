@@ -10,7 +10,7 @@ from unittest.mock import AsyncMock, Mock
 import pytest
 
 from intg_monoprice_htp1.config import HTP1Config
-from intg_monoprice_htp1.device import HTP1Device
+from intg_monoprice_htp1.device import DiracLifecycleState, HTP1Device
 from intg_monoprice_htp1.transactions import HTP1TransactionCoordinator
 
 
@@ -335,9 +335,7 @@ async def test_empty_transaction_is_a_noop_even_without_receiver_state():
 @pytest.mark.asyncio
 async def test_transaction_is_blocked_during_dirac_unless_explicitly_allowed():
     device = make_device({"volume": -30})
-    device._dirac_lifecycle_state = __import__(
-        "intg_monoprice_htp1.device", fromlist=["DiracLifecycleState"]
-    ).DiracLifecycleState.APPLYING
+    device._dirac_lifecycle_state = DiracLifecycleState.APPLYING
 
     result = await device._execute_transaction_locked(
         [{"op": "replace", "path": "/volume", "value": -29}]
