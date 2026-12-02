@@ -426,6 +426,32 @@ class HTP1Device(WebSocketDevice):
             and not info.get("addon")
         )
 
+    def _parse_inputs(self) -> None:
+        """Refresh input selection state through the shared pure state parser.
+
+        Retained as a compatibility entry point for existing callers and tests;
+        the parsing rules remain centralized in state_parser.py.
+        """
+        if not self._state:
+            return
+        parsed = parse_state(
+            self._state,
+            dirac_display_held=self._dirac_display_held,
+            current_dirac_slot_name=self.dirac_slot_name,
+            dirac_status_text=(
+                None
+                if self._dirac_lifecycle_state
+                in {DiracLifecycleState.IDLE, DiracLifecycleState.COMPLETE}
+                else self.dirac_status_text
+            ),
+            is_connected=self.is_connected,
+            log_id=self.log_id,
+        )
+        if parsed is None:
+            return
+        self.current_source = parsed.current_source
+        self.source_list = parsed.source_list
+
     def _parse_state(self) -> None:
         """Parse the current MSO snapshot and publish its derived device values."""
         if not self._state:
