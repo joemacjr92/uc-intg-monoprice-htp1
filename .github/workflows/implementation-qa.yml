@@ -81,7 +81,7 @@ jobs:
 
       - name: Run Phase 3 BEQ operation and sub1 routing harness
         working-directory: implementation
-        run: python -m pytest -q ../qa/tests/test_beq_operations.py
+        run: python -m pytest -q ../qa/tests/test_beq_operations.py --cov=intg_monoprice_htp1.beq --cov-report=term-missing
 
       - name: Run Phase 0 compatibility tests
         working-directory: implementation
