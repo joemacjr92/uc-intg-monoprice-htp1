@@ -112,7 +112,10 @@ def _parse_inputs(state: dict) -> dict:
         label = info.get("label", input_id_entry)
         if not isinstance(label, str):
             continue
-        if _is_eligible_input(info):
+        has_display_label = (
+            isinstance(info.get("label"), str) and bool(info["label"].strip())
+        )
+        if _is_eligible_input(info) and has_display_label:
             source_list.append(label)
         if input_id_entry == input_id:
             current_source = label
@@ -207,7 +210,7 @@ def _parse_sensor_data(
     state: dict,
     values: dict,
     *,
-    dirac_status_text: str,
+    dirac_status_text: str | None,
     is_connected: bool,
 ) -> dict:
     loudness = state.get("loudness", "off")
@@ -236,7 +239,11 @@ def _parse_sensor_data(
         "sound_mode": values["sound_mode_display"],
         "audio_format": values["audio_format"],
         "output_audio_format": values["output_audio_format"],
-        "dirac_slot": dirac_status_text,
+        "dirac_slot": (
+            dirac_status_text
+            if dirac_status_text is not None
+            else (values["dirac_slot_name"] or "Unknown")
+        ),
         "video_mode": values["video_mode"],
         "connection": "Connected" if is_connected else "Disconnected",
         "beq_active": beq_active or "None",
@@ -249,7 +256,7 @@ def parse_state(
     *,
     dirac_display_held: bool = False,
     current_dirac_slot_name: str = "",
-    dirac_status_text: str = "",
+    dirac_status_text: str | None = None,
     is_connected: bool = False,
     log_id: str = "HTP-1",
 ) -> ParsedHTP1State | None:
