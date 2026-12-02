@@ -142,6 +142,58 @@ async def test_execute_accepts_matching_live_patch_without_full_refresh():
     assert coordinator.error is None
 
 
+
+@pytest.mark.asyncio
+async def test_coordinator_does_not_delegate_transaction_logic_back_to_device():
+    """Coordinator internals stay inside the coordinator, not legacy device wrappers."""
+    device = make_device({"volume": -30})
+    coordinator = device._transactions
+
+    async def send(message):
+        assert message.startswith("changemso ")
+        device._state["volume"] = -29
+        coordinator.state_update_paths.add("/volume")
+        coordinator.state_update_event.set()
+        return True
+
+    device.send_message = AsyncMock(side_effect=send)
+
+    # These legacy device helpers remain available to existing callers/tests,
+    # but the coordinator must not use them internally.
+    device._transaction_matches_state = Mock(
+        side_effect=AssertionError("coordinator called device match wrapper")
+    )
+    device._transaction_mismatch_path = Mock(
+        side_effect=AssertionError("coordinator called device mismatch wrapper")
+    )
+    device._paths_overlap = Mock(
+        side_effect=AssertionError("coordinator called device path wrapper")
+    )
+    device._json_pointer_value = Mock(
+        side_effect=AssertionError("coordinator called device JSON Pointer wrapper")
+    )
+    device._wait_for_transaction_update_locked = AsyncMock(
+        side_effect=AssertionError("coordinator called device wait wrapper")
+    )
+    device._refresh_state_locked = AsyncMock(
+        side_effect=AssertionError("coordinator called device refresh wrapper")
+    )
+
+    result = await coordinator.execute_locked(
+        [{"op": "replace", "path": "/volume", "value": -29}],
+        refresh_after_update=False,
+    )
+
+    assert result is True
+    device._transaction_matches_state.assert_not_called()
+    device._transaction_mismatch_path.assert_not_called()
+    device._paths_overlap.assert_not_called()
+    device._json_pointer_value.assert_not_called()
+    device._wait_for_transaction_update_locked.assert_not_awaited()
+    device._refresh_state_locked.assert_not_awaited()
+    device.send_message.assert_awaited_once()
+
+
 @pytest.mark.asyncio
 async def test_execute_falls_back_to_full_refresh_when_live_patch_is_missing():
     device = make_device({"volume": -30}, convergence_timeout=0.001)
