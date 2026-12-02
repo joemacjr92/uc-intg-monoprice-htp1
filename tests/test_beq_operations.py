@@ -192,11 +192,4 @@ def test_realistic_mso_fixture_keeps_new_beq_operations_on_sub1():
     assert len(new_tag_paths) == 1
     assert new_tag_paths[0].startswith("/peq/slots/")
     assert new_tag_paths[0].endswith("/channels/sub1/beq")
-    assert all(
-        "/channels/sub1/" in path
-        for path in channel_paths(operations)
-        if path not in {
-            "/peq/slots/0/channels/sub1/Fc",
-            "/peq/slots/0/channels/sub1/gaindB",
-        }
-    )
+    assert all("/channels/sub1/" in path for path in channel_paths(operations))
