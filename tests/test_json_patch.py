@@ -1,6 +1,11 @@
 import pytest
 
-from intg_monoprice_htp1.json_patch import apply_json_patch
+try:
+    from intg_monoprice_htp1.json_patch import apply_json_patch
+except ModuleNotFoundError as err:
+    if err.name != "intg_monoprice_htp1.json_patch":
+        raise
+    from intg_monoprice_htp1.device import apply_json_patch
 
 
 def test_dictionary_add_replace_and_remove_with_json_pointer_escaping():
