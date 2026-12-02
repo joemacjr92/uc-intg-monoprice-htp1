@@ -1,6 +1,6 @@
 import pytest
 
-from intg_monoprice_htp1.device import apply_json_patch
+from intg_monoprice_htp1.json_patch import apply_json_patch
 
 
 def test_dictionary_add_replace_and_remove_with_json_pointer_escaping():
