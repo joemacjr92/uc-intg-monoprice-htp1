@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING, Any
 from ucapi import StatusCodes
 from ucapi.number import Attributes, Commands, DeviceClasses, DisplayMode, Options, States
 from ucapi_framework import NumberEntity
+from intg_monoprice_htp1.number_specs import NUMBER_CONTROL_SPECS
 
 if TYPE_CHECKING:
     from intg_monoprice_htp1.config import HTP1Config
@@ -180,45 +181,16 @@ def create_numbers(config: HTP1Config, device: HTP1Device) -> list[HTP1Number]:
 
     entities = [
         HTP1Number(
-            f"number.{device_id}.seat_shaker_trim",
-            f"{name} Seat Shaker Trim",
+            f"number.{device_id}.{control}",
+            f"{name} {spec['label']}",
             device,
-            "seat_shaker_trim",
-            -24,
-            6,
-            1,
-            0,
-        ),
-        HTP1Number(
-            f"number.{device_id}.seat_shaker_lfe_gain",
-            f"{name} Seat Shaker LFE Gain",
-            device,
-            "seat_shaker_lfe_gain",
-            0,
-            12,
-            0.5,
-            1,
-        ),
-        HTP1Number(
-            f"number.{device_id}.center_channel_trim",
-            f"{name} Center Channel Trim",
-            device,
-            "center_channel_trim",
-            -12,
-            12,
-            0.25,
-            2,
-        ),
-        HTP1Number(
-            f"number.{device_id}.main_lfe_channel_trim",
-            f"{name} Main LFE Channel Trim",
-            device,
-            "main_lfe_channel_trim",
-            -12,
-            12,
-            0.25,
-            2,
-        ),
+            control,
+            spec["min"],
+            spec["max"],
+            spec["step"],
+            spec["decimals"],
+        )
+        for control, spec in NUMBER_CONTROL_SPECS.items()
     ]
 
     _LOG.info("Created %d Number entities for %s", len(entities), name)

@@ -21,6 +21,7 @@ import websockets
 from ucapi_framework import WebSocketDevice, DeviceEvents
 from intg_monoprice_htp1.config import HTP1Config
 from intg_monoprice_htp1.displayvalues import sound_mode_display_values, sound_mode_native_values
+from intg_monoprice_htp1.number_specs import NUMBER_CONTROL_SPECS, VALID_SEAT_SHAKER_OUTPUTS
 
 _LOG = logging.getLogger(__name__)
 
@@ -66,44 +67,6 @@ _DIRAC_LIFECYCLE_TRANSITIONS = {
     DiracLifecycleState.COMPLETE: {DiracLifecycleState.REQUESTED},
     DiracLifecycleState.FAILED: {DiracLifecycleState.REQUESTED},
 }
-SEAT_SHAKER_TRIM_MIN = -24
-SEAT_SHAKER_TRIM_MAX = 6
-# The HTP-1 has 16 XLR outputs plus the Mix Out. MSO identifies these
-# selectable outputs as mono1 through mono17; any of them can carry the shaker.
-VALID_SEAT_SHAKER_OUTPUTS = frozenset(f"mono{index}" for index in range(1, 18))
-
-NUMBER_CONTROL_SPECS = {
-    "seat_shaker_trim": {
-        "path": "/shaker/trim",
-        "min": -24,
-        "max": 6,
-        "step": 1,
-        "requires_shaker_output": True,
-    },
-    "seat_shaker_lfe_gain": {
-        "path": "/shaker/lfegain",
-        "min": 0,
-        "max": 12,
-        "step": 0.5,
-        "requires_shaker_output": True,
-    },
-    "center_channel_trim": {
-        "path": "/channeltrim/channels/c",
-        "min": -12,
-        "max": 12,
-        "step": 0.25,
-        "requires_shaker_output": False,
-    },
-    "main_lfe_channel_trim": {
-        "path": "/channeltrim/channels/lfe",
-        "min": -12,
-        "max": 12,
-        "step": 0.25,
-        "requires_shaker_output": False,
-    },
-}
-
-
 def _as_dict(value: Any) -> dict:
     """Return a nested state object only when it has the expected shape."""
     return value if isinstance(value, dict) else {}
@@ -1400,7 +1363,7 @@ class HTP1Device(WebSocketDevice):
         if (
             isinstance(trim, bool)
             or not isinstance(trim, int)
-            or not SEAT_SHAKER_TRIM_MIN <= trim <= SEAT_SHAKER_TRIM_MAX
+            or not NUMBER_CONTROL_SPECS["seat_shaker_trim"]["min"] <= trim <= NUMBER_CONTROL_SPECS["seat_shaker_trim"]["max"]
         ):
             _LOG.warning("[%s] Rejecting invalid seat shaker trim: %r", self.log_id, trim)
             return False
