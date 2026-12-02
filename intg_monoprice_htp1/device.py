@@ -78,11 +78,6 @@ def _as_dict(value: Any) -> dict:
     return value if isinstance(value, dict) else {}
 
 
-def _as_list(value: Any) -> list:
-    """Return a nested state array only when it has the expected shape."""
-    return value if isinstance(value, list) else []
-
-
 def _is_finite_number(value: Any) -> bool:
     """Check a JSON numeric value without leaking conversion overflow."""
     if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -91,11 +86,6 @@ def _is_finite_number(value: Any) -> bool:
         return math.isfinite(value)
     except OverflowError:
         return False
-
-
-def _number(value: Any, default: float = 0) -> float:
-    """Read a finite numeric state value without accepting booleans or strings."""
-    return value if _is_finite_number(value) else default
 
 
 class HTP1Device(WebSocketDevice):
