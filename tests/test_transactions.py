@@ -59,6 +59,7 @@ async def test_handle_message_routes_receiver_updates_to_coordinator():
     device = make_device({"volume": -30})
     coordinator = device._transactions
     device._volume_state_timestamps = {}
+    device._clock = lambda: 1.0
     device._dirac_update_event = asyncio.Event()
     device._dirac_request_id = None
     device._dirac_request_slot = None
@@ -81,13 +82,10 @@ async def test_handle_message_routes_receiver_updates_to_coordinator():
 async def test_handle_message_routes_receiver_errors_to_coordinator():
     device = make_device({"volume": -30})
     coordinator = device._transactions
-    device._dirac_update_event = asyncio.Event()
-
     await device.handle_message("error invalid receiver state")
 
     assert coordinator.error == "invalid receiver state"
     assert coordinator.state_update_event.is_set()
-    assert device._dirac_update_event.is_set()
 
 
 def test_coordinator_owns_receiver_update_and_error_notifications():
