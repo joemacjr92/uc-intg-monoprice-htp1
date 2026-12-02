@@ -54,6 +54,42 @@ def test_device_and_coordinator_share_one_lock_and_update_channel():
     assert device._ensure_transactions() is coordinator
 
 
+@pytest.mark.asyncio
+async def test_handle_message_routes_receiver_updates_to_coordinator():
+    device = make_device({"volume": -30})
+    coordinator = device._transactions
+    device._volume_state_timestamps = {}
+    device._dirac_update_event = asyncio.Event()
+    device._dirac_request_id = None
+    device._dirac_request_slot = None
+    device._parse_state = Mock()
+    device.push_update = Mock()
+
+    await device.handle_message(
+        'msoupdate [{"op":"replace","path":"/volume","value":-29}]'
+    )
+
+    assert device._state["volume"] == -29
+    assert coordinator.state_update_paths == {"/volume"}
+    assert coordinator.state_update_event.is_set()
+    assert device._dirac_update_event.is_set()
+    device._parse_state.assert_called_once_with()
+    device.push_update.assert_called_once_with()
+
+
+@pytest.mark.asyncio
+async def test_handle_message_routes_receiver_errors_to_coordinator():
+    device = make_device({"volume": -30})
+    coordinator = device._transactions
+    device._dirac_update_event = asyncio.Event()
+
+    await device.handle_message("error invalid receiver state")
+
+    assert coordinator.error == "invalid receiver state"
+    assert coordinator.state_update_event.is_set()
+    assert device._dirac_update_event.is_set()
+
+
 def test_coordinator_owns_receiver_update_and_error_notifications():
     device = make_device()
     coordinator = device._transactions
