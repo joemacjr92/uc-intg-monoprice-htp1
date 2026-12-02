@@ -103,6 +103,7 @@ def test_parses_power_volume_mute_real_inputs_modes_and_formats(device):
     assert device.get_sensor_value("beq_active") == "None"
     assert device.get_sensor_value("loudness") == "Off"
     assert device.get_sensor_value("night_mode") == "Off"
+    assert device.get_sensor_value("dirac_slot") == "6 Point Directional"
 
 
 def test_dirac_slot_parsing_uses_real_slots_and_handles_modes(device):
