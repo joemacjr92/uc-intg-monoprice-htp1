@@ -412,6 +412,20 @@ class HTP1Device(WebSocketDevice):
             return False
         return cal["vpl"] < cal["vph"]
 
+    @staticmethod
+    def _is_eligible_input(info: Any) -> bool:
+        """Return whether an input can be selected directly by the user.
+
+        Add-on audio sources are started by their owning player and are
+        intentionally hidden from manual input selection, even if malformed
+        or older state reports them as visible.
+        """
+        return (
+            isinstance(info, dict)
+            and info.get("visible") is True
+            and not info.get("addon")
+        )
+
     def _parse_state(self) -> None:
         """Parse the current MSO snapshot and publish its derived device values."""
         if not self._state:
@@ -421,7 +435,12 @@ class HTP1Device(WebSocketDevice):
             self._state,
             dirac_display_held=self._dirac_display_held,
             current_dirac_slot_name=self.dirac_slot_name,
-            dirac_status_text=self.dirac_status_text,
+            dirac_status_text=(
+                None
+                if self._dirac_lifecycle_state
+                in {DiracLifecycleState.IDLE, DiracLifecycleState.COMPLETE}
+                else self.dirac_status_text
+            ),
             is_connected=self.is_connected,
             log_id=self.log_id,
         )
