@@ -236,7 +236,8 @@ async def test_missing_out_of_band_confirmation_uses_one_getmso_fallback():
         return True
 
     device.send_message = send_message
-    device._refresh_state_locked = AsyncMock(side_effect=refresh_state)
+    coordinator = device._ensure_transactions()
+    coordinator.refresh_state_locked = AsyncMock(side_effect=refresh_state)
 
     success = await device._execute_transaction_locked(
         [{"op": "replace", "path": "/channeltrim/channels/c", "value": 0.5}],
@@ -244,7 +245,7 @@ async def test_missing_out_of_band_confirmation_uses_one_getmso_fallback():
     )
 
     assert success is True
-    device._refresh_state_locked.assert_awaited_once()
+    coordinator.refresh_state_locked.assert_awaited_once()
 
 
 @pytest.mark.asyncio
