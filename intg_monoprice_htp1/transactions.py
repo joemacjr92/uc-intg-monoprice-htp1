@@ -61,6 +61,20 @@ class HTP1TransactionCoordinator:
         self.state_refresh_timeout = state_refresh_timeout
         self.write_convergence_timeout = write_convergence_timeout
 
+    def notify_state_update(self, paths: list[str]) -> None:
+        """Record receiver patch paths and wake the active transaction waiter."""
+        self.state_update_paths.update(paths)
+        self.state_update_event.set()
+
+    def notify_receiver_error(self, error: str) -> None:
+        """Record a receiver command rejection and wake the active transaction."""
+        self.error = error
+        self.state_update_event.set()
+
+    def wake_waiters(self) -> None:
+        """Wake transaction waiters when the receiver snapshot becomes unusable."""
+        self.state_update_event.set()
+
     async def refresh_state_locked(self) -> bool:
         """Request a fresh receiver snapshot through the device boundary."""
         return await self.device.refresh_transaction_state(self.state_refresh_timeout)
