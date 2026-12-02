@@ -85,15 +85,19 @@ The integration provides live status for:
 
 **Dirac Slot status**
 
-The **Dirac Slot** sensor reports the receiver's confirmed Dirac state and also makes an in-progress calibration change visible:
+The **Dirac Slot** sensor reports the HTP-1's confirmed Dirac calibration state and indicates when a calibration change is in progress.
 
 - **Calibration name** – the active, confirmed Dirac calibration.
 - **Dirac Bypass** – Dirac is bypassed.
 - **Dirac Off** – Dirac is off.
-- **Loading <target>** – the HTP-1 has accepted a calibration change and is applying the requested slot. If the target name is not available, the sensor displays **Loading calibration**.
-- **Not applied: <reason>** – the requested change was refused or could not be completed.
+- **Loading <target>** – the HTP-1 has accepted a calibration change and is applying the requested slot. If the target name isn't available, the sensor displays **Loading calibration**.
+- **Not applied: <reason>** – the requested calibration change was refused, failed, or could not be confirmed.
 
-The HTP-1 can report the requested slot index before its DSP has finished applying that calibration. During this interval, the sensor displays **Loading <target>** rather than presenting the requested slot as already active. After the change completes, the integration reads the receiver's state and displays the confirmed result. If the change fails, the sensor displays **Not applied: <reason>**—it does not continue to show the previous calibration name. The integration retains the last confirmed calibration internally, so the failed target is not treated as active. Common reasons include **standby**, **busy**, and **timeout**; other failures display the available error text.
+A calibration request is not considered successful just because the HTP-1 acknowledges it. The integration waits for the change to complete and verifies the resulting calibration state before reporting it as active.
+
+If a change fails or cannot be confirmed, the sensor displays the failure reason rather than presenting the requested calibration as active. The last confirmed calibration is retained internally, but the receiver's actual state may be uncertain if communication was interrupted.
+
+Common failure reasons include **standby**, **busy**, and **timeout**. Other receiver errors may also be displayed.
 
 ### Number entities
 
@@ -204,13 +208,13 @@ Use the Remote entity's built-in pages or its available commands in Remote activ
 
 ### During a Dirac calibration change
 
-A Dirac change is acknowledged once the HTP-1 accepts it; the integration then monitors the receiver until the change completes. While the receiver is applying the calibration:
+The HTP-1 temporarily restricts other control operations while it applies a Dirac calibration.
 
-- Volume up/down and absolute volume requests are held and consolidated rather than sent individually. After successful completion and state confirmation, at most one volume adjustment is sent, using the receiver's calibration limits and the normal 5 dB maximum-change protection.
-- Other state-changing commands—including power, mute, input, surround mode, BEQ, Seat Shaker, menu, and IR commands—are temporarily rejected. Retry them after the Dirac change completes.
-- If the receiver refuses the change, times out, or disconnects, the held volume requests are discarded. The last confirmed calibration remains displayed.
+- Volume adjustments are held and consolidated while the calibration is applying. After successful completion, the integration applies the resulting volume request if it can do so safely.
+- Other state-changing commands, including power, mute, input, surround mode, BEQ, Seat Shaker, menu, and IR commands, are temporarily unavailable. Retry them after the calibration change completes.
+- If the calibration change fails, times out, or the connection is lost, pending volume adjustments are discarded rather than applied using potentially outdated calibration values.
 
-This avoids competing writes while the HTP-1's DSP is busy and prevents a burst of queued volume presses from becoming a sudden volume jump.
+Check the **Dirac Slot** sensor for the final status before assuming a requested calibration is active.
 
 ## ❤️ Support Development ❤️
 If you find this integration useful, consider supporting development:
