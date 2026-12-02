@@ -421,12 +421,7 @@ class HTP1Device(WebSocketDevice):
             self._state,
             dirac_display_held=self._dirac_display_held,
             current_dirac_slot_name=self.dirac_slot_name,
-            dirac_status_text=(
-                None
-                if self._dirac_lifecycle_state
-                in {DiracLifecycleState.IDLE, DiracLifecycleState.COMPLETE}
-                else self.dirac_status_text
-            ),
+            dirac_status_text=self.dirac_status_text,
             is_connected=self.is_connected,
             log_id=self.log_id,
         )
