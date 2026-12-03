@@ -1,0 +1,135 @@
+# QA Testing Strategy — HTP-1 Integration
+
+**Status:** Assessment and proposed operating model  
+**Reviewed:** 2026-12-03  
+**Scope:** QA workflows and test ownership on `tests-and-docs`; no production-code changes
+
+## Goals
+
+The testing system should give fast feedback while a feature is being developed, broaden coverage when a change is substantial, and provide a deliberate final regression check before integration or release work.
+
+A green result must always say exactly:
+- which implementation commit was tested;
+- which QA/test commit was used;
+- which test tier and suites actually ran;
+- whether the run was automated, simulator/fake-receiver, or physical hardware.
+
+A passing focused run is not a full regression result. CI cannot prove physical Remote/HTP-1 behavior.
+
+## Findings in the current workflow layout
+
+The current layout has useful pieces, but the boundaries between them are unclear:
+
+1. `.github/workflows/tests.yml` runs on every push to `tests-and-docs`. It runs focused Number/JSON Patch checks and the Phase 5 transaction tests against a hard-coded `feature-validation` ref. It is the closest thing to a fast feedback tier, but its name understates its scope and it cannot select the active feature branch.
+2. `phase0-qa.yml` and `phase1-qa.yml` both run the same broad existing regression suite, excluding Phase 0 and Phase 1, before running their own additional tests. This repeats work and creates two workflow entry points for what is effectively one broader regression tier.
+3. Both Phase 0 and Phase 1 workflows had stale manual defaults and fallback refs to the deleted `dev-number-entities` branch. The checkout failed before Python setup or test execution. Those refs are being corrected to `feature-validation`.
+4. `implementation-qa.yml` is a manually selected candidate-ref workflow and is the closest thing to a final QA gate. It runs a broad suite plus separate phase-specific suites, focused Number and transaction suites, TLS tests, repeated Dirac stress, and a read-only external BEQ catalogue validation. Several of those test groups overlap with the general regression suite and with each other.
+5. Workflow names and boundaries still reflect historical implementation phases (Phase 0–5) rather than the decisions a developer needs to make: “Did my change work?”, “Did I break adjacent behavior?”, and “Is this candidate ready for final review?”
+
+The main problem is not that there are too many tests. It is that the same tests are orchestrated by multiple workflows without a clearly documented purpose, and the implementation ref is not consistently selected or reported.
+
+## Proposed three-tier model
+
+### Tier 1 — Focused development checks
+
+**Purpose:** Fast feedback during active feature development; run frequently, ideally after each meaningful development change.
+
+**What runs:**
+- The directly affected test module(s) and their closest boundary tests.
+- A small shared smoke set for critical interfaces where it is cheap and useful.
+- Fast correctness lint checks (at minimum Ruff F rules) for changed Python areas.
+- No repeated stress loops or external catalogue fetch.
+
+**How it runs:**
+- Local focused pytest commands while iterating.
+- A lightweight GitHub Actions workflow dispatch against the active `feature/*` branch or, preferably, the exact candidate commit SHA.
+- A push to `tests-and-docs` can still run the default quick smoke set against `feature-validation`, which validates new/changed QA tests against the current baseline. It does not automatically test an unmerged feature branch.
+
+**Expected feedback:** Minutes, not a full-suite wait.
+
+**Important:** The active test selection should be explicit. Do not run only Number and transaction tests for a BEQ, parser, WebSocket, or Dirac change and call that “focused QA.” Each feature phase should identify its focused suite and the relevant neighboring tests.
+
+### Tier 2 — Broader change/regression checks
+
+**Purpose:** Validate a substantial change, a completed feature phase, a refactor affecting shared boundaries, or a candidate before merging into the integration branch.
+
+**What runs:**
+- The complete general regression suite.
+- The relevant compatibility and regression-gap suites (including Phase 0/Phase 1 coverage where applicable).
+- Focused tests for the changed subsystem and directly coupled subsystems.
+- Focused correctness lint.
+- Coverage reporting for changed/high-risk modules where it adds useful evidence.
+
+**How it runs:**
+- Manually dispatch against the selected feature branch or exact commit SHA when a significant development milestone is reached.
+- It should be one clearly named workflow, not two workflows each repeating the same broad baseline suite.
+- Do not run expensive repeated stress loops by default at this tier; run a single representative stress check only when the change touches concurrency/lifecycle behavior and the test is reasonably bounded.
+
+**Expected feedback:** A more substantial check, used at meaningful milestones rather than every small edit.
+
+### Tier 3 — Full final regression gate
+
+**Purpose:** Highest-confidence automated check before a production integration decision, upstream PR preparation, or release candidate review.
+
+**What runs:**
+- Every maintained automated test, with no accidental exclusions.
+- Focused correctness lint and any agreed static checks.
+- High-risk concurrency/lifecycle stress tests repeated in isolation.
+- Read-only BEQ catalogue build/structural validation against the current upstream source.
+- Coverage reports as diagnostic evidence, not as a substitute for assertions or acceptance criteria.
+- A clear test summary that records implementation SHA, QA SHA, Python/dependency versions, suites, and outcomes.
+
+**How it runs:**
+- Manual dispatch against an immutable implementation commit SHA.
+- No ARM packaging, release, tag, deployment, or GitHub Pages publishing.
+- If the complete suite cannot be run in one pytest invocation because of import-mode or fixture constraints, retain explicit suite partitions, document why, and ensure the partitions are non-overlapping except for intentionally repeated stress/diagnostic runs.
+
+**Expected feedback:** Longest run; reserved for final checks, not routine iteration.
+
+## Suggested mapping to existing files
+
+| Current workflow | Current role | Proposed role |
+|---|---|---|
+| `tests.yml` | Push-triggered Number + transaction focus | Tier 1 fast checks; add explicit candidate-ref and test-group selection when the workflow design is next consolidated |
+| `phase0-qa.yml` | Broad common regression + Phase 0 | Fold into one Tier 2 regression workflow |
+| `phase1-qa.yml` | Same broad common regression + Phase 1/stress/TLS | Fold into the same Tier 2 workflow; keep only distinct checks |
+| `implementation-qa.yml` | Manual comprehensive candidate QA + BEQ catalogue validation | Tier 3 final gate; remove unnecessary duplicate test execution after confirming suite compatibility |
+| `build.yml` | Production build/release workflow on `main` | Keep separate; never use as a QA tier |
+
+This mapping is a design recommendation, not an instruction to delete or merge workflows immediately. First repair the broken refs and preserve a working baseline. Then consolidate deliberately in a separate QA-only change.
+
+## Ref and reproducibility policy
+
+1. Every workflow that checks out implementation code must expose or clearly document the implementation ref.
+2. Defaults for ordinary regression against the current baseline should be `feature-validation`, never a historical/deleted development branch.
+3. For a feature branch, dispatch with its exact commit SHA when practical. A branch name can move during a run; an SHA makes the result reproducible.
+4. The workflow summary should print both the resolved implementation SHA and the QA branch SHA.
+5. QA code and workflow files stay on `tests-and-docs`. The implementation is checked out into a separate path. Never merge the QA branch into `main`, `feature-validation`, or an upstream PR.
+6. A test workflow failure before test execution (checkout, dependency setup, runner setup) is an infrastructure/configuration failure, not a test regression. Report the last completed step and distinguish “tests not run” from “tests failed.”
+
+## Test organization and ownership
+
+- Organize tests by behavior and subsystem, not only by the historical phase in which they were introduced.
+- Keep focused test commands close to the feature/phase plan so the developer knows what to run after a code change.
+- Maintain a small, stable smoke selection for fast feedback; do not let it silently become the only tests run.
+- Avoid running the same general regression suite in multiple workflows unless the duplication is intentional and justified (for example, coverage instrumentation or a stress repeat).
+- A suite excluded from a broad run must be run elsewhere in that tier, and the reason must be explicit. The final tier must account for every maintained test.
+- Keep fixtures and regression-gap tests. Do not reduce coverage merely to make CI faster.
+- Keep physical hardware acceptance separate, with exact build, Remote version, HTP-1 firmware, operation, and observed result recorded.
+
+## Recommended operating sequence for a feature
+
+1. Identify the changed behavior and list its focused tests plus adjacent safety-critical tests.
+2. Iterate locally with Tier 1 commands.
+3. Dispatch Tier 1 against the candidate branch/SHA when useful.
+4. At a meaningful milestone, dispatch Tier 2 against the candidate SHA.
+5. Address failures and rerun the relevant tier; do not mask a failing test by moving it to a non-blocking diagnostic step.
+6. Before integration/upstream preparation, run Tier 3 against the exact candidate SHA.
+7. Record automated evidence separately from physical Remote/HTP-1 acceptance.
+8. Only then make the separately approved branch/PR/release decision.
+
+## Immediate cleanup performed alongside this assessment
+
+- Corrected `phase0-qa.yml` and `phase1-qa.yml` so their manual defaults and fallback checkout refs use `feature-validation`.
+- No production source, production branches, tests, fixtures, or release workflows were changed.
+- The next recommended QA-only task is to consolidate the duplicate Phase 0/Phase 1 regression orchestration into one Tier 2 workflow and make Tier 1 selectable by subsystem and candidate ref. Keep that work separate from production changes and validate it with actual workflow runs.
