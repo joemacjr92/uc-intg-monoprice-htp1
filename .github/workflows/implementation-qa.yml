@@ -7,15 +7,6 @@ on:
         description: "Implementation branch, tag, or commit to validate"
         required: true
         type: string
-  workflow_dispatch:
-    inputs:
-      implementation_ref:
-        description: "Implementation branch, tag, or commit to validate"
-        required: true
-        default: feature-validation
-        type: string
-
-permissions:
   contents: read
 
 concurrency:
