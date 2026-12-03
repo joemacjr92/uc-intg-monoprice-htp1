@@ -1,0 +1,54 @@
+# Fork-only QA entry point.
+# DO NOT copy, cherry-pick, or include this workflow in any upstream PR to MaSe.
+# The reusable QA workflows and all tests/fixtures remain on tests-and-docs.
+
+name: Fork QA Dispatcher
+
+run-name: "QA ${{ inputs.tier }} — ${{ inputs.implementation_ref }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      tier:
+        description: "QA confidence tier to run"
+        required: true
+        type: choice
+        options:
+          - tier1
+          - tier2
+          - tier3
+        default: tier1
+      implementation_ref:
+        description: "Implementation branch, tag, or immutable commit SHA to validate"
+        required: true
+        type: string
+        default: feature-validation
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-qa-${{ inputs.tier }}-${{ inputs.implementation_ref }}
+  cancel-in-progress: false
+
+jobs:
+  tier1-focused:
+    if: inputs.tier == 'tier1'
+    name: Tier 1 — focused development checks
+    uses: joemacjr92/uc-intg-monoprice-htp1/.github/workflows/tests.yml@tests-and-docs
+    with:
+      implementation_ref: ${{ inputs.implementation_ref }}
+
+  tier2-regression:
+    if: inputs.tier == 'tier2'
+    name: Tier 2 — broader regression checks
+    uses: joemacjr92/uc-intg-monoprice-htp1/.github/workflows/phase1-qa.yml@tests-and-docs
+    with:
+      source_ref: ${{ inputs.implementation_ref }}
+
+  tier3-final:
+    if: inputs.tier == 'tier3'
+    name: Tier 3 — full final regression gate
+    uses: joemacjr92/uc-intg-monoprice-htp1/.github/workflows/implementation-qa.yml@tests-and-docs
+    with:
+      implementation_ref: ${{ inputs.implementation_ref }}
