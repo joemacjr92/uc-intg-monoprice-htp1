@@ -1,13 +1,6 @@
 name: Focused QA — Number and Transactions
 
 on:
-  workflow_dispatch:
-    inputs:
-      implementation_ref:
-        description: "Implementation branch, tag, or commit to validate"
-        required: true
-        type: string
-        default: "feature-validation"
   workflow_call:
     inputs:
       implementation_ref:
