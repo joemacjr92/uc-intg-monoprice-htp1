@@ -131,6 +131,16 @@ This mapping is a design recommendation, not an instruction to delete or merge w
 7. Record automated evidence separately from physical Remote/HTP-1 acceptance.
 8. Only then make the separately approved branch/PR/release decision.
 
+## Validation record for the stale-ref repair
+
+The corrected workflows were exercised against the current `feature-validation` implementation at `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57`:
+
+- [Phase 0 QA run 47133101081](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/47133101081), QA commit `13cb1f45c0139da5b6b97498ae86937ade507fe4`: checkout, common regression suite, and Phase 0 tests all passed.
+- [Phase 1 QA run 47133106601](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/47133106601), QA commit `29dd9af20831f346139a729995dfb95eff1283fa`: checkout, Ruff checks, common regression suite, Phase 0 compatibility, regression-gap tests, Phase 1 suite, five isolated Dirac stress repetitions, and TLS tests all passed.
+- [Focused QA run 47133840815](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/47133840815), QA commit `d28384a492ca903782efdd9e91ac762fcbe54739`: Number/JSON Patch and transaction coordinator jobs both passed after the path-filter/name cleanup.
+
+These results confirm the original failures were stale-ref checkout failures, not code/test regressions. They validate the current baseline, not any unmerged feature branch. A second Phase 1 run was also triggered by a later handoff-document commit and was redundant; the first complete Phase 1 run above is the verification result to retain.
+
 ## Immediate cleanup performed alongside this assessment
 
 - Corrected `phase0-qa.yml` and `phase1-qa.yml` so their manual defaults and fallback checkout refs use `feature-validation`.
