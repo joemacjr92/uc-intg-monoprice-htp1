@@ -46,17 +46,19 @@ jobs:
           repository: joemacjr92/uc-intg-monoprice-htp1
           ref: ${{ inputs.implementation_ref || 'feature-validation' }}
           path: implementation
+          persist-credentials: false
 
       - name: Record tested revisions
         working-directory: implementation
         env:
           IMPLEMENTATION_REF: ${{ inputs.implementation_ref || 'feature-validation' }}
         run: |
-          echo "## QA provenance" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Requested implementation ref: `$IMPLEMENTATION_REF`" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Implementation commit: `$(git rev-parse HEAD)`" >> "$GITHUB_STEP_SUMMARY"
-          echo "- QA commit: `$(git -C ../qa rev-parse HEAD)`" >> "$GITHUB_STEP_SUMMARY"
-          persist-credentials: false
+          {
+            printf '%s\\n' "## QA provenance"
+            printf '%s\\n' "- Requested implementation ref: $IMPLEMENTATION_REF"
+            printf '%s\\n' "- Implementation commit: $(git rev-parse HEAD)"
+            printf '%s\\n' "- QA commit: $(git -C ../qa rev-parse HEAD)"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
