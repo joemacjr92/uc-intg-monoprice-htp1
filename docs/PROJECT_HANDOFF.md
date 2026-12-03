@@ -18,7 +18,7 @@ Verified from GitHub on 2026-12-03 (production branch heads; documentation updat
 | Branch | Current purpose | Verified head |
 |---|---|---|
 | `main` | Pristine mirror of upstream production | `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57` |
-| `feature-validation` | Integration/validation baseline for future production work | `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57` |
+| `feature-validation` | Default branch and integration/validation baseline; contains one fork-only QA dispatcher exception | Verify live head before work |
 | `tests-and-docs` | QA tests, fixtures, handoff documentation, and QA workflows only | Verify live head before work |
 
 `main` and `feature-validation` currently point to the exact same commit and tree. This was deliberate: the user wanted a clean baseline so new development starts without an inherited divergence from upstream.
@@ -39,7 +39,7 @@ There were no open PRs in the fork when this state was checked. Always recheck b
 - **`main` is a pure copy of upstream.** Never develop on it, add fork-only workflows to it, or use it as a scratch branch.
 - **`feature-validation` is the integration/validation branch.** Keep it aligned with the production baseline and use it to validate integrated production changes.
 - **Focused production work belongs on a new `feature/*` branch created from the verified `feature-validation` baseline**, unless the user explicitly directs otherwise. Do not start implementation directly on `main` or `tests-and-docs`.
-- **`tests-and-docs` is exclusively QA and documentation.** It owns test suites, fixtures, QA workflows, test-only configuration, coverage assets, handoff documents, and validation records.
+- **`tests-and-docs` owns all QA implementation and documentation.** It owns test suites, fixtures, reusable QA workflows, test-only configuration, coverage assets, handoff documents, and validation records. The sole exception is the minimal manual-dispatch entry point `.github/workflows/qa-dispatcher.yml` on default branch `feature-validation`; it contains no tests or fixtures.
 - Do not infer branch state from old handoff SHAs. Check GitHub before creating, updating, merging, deleting, or comparing branches.
 - Do not force-push, reset, delete, repurpose, or rewrite branch history without explicit user approval. Preserve safety branches.
 
@@ -47,12 +47,12 @@ There were no open PRs in the fork when this state was checked. Always recheck b
 
 This is a strict upstream-leak prevention policy:
 
-1. All automated tests, test helpers, fixtures, captured test data, snapshots, coverage configuration/reports, test-only scripts, and QA-only workflows live only on `tests-and-docs`.
-2. Never copy, cherry-pick, merge, or temporarily place test assets on `feature-validation`, production `feature/*` branches, or `main`.
-3. QA workflows on `tests-and-docs` check out the selected production implementation branch and run the QA-owned tests against it. The current `tests.yml` jobs use `feature-validation` as the implementation source.
+1. All automated tests, test helpers, fixtures, captured test data, snapshots, coverage configuration/reports, test-only scripts, and reusable QA workflows live only on `tests-and-docs`. The one approved exception is `.github/workflows/qa-dispatcher.yml` on `feature-validation`; it is a fork-only dispatcher with no test logic.
+2. Never copy, cherry-pick, merge, or temporarily place test assets or reusable QA workflow logic on `feature-validation`, production `feature/*` branches, or `main`. The dispatcher itself is allowed only on `feature-validation` and must not travel into production feature branches or upstream PRs.
+3. The default-branch dispatcher calls reusable workflows pinned to `tests-and-docs`; those workflows check out the selected implementation ref separately and run the QA-owned tests against it. The default implementation ref is `feature-validation`.
 4. Never merge `tests-and-docs` into a production branch. Never use it as the source branch for an upstream PR.
 5. Production workflows must not check out the QA suite or run pytest. Production CI and packaging are separate from QA test execution.
-6. Before an upstream PR, inspect the complete diff and GitHub changed-file list. Explicitly confirm there are no tests, fixtures, QA workflows, handoff/validation documents, coverage artifacts, or test-only dependency changes.
+6. Before an upstream PR, inspect the complete diff and GitHub changed-file list. Explicitly confirm there are no tests, fixtures, QA workflows (especially `.github/workflows/qa-dispatcher.yml`), handoff/validation documents, coverage artifacts, or test-only dependency changes. Because production feature branches may be based on `feature-validation`, remove the inherited dispatcher from the upstream-PR head branch before opening the PR; its absence matches upstream and should not create a deletion in the PR diff.
 7. After branch/workflow changes, verify the live branch trees. Do not rely on branch names alone to claim test isolation.
 
 ### Upstream, release, and deployment approvals
@@ -68,7 +68,8 @@ The detailed assessment and proposed three-tier operating model are in [TEST_STR
 
 ### Current workflow state
 
-- `.github/workflows/tests.yml` runs on pushes to `tests-and-docs`. It provides fast focused Number/JSON Patch and Phase 5 transaction checks against `feature-validation`. It is the current Tier 1 baseline smoke workflow, but it does not yet select an active feature branch or subsystem.
+- `.github/workflows/qa-dispatcher.yml` is the only workflow entry point on default branch `feature-validation`. It is fork-only and calls reusable workflows pinned to `tests-and-docs`; it must never appear in an upstream PR to MaSe.
+- `.github/workflows/tests.yml` provides focused Number/JSON Patch and Phase 5 transaction checks. It is Tier 1 and accepts a candidate implementation ref when called by the dispatcher.
 - `.github/workflows/phase0-qa.yml` and `.github/workflows/phase1-qa.yml` each run a broad common regression suite and then additional phase-specific checks. They previously defaulted to the deleted `dev-number-entities` ref and failed during checkout before tests ran. Both defaults and fallback refs have now been corrected to `feature-validation`.
 - `.github/workflows/implementation-qa.yml` is the manually selected comprehensive candidate-ref workflow and the current closest equivalent to a Tier 3 final gate. It includes broad regression, subsystem suites, repeated Dirac stress, and read-only BEQ catalogue validation. Some test execution overlaps with the Phase 0/1 workflows; consolidation is recommended but has not yet been performed.
 - `.github/workflows/build.yml` is production build/release automation on `main`; it is not a QA tier and must remain separate.
@@ -82,12 +83,12 @@ The detailed assessment and proposed three-tier operating model are in [TEST_STR
 5. Every implementation checkout must use a valid, explicit ref. The ordinary baseline is `feature-validation`; candidate validation should use the selected feature branch or exact SHA. Never leave deleted branch names as workflow defaults.
 6. Record both the implementation SHA and QA SHA with the test tier and suites executed. A branch name alone is not sufficient evidence when it can move.
 7. A workflow that fails before pytest starts is an infrastructure/configuration failure, not a test regression. State clearly whether tests actually ran.
-8. Keep tests, fixtures, QA workflows, and QA-only documentation exclusively on `tests-and-docs`. Never merge this branch into production or upstream.
+8. Keep tests, fixtures, reusable QA workflows, and QA-only documentation exclusively on `tests-and-docs`. The minimal fork-only dispatcher on `feature-validation` is the sole exception and must never enter an upstream PR. Never merge `tests-and-docs` into production or upstream.
 9. Automated fake-receiver tests, simulator/probe checks, build results, and physical Remote/HTP-1 acceptance are separate evidence types; never claim one proves another.
 
 ### Next QA improvement
 
-The recommended next QA-only task is to consolidate Phase 0 and Phase 1 orchestration into one Tier 2 workflow, then make Tier 1 selectable by subsystem and candidate ref. This is a proposed workflow cleanup, not permission to alter production code or production branches. Preserve all existing assertions and stress coverage while removing only verified duplicate execution.
+The approved dispatcher/reusable-workflow design is now in place. Remaining QA work is to execute each tier against the current baseline and a non-default candidate ref, verify the implementation and QA SHAs are reported, and then consider further suite consolidation only if it removes proven duplication without losing coverage.
 
 ## 5. Current production implementation
 
