@@ -1,70 +1,86 @@
-# Number Entity Test Plan
+# Number Entity Test Plan — Archived Acceptance Record
 
-**Scope:** HTP-1 Number entities on `dev-number-entities`  
-**Test-only branch:** `tests-and-docs`  
-**Status:** Test cases defined; runtime tests not yet executed.
+**Original scope:** HTP-1 Number entities  
+**Current status:** Implemented and merged upstream in PR #27 on 2026-12-02  
+**Production baseline at last verification:** `feature-validation` and `main` both at `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57`  
+**QA ownership:** `tests-and-docs`
 
-This branch intentionally keeps test and handoff material separate from implementation branches. Its integration source is older than `dev-number-entities` and does not contain `number.py` or `HTP1Device.set_number_value()`. The JSON-patch tests run against the source on this branch. Two additional test modules now define the Number entity and device-write cases; they use module-level skips because the implementation is intentionally absent here. Those tests become active when run with the matching feature source and pinned dependencies. They have not yet been executed.
+> This document began as a forward-looking test plan when Number entity code lived on the now-deleted `dev-number-entities` branch. That branch name and the original skip-based test arrangement are historical only. Do not recreate or check out the deleted branch. The Number entity implementation is now part of the upstream-merged production baseline.
 
-## Controls and expected metadata
+For current project status and policies, see [PROJECT_HANDOFF.md](../PROJECT_HANDOFF.md). For the deferred code cleanup plan, see [ARCHITECTURE_REVIEW.md](../ARCHITECTURE_REVIEW.md).
 
-| Control | MSO path | Min | Max | Step |
+## Implemented controls and metadata
+
+| Control | Live MSO path | Min | Max | Step |
 |---|---|---:|---:|---:|
-| Seat Shaker Trim | `/shaker/trim` | -24 | 6 | 1 |
-| Seat Shaker LFE Gain | `/shaker/lfegain` | 0 | 12 | 0.5 |
-| Center Channel Trim | `/channeltrim/channels/c` | -12 | 12 | 0.25 |
-| Main LFE Channel Trim | `/channeltrim/channels/lfe` | -12 | 12 | 0.25 |
+| Seat Shaker Trim | `/shaker/trim` | -24 dB | +6 dB | 1 dB |
+| Seat Shaker LFE Gain | `/shaker/lfegain` | 0 dB | +12 dB | 0.5 dB |
+| Center Channel Trim | `/channeltrim/channels/c` | -12 dB | +12 dB | 0.25 dB |
+| Main LFE Channel Trim | `/channeltrim/channels/lfe` | -12 dB | +12 dB | 0.25 dB |
 
-All four controls support absolute `set_value` commands and relative `increment`/`decrement` commands. Every command is translated into an absolute `replace` at the configured live MSO path; no relative JSON-patch operation is used. Writes must not touch saved preset definitions or adjacent channel paths.
+All four controls support absolute `set_value` and relative `increment`/`decrement` operations. Each operation resolves to an absolute JSON Patch `replace` at its configured live MSO path. No relative JSON Patch operation is sent to the receiver.
 
-## Implementation-specific acceptance tests
+## Acceptance contracts retained
 
-### Entity registration and live synchronization
+### Live state and entity synchronization
 
-- Driver registers exactly four Number entities with the identifiers and metadata above.
-- Each entity obtains its displayed value from the corresponding top-level live MSO path.
-- Saved Seat Shaker preset values are never used as a Number fallback.
-- A device UPDATE event causes the entity to publish the newly parsed live value without issuing `getmso`.
-- A connected device with a missing or invalid numeric path reports an unknown value, not a fabricated zero.
-- Disconnect marks the entity unavailable; reconnect restores the latest known live value.
+- Number values come from the corresponding top-level live MSO path.
+- Saved Seat Shaker preset values are never used as a writable Number fallback.
+- Receiver state updates synchronize entity values without unnecessary polling.
+- Missing or invalid numeric state is not fabricated as zero.
+- Disconnect marks the entity unavailable; reconnect synchronizes from the latest receiver state.
 
-### Command validation
+### Input validation
 
-For each control, accept minimum, maximum, and valid step-aligned values. Reject:
-- Values outside the configured range.
-- Values that do not align with the configured step.
-- Booleans, strings, null, NaN, and positive/negative infinity.
-- Invalid increment/decrement step overrides (non-finite, non-positive, or not a multiple of the configured Number step).
+Reject values that are out of range, off-step, boolean, string, null, NaN, or infinite. Reject invalid step overrides (non-finite, non-positive, or not aligned to the configured Number step). Invalid commands must not send `changemso`.
 
-Invalid commands must not send `changemso`.
+Validation remains at both the entity/API boundary and the device/write boundary. This is intentional defense in depth; future cleanup may share pure step arithmetic but must not remove either trust boundary.
 
-### Device write safety
+### Write safety
 
-- Each valid absolute or relative command sends one absolute `replace` operation to exactly its configured path.
-- Increment/decrement use the configured Number step by default and accept a valid optional step override.
-- Relative adjustments use the current live cached MSO value while holding the transaction lock, clamp at the configured minimum/maximum, and avoid a redundant write when already at the boundary.
-- Relative adjustments reject an invalid, out-of-range, or off-step current live value.
-- Missing or invalid live current value rejects the write.
-- Seat Shaker Trim and Seat Shaker LFE Gain reject writes when `/shaker/output` is off, missing, or malformed.
+- A valid command changes only its configured live MSO path.
+- Relative adjustments use the current live value while holding the transaction lock.
+- Relative adjustments clamp to configured bounds and avoid redundant boundary writes.
+- Missing, malformed, off-step, or out-of-range live current values reject relative writes.
+- Seat Shaker Trim and LFE Gain writes fail closed if `/shaker/output` is off, missing, malformed, or unknown.
 - Center and Main LFE channel trims do not depend on Seat Shaker output.
-- All four controls reject writes while Dirac is applying and while disconnected.
-- Writes are serialized by the existing transaction lock.
-- Rejection leaves the cached state and saved presets unchanged.
+- All four controls reject writes while disconnected or while Dirac is applying.
+- Writes use the shared serialized transaction/readback path.
+- Writes do not modify saved preset definitions or adjacent channel paths.
 
-### Transaction confirmation and read behavior
+### Transaction confirmation
 
-- A matching out-of-band update to the touched path confirms the write without an additional `getmso`.
-- If no matching update arrives before the convergence timeout, the existing full-state refresh fallback runs once.
-- A receiver error rejects the write.
-- A mismatching readback rejects the write.
-- An idempotent absolute write does not trigger an unnecessary refresh when the current live value already equals the target.
-- No additional reads are issued during routine Number synchronization or in response to unrelated out-of-band updates.
+- Relevant matching receiver state updates can confirm a write.
+- If convergence is not observed, the established fresh-state fallback runs once.
+- Receiver errors, mismatching readback, refresh timeout, disconnect, or generation changes reject the operation.
+- An idempotent write should not trigger unnecessary refresh work when the current value already equals the target.
+- Routine entity synchronization and unrelated updates must not introduce extra reads.
 
-## Branch and validation rules
+## QA test ownership and current workflow
 
-- Keep this file and all tests on `tests-and-docs`.
-- `tests/test_number_entities.py` covers live-value synchronization, the device UPDATE subscription, unavailable state, command validation, and increment/decrement delegation and step validation.
-- `tests/test_number_device.py` covers exact replace paths, range/step checks, relative adjustment math and clamping, output gating, Dirac/disconnect protection, and transaction confirmation/read fallback. It skips on this branch because the matching device implementation is not present.
-- Do not merge `tests-and-docs` into `main`, `feature-validation`, or an upstream branch.
-- The implementation-specific tests require a test environment containing the matching `dev-number-entities` source and the pinned `ucapi==0.8.0` / `ucapi-framework==1.10.0` dependencies. Do not copy implementation code into this branch merely to make the tests runnable.
-- No CI workflows or remote builds are part of this test-preparation pass.
+The acceptance cases remain on `tests-and-docs`; they must never be copied to production branches.
+
+Relevant QA modules include:
+- `tests/test_number_entities.py`
+- `tests/test_number_device.py`
+- `tests/test_number_command_dispatch.py`
+- Supporting JSON Patch and transaction tests.
+
+The current regression workflow is `.github/workflows/tests.yml` on `tests-and-docs`. Both the Number Entity and Phase 5 jobs check out `feature-validation` as implementation under test. This was corrected in commit [`401b01e`](https://github.com/joemacjr92/uc-intg-monoprice-htp1/commit/401b01e174c3da580801c969e84c2b0f714c7154) after obsolete references to deleted branches caused checkout failures before tests ran. The user confirmed the corrected workflow was good.
+
+## Known Remote UI caveat
+
+The Remote UI stepper issue was attributed to the Remote UI command handling, not the integration's Number implementation. Remote UI PR #99 merged on 2026-12-02, but the published v0.88.0 build known at the time predated the fix. Do not add a workaround to this integration. Retest when a Remote UI build containing the fix is available, and record its version.
+
+## Future changes
+
+If Number validation or entity behavior is changed during the deferred architecture work:
+
+- Preserve all contracts above.
+- Add/update tests only on `tests-and-docs`.
+- Test against the selected production feature branch, currently expected to be `feature-validation`.
+- Keep entity/API validation and device/write validation.
+- Do not change receiver transaction timing or semantics as part of a Number cleanup.
+- Update this record and the canonical project handoff after the change.
+
+This is now a completed acceptance record, not a pending implementation plan.
