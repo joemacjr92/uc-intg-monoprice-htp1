@@ -12,20 +12,6 @@ on:
         required: false
         type: boolean
         default: false
-  workflow_dispatch:
-    inputs:
-      source_ref:
-        description: "Candidate implementation branch or commit to validate"
-        required: true
-        type: string
-        default: "feature-validation"
-      include_stress:
-        description: "Repeat the isolated Dirac concurrency stress test"
-        required: true
-        type: boolean
-        default: true
-
-permissions:
   contents: read
 
 jobs:
