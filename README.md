@@ -23,11 +23,11 @@ You need an internet connection from the Remote or Docker host to use the hosted
 
 **Loading and clearing BEQ filters**
 
-- Selecting a BEQ loads it into the HTP-1's PEQ, with placement handled automatically based on your HTP-1 configuration.
+- Selecting a BEQ loads it into the HTP-1's PEQ on the LFE channel. BEQ loading is available only when the receiver explicitly confirms **PEQ Location** is **Pre-Dirac**. The catalogue is unavailable when PEQ Location is Post-Dirac or the integration cannot confirm the Pre-Dirac setting.
 - Loading another BEQ replaces the previously loaded BEQ filters. Other PEQ bands are left alone.
 - The integration turns PEQ on when it loads a BEQ.
 - Clearing BEQ resets the bands marked as BEQ to neutral settings. It does not clear unrelated PEQ bands or turn PEQ off.
-- A BEQ can contain up to 16 filters. The HTP-1 must have enough available PEQ bands on every channel the filter needs. If there is not enough room, the new filter is not loaded and the existing BEQ is left in place.
+- A BEQ can contain up to 16 filters. The HTP-1 must have enough available PEQ bands on the LFE channel. If there is not enough room, the new filter is not loaded and the existing BEQ is left in place.
 - Catalogue values are prepared for the HTP-1's supported PEQ ranges. The supported ranges are 10–20,000 Hz, -99 to +20 dB, and Q 0.1–10.
 
 ### Remote entity
@@ -48,6 +48,19 @@ The integration creates these selectable controls:
 - **Calibration** – choose a valid saved Dirac calibration slot.
 - **Surround Mode** – choose an available surround or upmix mode.
 - **Seat Shaker Preset** – choose preset 1 through 6.
+
+### Number entities
+
+The integration provides Number entities for adjusting these live HTP-1 settings:
+
+| Number control | Range | Step |
+|---|---:|---:|
+| Seat Shaker Trim | -24 to +6 dB | 1 dB |
+| Seat Shaker LFE Gain | 0 to +12 dB | 0.5 dB |
+| Center Channel Trim | -12 to +12 dB | 0.25 dB |
+| Main LFE Channel Trim | -12 to +12 dB | 0.25 dB |
+
+These controls reflect the receiver's current values and stay synchronized when settings are changed on the HTP-1. Adjustments change the current settings; they do not modify saved presets. Seat Shaker adjustments are accepted only when the integration confirms that a supported Seat Shaker output is active.
 
 ### Sensor entities
 
@@ -89,7 +102,7 @@ The HTP-1 can report the requested slot index before its DSP has finished applyi
 - An Unfolded Circle Remote 2 or Remote 3.
 - A Monoprice HTP-1 connected to your network and powered on during setup.
 - The Remote (or the Docker host) must be able to reach the HTP-1's IP address.
-- The HTP-1 control connection uses WebSocket on **port 80**, at `/ws/controller`.
+- The HTP-1 control connection uses the configured HTTP / WebSocket port (default **80**) at `/ws/controller`. The port can be changed during setup to match your HTP-1 network configuration.
 - The hosted BEQ catalogue requires outbound internet access to GitHub Pages over HTTPS.
 
 The Remote and HTP-1 do not have to be on the same subnet if your network routes traffic between them and the firewall allows the connection. A DHCP reservation for the HTP-1 is recommended so its address does not change.
@@ -154,10 +167,10 @@ The Docker host must be able to reach the HTP-1 and access the internet for the 
 2. Install and start the integration.
 3. In the Remote web interface, open **Settings → Integrations** and select the Monoprice HTP-1 integration.
 4. Choose **Configure**.
-5. Enter a device name and the HTP-1's IP address.
+5. Enter a device name, the HTP-1's IP address, and its HTTP / WebSocket port. The port defaults to **80**; change it if your HTP-1 is configured to use a different port.
 6. The integration checks the connection before saving the configuration. If the check fails, confirm the address, network access, and that the HTP-1 is powered on, then try again.
 
-After setup, the integration creates a media player, a Remote entity, select entities, and sensor entities for the receiver.
+After setup, the integration creates a media player, a Remote entity, select entities, sensor entities, and Number entities for the receiver.
 
 ## Using the integration
 
