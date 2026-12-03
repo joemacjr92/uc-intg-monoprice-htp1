@@ -42,11 +42,13 @@ The three-tier model is implemented. The default branch is `feature-validation`;
 
 **Purpose:** Fast feedback during active feature development; run frequently, ideally after each meaningful development change.
 
-**What runs:**
-- The directly affected test module(s) and their closest boundary tests.
-- A small shared smoke set for critical interfaces where it is cheap and useful.
-- Fast correctness lint checks (at minimum Ruff F rules) for changed Python areas.
+**What runs in the current dispatcher implementation:**
+- Number entity, command-dispatch, and JSON Patch tests.
+- Phase 5 transaction coordinator checks and tests.
+- Focused correctness checks included by the reusable Tier 1 workflow.
 - No repeated stress loops or external catalogue fetch.
+
+This is a deliberately narrow, fixed suite (currently 145 passing tests). It does not dynamically select tests based on changed files. For work outside Number/command-dispatch/JSON Patch or transaction coordination, identify and run the relevant focused tests in addition to Tier 1; do not treat Tier 1 alone as sufficient coverage.
 
 **How it runs:**
 - Local focused pytest commands while iterating.
@@ -144,6 +146,26 @@ The dispatcher maps Tier 1 to `tests.yml`, Tier 2 to `phase1-qa.yml` (which alre
 3. Enter the implementation branch, tag, or immutable commit SHA. Use the full SHA for reproducible candidate validation.
 4. Start the workflow and inspect the called reusable-workflow run. Each suite records the requested ref plus the resolved implementation SHA and QA SHA in its job summary.
 5. The dispatcher is fork-only. Never copy, cherry-pick, or include `.github/workflows/qa-dispatcher.yml` in an upstream PR to MaSe. If a production feature branch inherits it from `feature-validation`, remove it from the PR head branch and confirm it is absent from the PR diff.
+
+## Latest completed three-tier validation — 2026-12-03
+
+All three tiers passed against implementation SHA `24cddb2f0a875c0d251d7047f72d8a17817d1351`, using QA workflow SHA `9a322aeea52c185936d5a990546f32f022e2eb93`.
+
+| Tier | Result | Coverage |
+|---|---:|---|
+| [Tier 1 run 47157835552](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/47157835552) | **145 passed** | 110 Number/command-dispatch/JSON Patch + 35 Phase 5 transaction tests |
+| [Tier 2 run 47158117457](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/47158117457) | **539 passed, 1 skipped** | 250 general regression + 33 Phase 0 + 21 regression-gap + 233 Phase 1 WebSocket safety + 2 TLS |
+| [Tier 3 run 47158455489](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/47158455489) | **767 passed, 1 skipped** | 250 general regression + 56 JSON Patch/compatibility + 15 BEQ/Sub1 + 7 state parsing + 33 Phase 0 + 21 regression-gap + 233 WebSocket safety + 110 Number/dispatch + 35 Phase 5 + 2 TLS |
+
+Tier 2 intentionally skipped repeated Dirac stress. Tier 3 passed five isolated Dirac stress repetitions, with 20 attempts each (100 attempts total), and its separate read-only upstream BEQ catalogue validation passed.
+
+The Tier 2 broader Ruff rule-family audit is diagnostic/non-blocking and reported 632 findings; the required focused correctness lint passed. The audit output is maintenance information, not a failed test suite.
+
+### Workflow-definition repair verified by these runs
+
+Earlier runs failed before jobs were created because three reusable workflow YAML files had `permissions: contents: read` nested under `on:` rather than at the document root. The placement was corrected in `phase0-qa.yml`, `phase1-qa.yml`, and `implementation-qa.yml`. The final corrected revision was then exercised successfully by all three tiers above.
+
+The trigger policy remains unchanged: only the fork dispatcher on `feature-validation` has the automatic push trigger (Tier 1) and manual dispatch entry point (Tier 1/2/3). Reusable workflows on `tests-and-docs` remain `workflow_call`-only. A push to `tests-and-docs` does not automatically run QA tests.
 
 ## Validation record for the stale-ref repair
 
