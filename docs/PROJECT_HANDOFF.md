@@ -19,7 +19,7 @@ Verified from GitHub on 2026-12-03 after adding the QA dispatcher:
 |---|---|---|
 | `main` | Pristine mirror of upstream production | `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57` |
 | `feature-validation` | Default branch and integration/validation baseline; contains the fork-only QA dispatcher | `24cddb2f0a875c0d251d7047f72d8a17817d1351` |
-| `tests-and-docs` | QA tests, fixtures, reusable QA workflows, and documentation | QA revision used for latest validation: `9a322aeea52c185936d5c673b9eff33f65fca8ca` |
+| `tests-and-docs` | QA tests, fixtures, reusable QA workflows, and documentation | QA revision used for latest validation: `9a322aeea52c185936d5a990546f32f022e2eb93` |
 
 `main` remains the clean upstream production mirror. `feature-validation` contains the same production baseline plus the one fork-only QA dispatcher commit; keep that dispatcher out of all upstream PRs.
 
