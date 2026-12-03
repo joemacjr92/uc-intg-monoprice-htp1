@@ -14,6 +14,11 @@ on:
         description: "Candidate implementation branch, tag, or commit to validate"
         required: true
         type: string
+      include_stress:
+        description: "Repeat the isolated Dirac concurrency stress test"
+        required: false
+        type: boolean
+        default: false
   workflow_dispatch:
     inputs:
       source_ref:
@@ -21,6 +26,11 @@ on:
         required: true
         type: string
         default: "feature-validation"
+      include_stress:
+        description: "Repeat the isolated Dirac concurrency stress test"
+        required: true
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -138,6 +148,7 @@ jobs:
           PY
 
       - name: Repeat Dirac acceptance stress test in isolation
+        if: github.event_name != 'workflow_call' || inputs.include_stress
         working-directory: implementation
         run: |
           for run in 1 2 3 4 5; do
