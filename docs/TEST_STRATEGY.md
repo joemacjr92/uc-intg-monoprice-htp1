@@ -155,9 +155,9 @@ The corrected workflows were exercised against the current `feature-validation` 
 
 These results confirm the original failures were stale-ref checkout failures, not code/test regressions. They validate the current baseline, not any unmerged feature branch. A second Phase 1 run was also triggered by a later handoff-document commit and was redundant; the first complete Phase 1 run above is the verification result to retain.
 
-## Immediate cleanup performed alongside this assessment
+## Earlier workflow repairs (historical)
 
-- Corrected `phase0-qa.yml` and `phase1-qa.yml` so their manual defaults and fallback checkout refs use `feature-validation`.
-- Added path filters to `tests.yml` so documentation-only commits do not start the focused test jobs.
+- Corrected `phase0-qa.yml` and `phase1-qa.yml` fallback checkout refs to `feature-validation`. Those workflows were subsequently changed to `workflow_call`-only, so they no longer expose manual defaults.
+- Added path filters to `tests.yml` while it still had a direct push trigger. That push trigger has since been removed; the reusable workflow is now `workflow_call`-only.
 - No production source, production branches, test assertions, fixtures, or release workflows were changed.
 - The default branch is now `feature-validation`. A fork-only dispatcher at `.github/workflows/qa-dispatcher.yml` provides the manual Tier 1/2/3 entry point and calls reusable workflows pinned to `tests-and-docs`. The reusable workflows accept an explicit implementation branch, tag, or commit SHA. The dispatcher is a fork-maintenance exception only: it must never be copied, cherry-picked, or included in an upstream PR to MaSe. Before every upstream PR, inspect the complete diff and changed-file list and confirm this dispatcher is absent. Future production feature branches may inherit this file from `feature-validation`; remove it from any upstream-PR head branch before opening the PR. All tests, fixtures, and reusable QA logic remain on `tests-and-docs`.
