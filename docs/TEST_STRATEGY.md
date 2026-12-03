@@ -134,5 +134,6 @@ This mapping is a design recommendation, not an instruction to delete or merge w
 ## Immediate cleanup performed alongside this assessment
 
 - Corrected `phase0-qa.yml` and `phase1-qa.yml` so their manual defaults and fallback checkout refs use `feature-validation`.
-- No production source, production branches, tests, fixtures, or release workflows were changed.
+- Added path filters to `tests.yml` so documentation-only commits do not start the focused test jobs.
+- No production source, production branches, test assertions, fixtures, or release workflows were changed.
 - The next recommended QA-only task is to consolidate the duplicate Phase 0/Phase 1 regression orchestration into one Tier 2 workflow and make Tier 1 selectable by subsystem and candidate ref. As part of that work, decide how to trigger candidate-ref runs without violating the rule that QA workflows stay off `main`. One possible option is a minimal dispatch shim on the default branch that contains no test code and calls a reusable QA workflow from `tests-and-docs`; this still requires explicit approval because it relaxes the current “no QA workflows on main” policy. Keep that work separate from production changes and validate it with actual workflow runs.
