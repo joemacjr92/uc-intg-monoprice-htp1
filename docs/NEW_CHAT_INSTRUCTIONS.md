@@ -50,7 +50,7 @@ Read these documents on tests-and-docs first:
 
 Before doing any work:
 1. Verify live GitHub branch heads, recent commits, open PRs, workflow definitions/runs, and current source. Do not assume the handoff SHAs remain current.
-2. Confirm main and feature-validation relationship. main must remain a pure mirror of upstream. The intended production baseline is feature-validation, currently identical to main.
+2. Confirm main and feature-validation relationship. `main` must remain a pure mirror of upstream. `feature-validation` must retain the same production baseline plus only the approved fork-only QA dispatcher; do not mistake the dispatcher-only commit for production divergence.
 3. Follow the QA trigger rules above and TEST_STRATEGY.md exactly: feature-validation pushes run Tier 1 automatically; Tier 2/3 are manual through the dispatcher; reusable workflows on tests-and-docs remain workflow_call-only. Candidate implementation refs are passed to reusable workflows.
 4. Keep this repository separate from all CouchOS/Couch projects and the general UC simulator.
 5. Do not edit code, rewrite branches, merge, open/update upstream PRs, release, or deploy until I approve a specific plan.
