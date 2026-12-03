@@ -13,13 +13,13 @@
 
 ## 2. Current verified repository state
 
-Verified from GitHub on 2026-12-03 (production branch heads; documentation updates subsequently advanced the QA branch):
+Verified from GitHub on 2026-12-03 after adding the QA dispatcher:
 
 | Branch | Current purpose | Verified head |
 |---|---|---|
 | `main` | Pristine mirror of upstream production | `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57` |
-| `feature-validation` | Default branch and integration/validation baseline; contains one fork-only QA dispatcher exception | Verify live head before work |
-| `tests-and-docs` | QA tests, fixtures, handoff documentation, and QA workflows only | Verify live head before work |
+| `feature-validation` | Default branch and integration/validation baseline; contains one fork-only QA dispatcher exception | `f78254d761af70df4702c1e3c08feda56246ec7e` |
+| `tests-and-docs` | QA tests, fixtures, reusable QA workflows, and documentation | `87ccb8b5a75f7ba593ae1d06df2068ca5a743db9` |
 
 `main` and `feature-validation` currently point to the exact same commit and tree. This was deliberate: the user wanted a clean baseline so new development starts without an inherited divergence from upstream.
 
@@ -30,7 +30,7 @@ A safety backup was created before resetting `feature-validation`:
 
 Other backup and safety branches are intentionally retained. Do not delete, repurpose, or rewrite them without the user's explicit approval.
 
-There were no open PRs in the fork when this state was checked. Always recheck before future work.
+The repository default branch is `feature-validation`; `main` remains the upstream mirror. The dispatcher is fork-maintenance infrastructure only and must never appear in an upstream PR to MaSe. There were no open PRs in the fork when this state was checked. Always recheck before future work.
 
 ## 3. Non-negotiable branch and contribution policies
 
@@ -68,6 +68,7 @@ The detailed assessment and proposed three-tier operating model are in [TEST_STR
 
 ### Current workflow state
 
+- `.github/workflows/qa-dispatcher.yml` on default branch `feature-validation` is the sole approved fork-only dispatcher. It has no test code and calls the reusable workflows pinned to `tests-and-docs`. **It must never be copied, cherry-picked, or included in any upstream PR to MaSe.**
 - `.github/workflows/qa-dispatcher.yml` is the only workflow entry point on default branch `feature-validation`. It is fork-only and calls reusable workflows pinned to `tests-and-docs`; it must never appear in an upstream PR to MaSe.
 - `.github/workflows/tests.yml` provides focused Number/JSON Patch and Phase 5 transaction checks. It is Tier 1 and accepts a candidate implementation ref when called by the dispatcher.
 - `.github/workflows/phase0-qa.yml` and `.github/workflows/phase1-qa.yml` accept reusable-workflow calls and explicitly check out QA content from `tests-and-docs`. Tier 2 calls `phase1-qa.yml` only; its repeated Dirac stress loop is disabled for Tier 2 and remains enabled for direct/manual Phase 1 runs.
@@ -88,7 +89,7 @@ The detailed assessment and proposed three-tier operating model are in [TEST_STR
 
 ### Next QA improvement
 
-The approved dispatcher/reusable-workflow design is now in place. Remaining QA work is to execute each tier against the current baseline and a non-default candidate ref, verify the implementation and QA SHAs are reported, and then consider further suite consolidation only if it removes proven duplication without losing coverage.
+The approved dispatcher/reusable-workflow design is now in place. Run it from Actions → Fork QA Dispatcher, select the tier and implementation ref, and verify the implementation and QA SHAs in the job summary. Tier 2 skips repeated Dirac stress; Tier 3 retains the full repeated stress and BEQ catalogue validation. Before every upstream PR, verify the fork-only dispatcher is absent from the PR diff.
 
 ## 5. Current production implementation
 
