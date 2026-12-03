@@ -19,9 +19,9 @@ Verified from GitHub on 2026-12-03 after adding the QA dispatcher:
 |---|---|---|
 | `main` | Pristine mirror of upstream production | `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57` |
 | `feature-validation` | Default branch and integration/validation baseline; contains the fork-only QA dispatcher | `24cddb2f0a875c0d251d7047f72d8a17817d1351` |
-| `tests-and-docs` | QA tests, fixtures, reusable QA workflows, and documentation | Updated during this handoff; verify live head before work |
+| `tests-and-docs` | QA tests, fixtures, reusable QA workflows, and documentation | Verify live head before work |
 
-`main` and `feature-validation` currently point to the exact same commit and tree. This was deliberate: the user wanted a clean baseline so new development starts without an inherited divergence from upstream.
+`main` remains the clean upstream production mirror. `feature-validation` contains the same production baseline plus the one fork-only QA dispatcher commit; keep that dispatcher out of all upstream PRs.
 
 The production commit is the merge of upstream PR [#27](https://github.com/mase1981/uc-intg-monoprice-htp1/pull/27), titled **HTP-1 integration: add Number entities and harden device handling**. It was merged on 2026-12-02. The PR contained 16 production files and excluded fork-only QA workflows and tests.
 
