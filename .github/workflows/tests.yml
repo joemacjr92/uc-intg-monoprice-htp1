@@ -1,9 +1,13 @@
-name: Number Entity Tests
+name: Focused QA — Number and Transactions
 
 on:
   push:
     branches:
       - tests-and-docs
+    paths:
+      - ".github/workflows/tests.yml"
+      - "tests/**"
+      - "tools/**"
   workflow_dispatch:
 
 permissions:
