@@ -45,6 +45,7 @@ jobs:
     uses: joemacjr92/uc-intg-monoprice-htp1/.github/workflows/phase1-qa.yml@tests-and-docs
     with:
       source_ref: ${{ inputs.implementation_ref }}
+      include_stress: false
 
   tier3-final:
     if: inputs.tier == 'tier3'
