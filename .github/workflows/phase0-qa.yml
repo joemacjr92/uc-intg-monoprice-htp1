@@ -1,13 +1,6 @@
 name: Phase 0 and Full QA Tests
 
 on:
-  push:
-    branches:
-      - tests-and-docs
-    paths:
-      - ".github/workflows/phase0-qa.yml"
-      - "tests/**"
-      - "docs/PROJECT_HANDOFF.md"
   workflow_call:
     inputs:
       source_ref:
