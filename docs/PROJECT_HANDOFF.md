@@ -18,8 +18,8 @@ Verified from GitHub on 2026-12-03 after adding the QA dispatcher:
 | Branch | Current purpose | Verified head |
 |---|---|---|
 | `main` | Pristine mirror of upstream production | `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57` |
-| `feature-validation` | Default branch and integration/validation baseline; contains one fork-only QA dispatcher exception | `f78254d761af70df4702c1e3c08feda56246ec7e` |
-| `tests-and-docs` | QA tests, fixtures, reusable QA workflows, and documentation | `87ccb8b5a75f7ba593ae1d06df2068ca5a743db9` |
+| `feature-validation` | Default branch and integration/validation baseline; contains the fork-only QA dispatcher | `24cddb2f0a875c0d251d7047f72d8a17817d1351` |
+| `tests-and-docs` | QA tests, fixtures, reusable QA workflows, and documentation | Updated during this handoff; verify live head before work |
 
 `main` and `feature-validation` currently point to the exact same commit and tree. This was deliberate: the user wanted a clean baseline so new development starts without an inherited divergence from upstream.
 
@@ -64,32 +64,60 @@ This is a strict upstream-leak prevention policy:
 
 ## 4. QA workflow design
 
-The detailed assessment and proposed three-tier operating model are in [TEST_STRATEGY.md](TEST_STRATEGY.md). Read it before changing QA workflow orchestration.
+The operational three-tier design is documented in [TEST_STRATEGY.md](TEST_STRATEGY.md). The rules below describe the live structure and are mandatory for future QA changes.
 
-### Current workflow state
+### Single entry point and trigger policy
 
-- `.github/workflows/qa-dispatcher.yml` on default branch `feature-validation` is the sole approved fork-only dispatcher. It has no test code and calls the reusable workflows pinned to `tests-and-docs`. **It must never be copied, cherry-picked, or included in any upstream PR to MaSe.**
-- `.github/workflows/qa-dispatcher.yml` is the only workflow entry point on default branch `feature-validation`. It is fork-only and calls reusable workflows pinned to `tests-and-docs`; it must never appear in an upstream PR to MaSe.
-- `.github/workflows/tests.yml` provides focused Number/JSON Patch and Phase 5 transaction checks. It is Tier 1 and accepts a candidate implementation ref when called by the dispatcher.
-- `.github/workflows/phase0-qa.yml` and `.github/workflows/phase1-qa.yml` accept reusable-workflow calls and explicitly check out QA content from `tests-and-docs`. Tier 2 calls `phase1-qa.yml` only; its repeated Dirac stress loop is disabled for Tier 2 and remains enabled for direct/manual Phase 1 runs.
-- `.github/workflows/implementation-qa.yml` is the comprehensive candidate-ref workflow used for Tier 3. It includes broad regression, subsystem suites, repeated Dirac stress, and read-only BEQ catalogue validation. It is called by the dispatcher and remains manually dispatchable on `tests-and-docs`.
+- `.github/workflows/qa-dispatcher.yml` on the default branch `feature-validation` is the **only manual QA entry point**. It is fork-only and must never be copied, cherry-picked, or included in an upstream PR to MaSe.
+- A push to `feature-validation` automatically runs **Tier 1** against the exact pushed commit SHA (`github.sha`).
+- The dispatcher also supports manual selection of Tier 1, Tier 2, or Tier 3, with an explicit implementation ref (branch, tag, or preferably immutable commit SHA).
+- **Tier 2 and Tier 3 are manual-only.** They never run automatically on a push.
+- The reusable workflows on `tests-and-docs` do not have `push` or `workflow_dispatch` triggers. They expose `workflow_call` only and are invoked by the dispatcher. This prevents duplicate push runs and bypasses of the tier policy.
+- The dispatcher calls reusable workflows pinned to `tests-and-docs`; those workflows check out the requested implementation ref separately. All tests, fixtures, and reusable QA logic remain on `tests-and-docs`.
+- `.github/workflows/phase0-qa.yml` remains callable for a specific compatibility-only workflow need, but is not a separate tier and is not called by the normal dispatcher. Tier 2's `phase1-qa.yml` already includes Phase 0 compatibility coverage.
 - `.github/workflows/build.yml` is production build/release automation on `main`; it is not a QA tier and must remain separate.
+
+### Workflow responsibilities
+
+| Workflow | Role | Trigger |
+|---|---|---|
+| `qa-dispatcher.yml` (`feature-validation`) | Sole manual tier selector; automatically routes pushes to Tier 1 | Push to `feature-validation`; manual dispatch for Tier 1/2/3 |
+| `tests.yml` (`tests-and-docs`) | Tier 1 focused Number/JSON Patch and Phase 5 transaction checks | `workflow_call` only |
+| `phase0-qa.yml` (`tests-and-docs`) | Standalone Phase 0 compatibility workflow, callable when specifically needed | `workflow_call` only |
+| `phase1-qa.yml` (`tests-and-docs`) | Tier 2 broader regression, Phase 0 compatibility, regression-gap, Phase 1, TLS, and correctness checks | `workflow_call` only |
+| `implementation-qa.yml` (`tests-and-docs`) | Tier 3 comprehensive regression, subsystem suites, repeated Dirac stress, and read-only BEQ catalogue validation | `workflow_call` only |
+| `build.yml` | Production build/release automation | Existing production triggers; not a QA tier |
 
 ### Settled QA policies
 
-1. Use three confidence levels: **Tier 1 focused development checks**, **Tier 2 broader change/regression checks**, and **Tier 3 full final regression gate**. Their intended scope and cadence are defined in [TEST_STRATEGY.md](TEST_STRATEGY.md).
-2. Tier 1 should be run frequently and target the changed subsystem plus adjacent boundary tests. A small smoke suite is useful, but Number/transaction tests alone are not sufficient for unrelated BEQ, parser, WebSocket, Dirac, or volume work.
-3. Tier 2 is for substantial changes and completed milestones. It runs the common regression suite once plus Phase 0 compatibility, regression-gap, Phase 1, TLS, and correctness-lint checks. It does not repeat the isolated Dirac stress loop; that remains part of Tier 3.
-4. Tier 3 is a deliberate final check against an immutable candidate commit. It should account for every maintained automated test, include high-risk isolated stress checks and read-only BEQ catalogue validation, and never package, release, publish, or deploy.
-5. Every implementation checkout must use a valid, explicit ref. The ordinary baseline is `feature-validation`; candidate validation should use the selected feature branch or exact SHA. Never leave deleted branch names as workflow defaults.
-6. Record both the implementation SHA and QA SHA with the test tier and suites executed. A branch name alone is not sufficient evidence when it can move.
-7. A workflow that fails before pytest starts is an infrastructure/configuration failure, not a test regression. State clearly whether tests actually ran.
-8. Keep tests, fixtures, reusable QA workflows, and QA-only documentation exclusively on `tests-and-docs`. The minimal fork-only dispatcher on `feature-validation` is the sole exception and must NEVER enter an upstream PR. If inherited by a production feature branch, remove it from the upstream-PR head branch before opening the PR. Never merge `tests-and-docs` into production or upstream.
-9. Automated fake-receiver tests, simulator/probe checks, build results, and physical Remote/HTP-1 acceptance are separate evidence types; never claim one proves another.
+1. Use three confidence levels: **Tier 1 focused development checks**, **Tier 2 broader change/regression checks**, and **Tier 3 full final regression gate**.
+2. Tier 1 runs automatically on every push to `feature-validation`, using the exact pushed SHA. It is the fast feedback gate, not a claim that every possible subsystem test has run. For a change outside the focused suite's scope, identify and run the relevant additional tests rather than treating Tier 1 as sufficient.
+3. Tier 2 is manually selected for substantial changes and completed milestones. It runs the broader regression suite, Phase 0 compatibility, regression-gap, Phase 1, TLS, and correctness-lint checks. The dispatcher passes `include_stress: false`; repeated Dirac stress is reserved for Tier 3.
+4. Tier 3 is manually selected as the final automated gate against an immutable candidate commit. It accounts for maintained automated tests, includes isolated high-risk stress checks and read-only BEQ catalogue validation, and never packages, releases, publishes, or deploys.
+5. Manual Tier 1/2/3 runs are started from Actions → **Fork QA Dispatcher**. Do not dispatch the reusable workflow files individually; they intentionally expose `workflow_call` only.
+6. Every implementation checkout must use the explicitly selected ref. On a `feature-validation` push, the dispatcher uses `github.sha`; for manual candidate validation, prefer the full immutable SHA.
+7. Record both the implementation SHA and QA SHA with the tier and suites executed. A branch name alone is not sufficient evidence when it can move.
+8. A workflow that fails before pytest starts is an infrastructure/configuration failure, not a test regression. State clearly whether tests actually ran.
+9. Keep tests, fixtures, reusable QA workflows, and QA-only documentation exclusively on `tests-and-docs`. The minimal fork-only dispatcher on `feature-validation` is the sole exception and must NEVER enter an upstream PR. If inherited by a production feature branch, remove it from the upstream-PR head branch before opening the PR. Never merge `tests-and-docs` into production or upstream.
+10. Automated fake-receiver tests, simulator/probe checks, build results, and physical Remote/HTP-1 acceptance are separate evidence types; never claim one proves another.
 
-### Next QA improvement
+### Current verified QA results
 
-The approved dispatcher/reusable-workflow design is now in place. Run it from Actions → Fork QA Dispatcher, select the tier and implementation ref, and verify the implementation and QA SHAs in the job summary. Tier 2 skips repeated Dirac stress; Tier 3 retains the full repeated stress and BEQ catalogue validation. Before every upstream PR, verify the fork-only dispatcher is absent from the PR diff.
+All three tiers passed on 2026-12-03 against implementation commit `f78254d761af70df4702c1e3c08feda56246ec7e`:
+
+- [Tier 1](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/47142103133): focused Number/command-dispatch/JSON Patch and Phase 5 transaction checks passed.
+- [Tier 2](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/47144886093): full general regression (`250 passed, 1 skipped`), Phase 0, regression-gap, Phase 1, and TLS checks passed. Repeated Dirac stress was correctly skipped.
+- [Tier 3](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/47147324185): all maintained suites passed, including five isolated Dirac stress repetitions and read-only upstream BEQ catalogue validation.
+
+The Tier 2 stress-gating issue and Tier 3 provenance/printf issues were repaired before these successful runs. Non-blocking pytest-asyncio deprecation warnings remained. No ARM build, release, deployment, or publish occurred.
+
+### Upstream PR safety
+
+Before every upstream PR to MaSe:
+- Inspect the complete PR diff and GitHub changed-file list.
+- Confirm no tests, fixtures, reusable QA workflows, QA documentation, coverage artifacts, or test-only dependency changes are included.
+- Confirm `.github/workflows/qa-dispatcher.yml` is absent from the PR diff. If inherited from `feature-validation`, remove it from the upstream-PR head branch so it matches upstream; do not allow it to appear as an added, modified, or deleted file.
+- Never merge `tests-and-docs` into a production branch or use it as an upstream PR source branch.
 
 ## 5. Current production implementation
 
