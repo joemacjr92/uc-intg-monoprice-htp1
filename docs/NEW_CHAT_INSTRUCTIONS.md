@@ -19,8 +19,8 @@ At the last verified check (2026-12-03):
 
 - `main` and `feature-validation` were identical at `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57`.
 - That commit is the upstream PR #27 merge containing the 2.5.0 Number entity and device-hardening work.
-- `tests-and-docs` contains the QA suite, tiered testing strategy, and handoff documentation; verify its current head live.
-- Phase 0 and Phase 1 QA workflows now default to `feature-validation`; see `TEST_STRATEGY.md` for the current workflow assessment and proposed consolidation.
+- `tests-and-docs` contains all tests, fixtures, reusable QA workflows, tiered testing strategy, and handoff documentation; verify its current head live.
+- `feature-validation` is now the repository default branch and contains `.github/workflows/qa-dispatcher.yml`, the minimal fork-only manual entry point for all three QA tiers. It calls reusable workflows pinned to `tests-and-docs`.
 - The user chose to defer the architecture cleanup. No code changes were made during the review.
 
 These SHAs are a checkpoint, not a guarantee of current state. Verify live GitHub branches, commits, PRs, workflows, and relevant source before acting.
@@ -42,7 +42,7 @@ Read these documents on tests-and-docs first:
 Before doing any work:
 1. Verify live GitHub branch heads, recent commits, open PRs, workflow definitions/runs, and current source. Do not assume the handoff SHAs remain current.
 2. Confirm main and feature-validation relationship. main must remain a pure mirror of upstream. The intended production baseline is feature-validation, currently identical to main.
-3. Keep all tests, fixtures, QA workflows, testing strategy, and handoff documentation exclusively on tests-and-docs. Follow the three-tier testing model in TEST_STRATEGY.md. QA checks out feature-validation by default or an explicitly selected production feature branch/commit as implementation under test.
+3. Keep all tests, fixtures, reusable QA workflows, testing strategy, and handoff documentation exclusively on tests-and-docs. The only exception is `.github/workflows/qa-dispatcher.yml` on default branch `feature-validation`; it is a fork-only dispatch shim with no test logic. It must NEVER be copied, cherry-picked, or included in any upstream PR to MaSe. Follow the three-tier model in TEST_STRATEGY.md; candidate implementation refs are passed to reusable workflows.
 4. Keep this repository separate from all CouchOS/Couch projects and the general UC simulator.
 5. Do not edit code, rewrite branches, merge, open/update upstream PRs, release, or deploy until I approve a specific plan.
 
@@ -62,6 +62,7 @@ Do not treat this prompt as authorization to start implementation. First report 
 ## Document ownership
 
 - `PROJECT_HANDOFF.md`: current status, settled decisions, policies, behavior contracts, and startup checklist.
+- `.github/workflows/qa-dispatcher.yml`: fork-only Actions entry point on `feature-validation`; never include it in upstream PRs to MaSe.
 - `ARCHITECTURE_REVIEW.md`: deferred design findings, phased cleanup plan, and implementation guardrails.
 - `PROJECT_HISTORY.md`: preserved historical handoff notes and dated evidence; old statuses and branch references are historical only.
 - `chat-handoff/NUMBER_ENTITY_TEST_PLAN.md`: archived Number entity acceptance plan and completion pointer.
