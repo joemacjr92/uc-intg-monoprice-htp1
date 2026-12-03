@@ -61,7 +61,9 @@ The main problem is not that there are too many tests. It is that the same tests
 - Coverage reporting for changed/high-risk modules where it adds useful evidence.
 
 **How it runs:**
-- Manually dispatch against the selected feature branch or exact commit SHA when a significant development milestone is reached.
+- The desired trigger is a manually selected feature branch or exact commit SHA when a significant development milestone is reached.
+- There is an important repository constraint: GitHub only exposes `workflow_dispatch` for workflows present on the default branch. These QA workflows are intentionally kept off `main`, so do not assume the manual dispatch inputs are usable from the Actions UI/API. A trigger design that respects the branch-isolation policy remains to be selected.
+- Until that is resolved, the existing push-triggered Phase 0/Phase 1 workflows run against their configured baseline ref; they do not validate an arbitrary unmerged feature branch.
 - It should be one clearly named workflow, not two workflows each repeating the same broad baseline suite.
 - Do not run expensive repeated stress loops by default at this tier; run a single representative stress check only when the change touches concurrency/lifecycle behavior and the test is reasonably bounded.
 
@@ -80,7 +82,8 @@ The main problem is not that there are too many tests. It is that the same tests
 - A clear test summary that records implementation SHA, QA SHA, Python/dependency versions, suites, and outcomes.
 
 **How it runs:**
-- Manual dispatch against an immutable implementation commit SHA.
+- The desired trigger is a manually selected immutable implementation commit SHA.
+- As above, the current strict policy keeps QA workflows off the default `main` branch, which prevents the normal GitHub `workflow_dispatch` entry point. Resolve this explicitly before relying on a manual final-gate trigger; do not silently add a QA workflow to `main`.
 - No ARM packaging, release, tag, deployment, or GitHub Pages publishing.
 - If the complete suite cannot be run in one pytest invocation because of import-mode or fixture constraints, retain explicit suite partitions, document why, and ensure the partitions are non-overlapping except for intentionally repeated stress/diagnostic runs.
 
@@ -96,7 +99,7 @@ The main problem is not that there are too many tests. It is that the same tests
 | `implementation-qa.yml` | Manual comprehensive candidate QA + BEQ catalogue validation | Tier 3 final gate; remove unnecessary duplicate test execution after confirming suite compatibility |
 | `build.yml` | Production build/release workflow on `main` | Keep separate; never use as a QA tier |
 
-This mapping is a design recommendation, not an instruction to delete or merge workflows immediately. First repair the broken refs and preserve a working baseline. Then consolidate deliberately in a separate QA-only change.
+This mapping is a design recommendation, not an instruction to delete or merge workflows immediately. First repair the broken refs and preserve a working baseline. Then consolidate deliberately in a separate QA-only change. The selected candidate-ref trigger must also be designed around the default-branch restriction; that policy decision is still open.
 
 ## Ref and reproducibility policy
 
@@ -132,4 +135,4 @@ This mapping is a design recommendation, not an instruction to delete or merge w
 
 - Corrected `phase0-qa.yml` and `phase1-qa.yml` so their manual defaults and fallback checkout refs use `feature-validation`.
 - No production source, production branches, tests, fixtures, or release workflows were changed.
-- The next recommended QA-only task is to consolidate the duplicate Phase 0/Phase 1 regression orchestration into one Tier 2 workflow and make Tier 1 selectable by subsystem and candidate ref. Keep that work separate from production changes and validate it with actual workflow runs.
+- The next recommended QA-only task is to consolidate the duplicate Phase 0/Phase 1 regression orchestration into one Tier 2 workflow and make Tier 1 selectable by subsystem and candidate ref. As part of that work, decide how to trigger candidate-ref runs without violating the rule that QA workflows stay off `main`. One possible option is a minimal dispatch shim on the default branch that contains no test code and calls a reusable QA workflow from `tests-and-docs`; this still requires explicit approval because it relaxes the current “no QA workflows on main” policy. Keep that work separate from production changes and validate it with actual workflow runs.
