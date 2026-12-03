@@ -18,7 +18,7 @@ At the last verified check (2026-12-03):
 
 - `main` and `feature-validation` were identical at `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57`.
 - That commit is the upstream PR #27 merge containing the 2.5.0 Number entity and device-hardening work.
-- `tests-and-docs` was at `401b01e174c3da580801c969e84c2b0f714c7154`; its regression workflow checks out `feature-validation` for the implementation under test.
+- `tests-and-docs` contains the QA suite and handoff documentation; its regression workflow checks out `feature-validation` for the implementation under test. Verify its current head live.
 - The user chose to defer the architecture cleanup. No code changes were made during the review.
 
 These SHAs are a checkpoint, not a guarantee of current state. Verify live GitHub branches, commits, PRs, workflows, and relevant source before acting.
