@@ -2,7 +2,7 @@
 
 **Status:** Assessment and proposed operating model  
 **Reviewed:** 2026-12-03  
-**Scope:** QA workflows and test ownership on `tests-and-docs`; no production-code changes
+**Scope:** QA workflow orchestration across `feature-validation` and `tests-and-docs`; all test code, fixtures, and reusable QA workflows remain on `tests-and-docs`.
 
 ## Goals
 
@@ -62,7 +62,7 @@ The main problem is not that there are too many tests. It is that the same tests
 
 **How it runs:**
 - The desired trigger is a manually selected feature branch or exact commit SHA when a significant development milestone is reached.
-- There is an important repository constraint: GitHub only exposes `workflow_dispatch` for workflows present on the default branch. These QA workflows are intentionally kept off `main`, so do not assume the manual dispatch inputs are usable from the Actions UI/API. A trigger design that respects the branch-isolation policy remains to be selected.
+- The repository default branch is now `feature-validation`. GitHub requires the manual-dispatch entry point to exist on that branch. A minimal fork-only dispatcher, `.github/workflows/qa-dispatcher.yml`, now lives there and calls reusable QA workflows pinned to `tests-and-docs`. The dispatcher contains no tests or fixtures.
 - Until that is resolved, the existing push-triggered Phase 0/Phase 1 workflows run against their configured baseline ref; they do not validate an arbitrary unmerged feature branch.
 - It should be one clearly named workflow, not two workflows each repeating the same broad baseline suite.
 - Do not run expensive repeated stress loops by default at this tier; run a single representative stress check only when the change touches concurrency/lifecycle behavior and the test is reasonably bounded.
@@ -83,7 +83,7 @@ The main problem is not that there are too many tests. It is that the same tests
 
 **How it runs:**
 - The desired trigger is a manually selected immutable implementation commit SHA.
-- As above, the current strict policy keeps QA workflows off the default `main` branch, which prevents the normal GitHub `workflow_dispatch` entry point. Resolve this explicitly before relying on a manual final-gate trigger; do not silently add a QA workflow to `main`.
+- The same dispatcher provides the Tier 3 entry point. It calls `implementation-qa.yml` from `tests-and-docs`; all test logic and fixtures remain isolated from production code.
 - No ARM packaging, release, tag, deployment, or GitHub Pages publishing.
 - If the complete suite cannot be run in one pytest invocation because of import-mode or fixture constraints, retain explicit suite partitions, document why, and ensure the partitions are non-overlapping except for intentionally repeated stress/diagnostic runs.
 
@@ -93,13 +93,13 @@ The main problem is not that there are too many tests. It is that the same tests
 
 | Current workflow | Current role | Proposed role |
 |---|---|---|
-| `tests.yml` | Push-triggered Number + transaction focus | Tier 1 fast checks; add explicit candidate-ref and test-group selection when the workflow design is next consolidated |
-| `phase0-qa.yml` | Broad common regression + Phase 0 | Fold into one Tier 2 regression workflow |
+| `tests.yml` | Focused Number + transaction checks | Tier 1 focused checks; reusable by the default-branch dispatcher with a selected implementation ref |
+| `phase0-qa.yml` | Broad common regression + Phase 0 | Retained as a standalone compatibility workflow; not selected by the dispatcher |
 | `phase1-qa.yml` | Same broad common regression + Phase 1/stress/TLS | Fold into the same Tier 2 workflow; keep only distinct checks |
-| `implementation-qa.yml` | Manual comprehensive candidate QA + BEQ catalogue validation | Tier 3 final gate; remove unnecessary duplicate test execution after confirming suite compatibility |
+| `implementation-qa.yml` | Comprehensive candidate QA + BEQ catalogue validation | Tier 3 final gate; reusable by the dispatcher |
 | `build.yml` | Production build/release workflow on `main` | Keep separate; never use as a QA tier |
 
-This mapping is a design recommendation, not an instruction to delete or merge workflows immediately. First repair the broken refs and preserve a working baseline. Then consolidate deliberately in a separate QA-only change. The selected candidate-ref trigger must also be designed around the default-branch restriction; that policy decision is still open.
+The dispatcher maps Tier 1 to `tests.yml`, Tier 2 to `phase1-qa.yml` (which already includes Phase 0 compatibility coverage and the Phase 1 suite), and Tier 3 to `implementation-qa.yml`. The older `phase0-qa.yml` remains available for direct manual use but is not run alongside Tier 2, avoiding duplicate broad regression execution.
 
 ## Ref and reproducibility policy
 
@@ -107,7 +107,7 @@ This mapping is a design recommendation, not an instruction to delete or merge w
 2. Defaults for ordinary regression against the current baseline should be `feature-validation`, never a historical/deleted development branch.
 3. For a feature branch, dispatch with its exact commit SHA when practical. A branch name can move during a run; an SHA makes the result reproducible.
 4. The workflow summary should print both the resolved implementation SHA and the QA branch SHA.
-5. QA code and workflow files stay on `tests-and-docs`. The implementation is checked out into a separate path. Never merge the QA branch into `main`, `feature-validation`, or an upstream PR.
+5. Test code, fixtures, reusable QA workflows, and QA documentation stay on `tests-and-docs`. The only exception is the minimal fork-only dispatcher `.github/workflows/qa-dispatcher.yml` on the default `feature-validation` branch. It contains no test logic and must never be copied, cherry-picked, or included in an upstream PR to MaSe. The implementation is checked out separately. Never merge the QA branch into production or upstream.
 6. A test workflow failure before test execution (checkout, dependency setup, runner setup) is an infrastructure/configuration failure, not a test regression. Report the last completed step and distinguish “tests not run” from “tests failed.”
 
 ## Test organization and ownership
@@ -146,4 +146,4 @@ These results confirm the original failures were stale-ref checkout failures, no
 - Corrected `phase0-qa.yml` and `phase1-qa.yml` so their manual defaults and fallback checkout refs use `feature-validation`.
 - Added path filters to `tests.yml` so documentation-only commits do not start the focused test jobs.
 - No production source, production branches, test assertions, fixtures, or release workflows were changed.
-- The next recommended QA-only task is to consolidate the duplicate Phase 0/Phase 1 regression orchestration into one Tier 2 workflow and make Tier 1 selectable by subsystem and candidate ref. As part of that work, decide how to trigger candidate-ref runs without violating the rule that QA workflows stay off `main`. One possible option is a minimal dispatch shim on the default branch that contains no test code and calls a reusable QA workflow from `tests-and-docs`; this still requires explicit approval because it relaxes the current “no QA workflows on main” policy. Keep that work separate from production changes and validate it with actual workflow runs.
+- The default branch is now `feature-validation`. A fork-only dispatcher at `.github/workflows/qa-dispatcher.yml` provides the manual Tier 1/2/3 entry point and calls reusable workflows pinned to `tests-and-docs`. The reusable workflows accept an explicit implementation branch, tag, or commit SHA. The dispatcher is a fork-maintenance exception only: it must never be copied, cherry-picked, or included in an upstream PR to MaSe. Before every upstream PR, inspect the complete diff and changed-file list and confirm this dispatcher is absent. Future production feature branches may inherit this file from `feature-validation`; remove it from any upstream-PR head branch before opening the PR. All tests, fixtures, and reusable QA logic remain on `tests-and-docs`.
