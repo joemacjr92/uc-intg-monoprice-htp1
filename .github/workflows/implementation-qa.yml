@@ -54,10 +54,10 @@ jobs:
           IMPLEMENTATION_REF: ${{ inputs.implementation_ref || 'feature-validation' }}
         run: |
           {
-            printf '%s\\n' "## QA provenance"
-            printf '%s\\n' "- Requested implementation ref: $IMPLEMENTATION_REF"
-            printf '%s\\n' "- Implementation commit: $(git rev-parse HEAD)"
-            printf '%s\\n' "- QA commit: $(git -C ../qa rev-parse HEAD)"
+            printf '%s\n' "## QA provenance"
+            printf '%s\n' "- Requested implementation ref: $IMPLEMENTATION_REF"
+            printf '%s\n' "- Implementation commit: $(git rev-parse HEAD)"
+            printf '%s\n' "- QA commit: $(git -C ../qa rev-parse HEAD)"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Set up Python
