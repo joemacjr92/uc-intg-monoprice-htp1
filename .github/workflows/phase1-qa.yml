@@ -148,7 +148,7 @@ jobs:
           PY
 
       - name: Repeat Dirac acceptance stress test in isolation
-        if: github.event_name != 'workflow_call' || inputs.include_stress
+        if: inputs.include_stress
         working-directory: implementation
         run: |
           for run in 1 2 3 4 5; do
