@@ -1,6 +1,6 @@
 # QA Testing Strategy — HTP-1 Integration
 
-**Status:** Assessment and proposed operating model  
+**Status:** Implemented operating model — authoritative QA trigger policy  
 **Reviewed:** 2026-12-03  
 **Scope:** QA workflow orchestration across `feature-validation` and `tests-and-docs`; all test code, fixtures, and reusable QA workflows remain on `tests-and-docs`.
 
@@ -16,18 +16,26 @@ A green result must always say exactly:
 
 A passing focused run is not a full regression result. CI cannot prove physical Remote/HTP-1 behavior.
 
-## Findings in the current workflow layout
+## Current operating structure
 
-The current layout has useful pieces, but the boundaries between them are unclear:
+The three-tier model is implemented. The default branch is `feature-validation`; `tests-and-docs` contains the tests, fixtures, reusable workflows, and QA documentation.
 
-1. `.github/workflows/tests.yml` runs on relevant pushes to `tests-and-docs` and can also be called by the default-branch dispatcher. It runs focused Number/JSON Patch checks and Phase 5 transaction tests against the explicitly selected implementation ref.
-2. `phase0-qa.yml` and `phase1-qa.yml` retain overlapping broad regression orchestration. The dispatcher selects only `phase1-qa.yml` for Tier 2; Phase 0 compatibility coverage is included there, so both workflows are not launched together.
-3. Both Phase 0 and Phase 1 workflows previously had stale refs to the deleted `dev-number-entities` branch. The stale refs were corrected to `feature-validation`; the earlier failures occurred before Python setup or test execution.
-4. `implementation-qa.yml` is a manually selected candidate-ref workflow and is the closest thing to a final QA gate. It runs a broad suite plus separate phase-specific suites, focused Number and transaction suites, TLS tests, repeated Dirac stress, and a read-only external BEQ catalogue validation. Several of those test groups overlap with the general regression suite and with each other.
-5. Workflow names and boundaries still reflect historical implementation phases (Phase 0–5) rather than the decisions a developer needs to make: “Did my change work?”, “Did I break adjacent behavior?”, and “Is this candidate ready for final review?”
+- `.github/workflows/qa-dispatcher.yml` on `feature-validation` is the sole manual entry point. It is fork-only and must never be included in an upstream PR to MaSe.
+- A push to `feature-validation` automatically invokes Tier 1 and passes the exact pushed commit SHA (`github.sha`) as the implementation ref.
+- Manual dispatch through **Fork QA Dispatcher** selects Tier 1, Tier 2, or Tier 3 and accepts a candidate implementation ref. Use a full commit SHA for reproducible milestone/final validation.
+- Tier 2 and Tier 3 are manual-only; neither is triggered by a push.
+- `tests.yml`, `phase0-qa.yml`, `phase1-qa.yml`, and `implementation-qa.yml` on `tests-and-docs` are reusable workflows with `workflow_call` only. They intentionally have no `push` or `workflow_dispatch` triggers. Do not add independent triggers that duplicate the dispatcher or bypass tier selection.
+- Tier 2 calls `phase1-qa.yml` with `include_stress: false`. Tier 3 calls `implementation-qa.yml` and retains the repeated Dirac stress and read-only BEQ catalogue validation.
+- `phase0-qa.yml` remains callable for targeted compatibility-only needs, but it is not a fourth tier and is not launched in parallel with Tier 2. Tier 2 already includes Phase 0 compatibility tests.
+- Production build/release automation is separate from this QA system.
 
-The main problem is not that there are too many tests. It is that the same tests are orchestrated by multiple workflows without a clearly documented purpose, and the implementation ref is not consistently selected or reported.
+### Trigger invariants
 
+1. Keep the `feature-validation` push trigger only on the fork dispatcher. It must continue to run Tier 1 automatically against the pushed SHA.
+2. Keep manual Tier 1/2/3 selection only on the dispatcher. Reusable workflows should remain `workflow_call`-only.
+3. Never add a `tests-and-docs` push trigger to the reusable tier workflows. QA changes are validated by intentionally dispatching the appropriate tier against the selected implementation; do not cause duplicate runs merely because tests or docs changed.
+4. Do not make Tier 2 or Tier 3 automatic. They are deliberate milestone/final checks.
+5. Do not remove or bypass the implementation-SHA and QA-SHA provenance recorded in workflow summaries.
 ## Proposed three-tier model
 
 ### Tier 1 — Focused development checks
@@ -42,8 +50,8 @@ The main problem is not that there are too many tests. It is that the same tests
 
 **How it runs:**
 - Local focused pytest commands while iterating.
-- The `Fork QA Dispatcher` workflow from the repository's default `feature-validation` branch, selecting Tier 1 and the active `feature/*` branch or, preferably, the exact candidate commit SHA.
-- A push to `tests-and-docs` can still run the default quick smoke set against `feature-validation`, which validates new/changed QA tests against the current baseline. It does not automatically test an unmerged feature branch.
+- Every push to `feature-validation` automatically invokes Tier 1 through the fork-only dispatcher and tests the exact pushed SHA.
+- For a separate candidate branch/SHA, manually select Tier 1 through Actions → **Fork QA Dispatcher**.
 
 **Expected feedback:** Minutes, not a full-suite wait.
 
@@ -61,11 +69,9 @@ The main problem is not that there are too many tests. It is that the same tests
 - Coverage reporting for changed/high-risk modules where it adds useful evidence.
 
 **How it runs:**
-- The desired trigger is a manually selected feature branch or exact commit SHA when a significant development milestone is reached.
-- The repository default branch is `feature-validation`. GitHub requires the manual-dispatch entry point to exist on that branch. The minimal fork-only dispatcher `.github/workflows/qa-dispatcher.yml` lives there and calls reusable QA workflows pinned to `tests-and-docs`. To run Tier 2, choose `tier2`; it calls `phase1-qa.yml` with repeated Dirac stress disabled. The dispatcher contains no tests or fixtures.
-- Until that is resolved, the existing push-triggered Phase 0/Phase 1 workflows run against their configured baseline ref; they do not validate an arbitrary unmerged feature branch.
-- It should be one clearly named workflow, not two workflows each repeating the same broad baseline suite.
-- Do not run expensive repeated stress loops by default at this tier; run a single representative stress check only when the change touches concurrency/lifecycle behavior and the test is reasonably bounded.
+- Manually select `tier2` in Actions → **Fork QA Dispatcher** and provide the candidate branch or exact commit SHA.
+- The dispatcher calls `phase1-qa.yml` with repeated Dirac stress disabled. Phase 1 includes Phase 0 compatibility coverage, so the separate `phase0-qa.yml` workflow is not run alongside it.
+- Tier 2 is never triggered automatically by pushes. Do not add a direct push or manual-dispatch trigger to the reusable workflow.
 
 **Expected feedback:** A more substantial check, used at meaningful milestones rather than every small edit.
 
