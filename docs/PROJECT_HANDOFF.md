@@ -48,7 +48,7 @@ There were no open PRs in the fork when this state was checked. Always recheck b
 This is a strict upstream-leak prevention policy:
 
 1. All automated tests, test helpers, fixtures, captured test data, snapshots, coverage configuration/reports, test-only scripts, and reusable QA workflows live only on `tests-and-docs`. The one approved exception is `.github/workflows/qa-dispatcher.yml` on `feature-validation`; it is a fork-only dispatcher with no test logic.
-2. Never copy, cherry-pick, merge, or temporarily place test assets or reusable QA workflow logic on `feature-validation`, production `feature/*` branches, or `main`. The dispatcher itself is allowed only on `feature-validation` and must not travel into production feature branches or upstream PRs.
+2. Never copy, cherry-pick, merge, or temporarily place test assets or reusable QA workflow logic on `feature-validation`, production `feature/*` branches, or `main`. The dispatcher itself is allowed only on `feature-validation`. If a production feature branch inherits it from its base, remove it from the upstream-PR head branch before opening the PR.
 3. The default-branch dispatcher calls reusable workflows pinned to `tests-and-docs`; those workflows check out the selected implementation ref separately and run the QA-owned tests against it. The default implementation ref is `feature-validation`.
 4. Never merge `tests-and-docs` into a production branch. Never use it as the source branch for an upstream PR.
 5. Production workflows must not check out the QA suite or run pytest. Production CI and packaging are separate from QA test execution.
@@ -70,20 +70,20 @@ The detailed assessment and proposed three-tier operating model are in [TEST_STR
 
 - `.github/workflows/qa-dispatcher.yml` is the only workflow entry point on default branch `feature-validation`. It is fork-only and calls reusable workflows pinned to `tests-and-docs`; it must never appear in an upstream PR to MaSe.
 - `.github/workflows/tests.yml` provides focused Number/JSON Patch and Phase 5 transaction checks. It is Tier 1 and accepts a candidate implementation ref when called by the dispatcher.
-- `.github/workflows/phase0-qa.yml` and `.github/workflows/phase1-qa.yml` each run a broad common regression suite and then additional phase-specific checks. They previously defaulted to the deleted `dev-number-entities` ref and failed during checkout before tests ran. Both defaults and fallback refs have now been corrected to `feature-validation`.
-- `.github/workflows/implementation-qa.yml` is the manually selected comprehensive candidate-ref workflow and the current closest equivalent to a Tier 3 final gate. It includes broad regression, subsystem suites, repeated Dirac stress, and read-only BEQ catalogue validation. Some test execution overlaps with the Phase 0/1 workflows; consolidation is recommended but has not yet been performed.
+- `.github/workflows/phase0-qa.yml` and `.github/workflows/phase1-qa.yml` accept reusable-workflow calls and explicitly check out QA content from `tests-and-docs`. Tier 2 calls `phase1-qa.yml` only; its repeated Dirac stress loop is disabled for Tier 2 and remains enabled for direct/manual Phase 1 runs.
+- `.github/workflows/implementation-qa.yml` is the comprehensive candidate-ref workflow used for Tier 3. It includes broad regression, subsystem suites, repeated Dirac stress, and read-only BEQ catalogue validation. It is called by the dispatcher and remains manually dispatchable on `tests-and-docs`.
 - `.github/workflows/build.yml` is production build/release automation on `main`; it is not a QA tier and must remain separate.
 
 ### Settled QA policies
 
 1. Use three confidence levels: **Tier 1 focused development checks**, **Tier 2 broader change/regression checks**, and **Tier 3 full final regression gate**. Their intended scope and cadence are defined in [TEST_STRATEGY.md](TEST_STRATEGY.md).
 2. Tier 1 should be run frequently and target the changed subsystem plus adjacent boundary tests. A small smoke suite is useful, but Number/transaction tests alone are not sufficient for unrelated BEQ, parser, WebSocket, Dirac, or volume work.
-3. Tier 2 is for substantial changes and completed milestones. It should run the common regression suite once plus relevant subsystem/compatibility suites, without duplicating the same common suite across multiple workflows.
+3. Tier 2 is for substantial changes and completed milestones. It runs the common regression suite once plus Phase 0 compatibility, regression-gap, Phase 1, TLS, and correctness-lint checks. It does not repeat the isolated Dirac stress loop; that remains part of Tier 3.
 4. Tier 3 is a deliberate final check against an immutable candidate commit. It should account for every maintained automated test, include high-risk isolated stress checks and read-only BEQ catalogue validation, and never package, release, publish, or deploy.
 5. Every implementation checkout must use a valid, explicit ref. The ordinary baseline is `feature-validation`; candidate validation should use the selected feature branch or exact SHA. Never leave deleted branch names as workflow defaults.
 6. Record both the implementation SHA and QA SHA with the test tier and suites executed. A branch name alone is not sufficient evidence when it can move.
 7. A workflow that fails before pytest starts is an infrastructure/configuration failure, not a test regression. State clearly whether tests actually ran.
-8. Keep tests, fixtures, reusable QA workflows, and QA-only documentation exclusively on `tests-and-docs`. The minimal fork-only dispatcher on `feature-validation` is the sole exception and must never enter an upstream PR. Never merge `tests-and-docs` into production or upstream.
+8. Keep tests, fixtures, reusable QA workflows, and QA-only documentation exclusively on `tests-and-docs`. The minimal fork-only dispatcher on `feature-validation` is the sole exception and must NEVER enter an upstream PR. If inherited by a production feature branch, remove it from the upstream-PR head branch before opening the PR. Never merge `tests-and-docs` into production or upstream.
 9. Automated fake-receiver tests, simulator/probe checks, build results, and physical Remote/HTP-1 acceptance are separate evidence types; never claim one proves another.
 
 ### Next QA improvement
