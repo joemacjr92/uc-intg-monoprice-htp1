@@ -20,7 +20,7 @@ A passing focused run is not a full regression result. CI cannot prove physical 
 
 The current layout has useful pieces, but the boundaries between them are unclear:
 
-1. `.github/workflows/tests.yml` runs on every push to `tests-and-docs`. It runs focused Number/JSON Patch checks and the Phase 5 transaction tests against a hard-coded `feature-validation` ref. It is the closest thing to a fast feedback tier, but its name understates its scope and it cannot select the active feature branch.
+1. `.github/workflows/tests.yml` runs on relevant pushes to `tests-and-docs` and can also be called by the default-branch dispatcher. It runs focused Number/JSON Patch checks and Phase 5 transaction tests against the explicitly selected implementation ref.
 2. `phase0-qa.yml` and `phase1-qa.yml` retain overlapping broad regression orchestration. The dispatcher selects only `phase1-qa.yml` for Tier 2; Phase 0 compatibility coverage is included there, so both workflows are not launched together.
 3. Both Phase 0 and Phase 1 workflows previously had stale refs to the deleted `dev-number-entities` branch. The stale refs were corrected to `feature-validation`; the earlier failures occurred before Python setup or test execution.
 4. `implementation-qa.yml` is a manually selected candidate-ref workflow and is the closest thing to a final QA gate. It runs a broad suite plus separate phase-specific suites, focused Number and transaction suites, TLS tests, repeated Dirac stress, and a read-only external BEQ catalogue validation. Several of those test groups overlap with the general regression suite and with each other.
@@ -42,7 +42,7 @@ The main problem is not that there are too many tests. It is that the same tests
 
 **How it runs:**
 - Local focused pytest commands while iterating.
-- A lightweight GitHub Actions workflow dispatch against the active `feature/*` branch or, preferably, the exact candidate commit SHA.
+- The `Fork QA Dispatcher` workflow from the repository's default `feature-validation` branch, selecting Tier 1 and the active `feature/*` branch or, preferably, the exact candidate commit SHA.
 - A push to `tests-and-docs` can still run the default quick smoke set against `feature-validation`, which validates new/changed QA tests against the current baseline. It does not automatically test an unmerged feature branch.
 
 **Expected feedback:** Minutes, not a full-suite wait.
@@ -62,7 +62,7 @@ The main problem is not that there are too many tests. It is that the same tests
 
 **How it runs:**
 - The desired trigger is a manually selected feature branch or exact commit SHA when a significant development milestone is reached.
-- The repository default branch is now `feature-validation`. GitHub requires the manual-dispatch entry point to exist on that branch. A minimal fork-only dispatcher, `.github/workflows/qa-dispatcher.yml`, now lives there and calls reusable QA workflows pinned to `tests-and-docs`. The dispatcher contains no tests or fixtures.
+- The repository default branch is `feature-validation`. GitHub requires the manual-dispatch entry point to exist on that branch. The minimal fork-only dispatcher `.github/workflows/qa-dispatcher.yml` lives there and calls reusable QA workflows pinned to `tests-and-docs`. To run Tier 2, choose `tier2`; it calls `phase1-qa.yml` with repeated Dirac stress disabled. The dispatcher contains no tests or fixtures.
 - Until that is resolved, the existing push-triggered Phase 0/Phase 1 workflows run against their configured baseline ref; they do not validate an arbitrary unmerged feature branch.
 - It should be one clearly named workflow, not two workflows each repeating the same broad baseline suite.
 - Do not run expensive repeated stress loops by default at this tier; run a single representative stress check only when the change touches concurrency/lifecycle behavior and the test is reasonably bounded.
@@ -130,6 +130,14 @@ The dispatcher maps Tier 1 to `tests.yml`, Tier 2 to `phase1-qa.yml` (which alre
 6. Before integration/upstream preparation, run Tier 3 against the exact candidate SHA.
 7. Record automated evidence separately from physical Remote/HTP-1 acceptance.
 8. Only then make the separately approved branch/PR/release decision.
+
+## Running the three tiers
+
+1. Open the repository's **Actions** tab and select **Fork QA Dispatcher**.
+2. Choose `tier1`, `tier2`, or `tier3`.
+3. Enter the implementation branch, tag, or immutable commit SHA. Use the full SHA for reproducible candidate validation.
+4. Start the workflow and inspect the called reusable-workflow run. Each suite records the requested ref plus the resolved implementation SHA and QA SHA in its job summary.
+5. The dispatcher is fork-only. Never copy, cherry-pick, or include `.github/workflows/qa-dispatcher.yml` in an upstream PR to MaSe. If a production feature branch inherits it from `feature-validation`, remove it from the PR head branch and confirm it is absent from the PR diff.
 
 ## Validation record for the stale-ref repair
 
