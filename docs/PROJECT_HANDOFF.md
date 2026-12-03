@@ -64,11 +64,30 @@ This is a strict upstream-leak prevention policy:
 
 ## 4. QA workflow design
 
-- QA test code and execution live on `tests-and-docs`.
-- `.github/workflows/tests.yml` is the Number Entity / Phase 5 regression workflow. It was corrected in commit [`401b01e`](https://github.com/joemacjr92/uc-intg-monoprice-htp1/commit/401b01e174c3da580801c969e84c2b0f714c7154) to check out `feature-validation` for both implementation-under-test jobs. The previous failure was not a code regression: both jobs tried to check out deleted branches (`dev-number-entities` and `refactor/phase-5-transactions`) and failed before executing tests. The user subsequently confirmed the corrected run was good.
-- `.github/workflows/implementation-qa.yml` was moved to `tests-and-docs` as a manually selected implementation-ref workflow. It accepts an `implementation_ref` input (default `feature-validation`). GitHub's workflow-dispatch availability has a default-branch constraint; do not assume the UI trigger is available while the workflow exists only on `tests-and-docs`. Verify the actual trigger path before relying on it. Do not solve this by adding QA workflow code to `main` without approval.
-- Do not add ARM packaging to the implementation QA workflow. Production build/release packaging is separate and must happen only after the relevant checks and with the appropriate approval.
-- CI results prove only the checks actually executed. Distinguish unit/fake-receiver tests, CI, setup probes, build artifacts, simulator sessions, and physical Remote/HTP-1 acceptance.
+The detailed assessment and proposed three-tier operating model are in [TEST_STRATEGY.md](TEST_STRATEGY.md). Read it before changing QA workflow orchestration.
+
+### Current workflow state
+
+- `.github/workflows/tests.yml` runs on pushes to `tests-and-docs`. It provides fast focused Number/JSON Patch and Phase 5 transaction checks against `feature-validation`. It is the current Tier 1 baseline smoke workflow, but it does not yet select an active feature branch or subsystem.
+- `.github/workflows/phase0-qa.yml` and `.github/workflows/phase1-qa.yml` each run a broad common regression suite and then additional phase-specific checks. They previously defaulted to the deleted `dev-number-entities` ref and failed during checkout before tests ran. Both defaults and fallback refs have now been corrected to `feature-validation`.
+- `.github/workflows/implementation-qa.yml` is the manually selected comprehensive candidate-ref workflow and the current closest equivalent to a Tier 3 final gate. It includes broad regression, subsystem suites, repeated Dirac stress, and read-only BEQ catalogue validation. Some test execution overlaps with the Phase 0/1 workflows; consolidation is recommended but has not yet been performed.
+- `.github/workflows/build.yml` is production build/release automation on `main`; it is not a QA tier and must remain separate.
+
+### Settled QA policies
+
+1. Use three confidence levels: **Tier 1 focused development checks**, **Tier 2 broader change/regression checks**, and **Tier 3 full final regression gate**. Their intended scope and cadence are defined in [TEST_STRATEGY.md](TEST_STRATEGY.md).
+2. Tier 1 should be run frequently and target the changed subsystem plus adjacent boundary tests. A small smoke suite is useful, but Number/transaction tests alone are not sufficient for unrelated BEQ, parser, WebSocket, Dirac, or volume work.
+3. Tier 2 is for substantial changes and completed milestones. It should run the common regression suite once plus relevant subsystem/compatibility suites, without duplicating the same common suite across multiple workflows.
+4. Tier 3 is a deliberate final check against an immutable candidate commit. It should account for every maintained automated test, include high-risk isolated stress checks and read-only BEQ catalogue validation, and never package, release, publish, or deploy.
+5. Every implementation checkout must use a valid, explicit ref. The ordinary baseline is `feature-validation`; candidate validation should use the selected feature branch or exact SHA. Never leave deleted branch names as workflow defaults.
+6. Record both the implementation SHA and QA SHA with the test tier and suites executed. A branch name alone is not sufficient evidence when it can move.
+7. A workflow that fails before pytest starts is an infrastructure/configuration failure, not a test regression. State clearly whether tests actually ran.
+8. Keep tests, fixtures, QA workflows, and QA-only documentation exclusively on `tests-and-docs`. Never merge this branch into production or upstream.
+9. Automated fake-receiver tests, simulator/probe checks, build results, and physical Remote/HTP-1 acceptance are separate evidence types; never claim one proves another.
+
+### Next QA improvement
+
+The recommended next QA-only task is to consolidate Phase 0 and Phase 1 orchestration into one Tier 2 workflow, then make Tier 1 selectable by subsystem and candidate ref. This is a proposed workflow cleanup, not permission to alter production code or production branches. Preserve all existing assertions and stress coverage while removing only verified duplicate execution.
 
 ## 5. Current production implementation
 
