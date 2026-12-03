@@ -1,13 +1,6 @@
 name: Phase 1 WebSocket Safety QA
 
 on:
-  push:
-    branches:
-      - tests-and-docs
-    paths:
-      - ".github/workflows/phase1-qa.yml"
-      - "tests/**"
-      - "docs/PROJECT_HANDOFF.md"
   workflow_call:
     inputs:
       source_ref:
