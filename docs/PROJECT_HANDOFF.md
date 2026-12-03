@@ -13,13 +13,13 @@
 
 ## 2. Current verified repository state
 
-Verified from GitHub on 2026-12-03:
+Verified from GitHub on 2026-12-03 (production branch heads; documentation updates subsequently advanced the QA branch):
 
 | Branch | Current purpose | Verified head |
 |---|---|---|
 | `main` | Pristine mirror of upstream production | `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57` |
 | `feature-validation` | Integration/validation baseline for future production work | `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57` |
-| `tests-and-docs` | QA tests, fixtures, handoff documentation, and QA workflows only | `401b01e174c3da580801c969e84c2b0f714c7154` |
+| `tests-and-docs` | QA tests, fixtures, handoff documentation, and QA workflows only | Verify live head before work |
 
 `main` and `feature-validation` currently point to the exact same commit and tree. This was deliberate: the user wanted a clean baseline so new development starts without an inherited divergence from upstream.
 
