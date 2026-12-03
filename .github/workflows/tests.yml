@@ -24,7 +24,7 @@ jobs:
       - name: Checkout Number implementation under test
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: dev-number-entities
+          ref: feature-validation
           path: implementation
 
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -63,7 +63,7 @@ jobs:
       - name: Checkout Phase 5 implementation under test
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: refactor/phase-5-transactions
+          ref: feature-validation
           path: implementation
 
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
