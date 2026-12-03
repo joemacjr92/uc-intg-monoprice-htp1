@@ -5,8 +5,9 @@ Use this document when starting a new ChatGPT conversation about this repository
 ## Read first
 
 1. Read the complete [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md).
-2. Read [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md) if continuing the deferred cleanup work.
-3. Consult [PROJECT_HISTORY.md](PROJECT_HISTORY.md) only when detailed historical evidence or an older decision needs to be recovered.
+2. Read [TEST_STRATEGY.md](TEST_STRATEGY.md) before changing or running QA workflows; it defines the three testing tiers and current cleanup priorities.
+3. Read [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md) if continuing the deferred cleanup work.
+4. Consult [PROJECT_HISTORY.md](PROJECT_HISTORY.md) only when detailed historical evidence or an older decision needs to be recovered.
 
 Repository: https://github.com/joemacjr92/uc-intg-monoprice-htp1
 
@@ -18,7 +19,8 @@ At the last verified check (2026-12-03):
 
 - `main` and `feature-validation` were identical at `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57`.
 - That commit is the upstream PR #27 merge containing the 2.5.0 Number entity and device-hardening work.
-- `tests-and-docs` contains the QA suite and handoff documentation; its regression workflow checks out `feature-validation` for the implementation under test. Verify its current head live.
+- `tests-and-docs` contains the QA suite, tiered testing strategy, and handoff documentation; verify its current head live.
+- Phase 0 and Phase 1 QA workflows now default to `feature-validation`; see `TEST_STRATEGY.md` for the current workflow assessment and proposed consolidation.
 - The user chose to defer the architecture cleanup. No code changes were made during the review.
 
 These SHAs are a checkpoint, not a guarantee of current state. Verify live GitHub branches, commits, PRs, workflows, and relevant source before acting.
@@ -33,13 +35,14 @@ https://github.com/joemacjr92/uc-intg-monoprice-htp1
 
 Read these documents on tests-and-docs first:
 - docs/PROJECT_HANDOFF.md
+- docs/TEST_STRATEGY.md
 - docs/ARCHITECTURE_REVIEW.md
 - docs/NEW_CHAT_INSTRUCTIONS.md
 
 Before doing any work:
 1. Verify live GitHub branch heads, recent commits, open PRs, workflow definitions/runs, and current source. Do not assume the handoff SHAs remain current.
 2. Confirm main and feature-validation relationship. main must remain a pure mirror of upstream. The intended production baseline is feature-validation, currently identical to main.
-3. Keep all tests, fixtures, QA workflows, and handoff documentation exclusively on tests-and-docs. QA checks out feature-validation (or an explicitly selected production feature branch) as implementation under test.
+3. Keep all tests, fixtures, QA workflows, testing strategy, and handoff documentation exclusively on tests-and-docs. Follow the three-tier testing model in TEST_STRATEGY.md. QA checks out feature-validation by default or an explicitly selected production feature branch/commit as implementation under test.
 4. Keep this repository separate from all CouchOS/Couch projects and the general UC simulator.
 5. Do not edit code, rewrite branches, merge, open/update upstream PRs, release, or deploy until I approve a specific plan.
 
@@ -49,6 +52,7 @@ If resuming the deferred architecture work:
 - Present a file-by-file plan, behavior invariants, and QA coverage before editing.
 - Work on a focused production feature/* branch created from the verified feature-validation baseline.
 - Keep test changes on tests-and-docs.
+- Follow TEST_STRATEGY.md: focused Tier 1 during development, broader Tier 2 at meaningful milestones, and Tier 3 full regression against the exact candidate SHA before final review.
 - Preserve transaction timing, state freshness, readback, disconnect/generation safety, Dirac lifecycle, deferred-volume behavior, and BEQ rules.
 - Complete one phase at a time and wait for my approval before proceeding to the next phase.
 
