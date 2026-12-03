@@ -19,7 +19,7 @@ Verified from GitHub on 2026-12-03 after adding the QA dispatcher:
 |---|---|---|
 | `main` | Pristine mirror of upstream production | `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57` |
 | `feature-validation` | Default branch and integration/validation baseline; contains the fork-only QA dispatcher | `24cddb2f0a875c0d251d7047f72d8a17817d1351` |
-| `tests-and-docs` | QA tests, fixtures, reusable QA workflows, and documentation | Verify live head before work |
+| `tests-and-docs` | QA tests, fixtures, reusable QA workflows, and documentation | QA revision used for latest validation: `9a322aeea52c185936d5c673b9eff33f65fca8ca` |
 
 `main` remains the clean upstream production mirror. `feature-validation` contains the same production baseline plus the one fork-only QA dispatcher commit; keep that dispatcher out of all upstream PRs.
 
@@ -103,13 +103,21 @@ The operational three-tier design is documented in [TEST_STRATEGY.md](TEST_STRAT
 
 ### Current verified QA results
 
-All three tiers passed on 2026-12-03 against implementation commit `f78254d761af70df4702c1e3c08feda56246ec7e`:
+The latest complete three-tier validation passed on 2026-12-03 against the same immutable production implementation commit, `24cddb2f0a875c0d251d7047f72d8a17817d1351`. All three runs used QA workflow commit `9a322aeea52c185936d5a990546f32f022e2eb93`.
 
-- [Tier 1](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/47142103133): focused Number/command-dispatch/JSON Patch and Phase 5 transaction checks passed.
-- [Tier 2](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/47144886093): full general regression (`250 passed, 1 skipped`), Phase 0, regression-gap, Phase 1, and TLS checks passed. Repeated Dirac stress was correctly skipped.
-- [Tier 3](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/47147324185): all maintained suites passed, including five isolated Dirac stress repetitions and read-only upstream BEQ catalogue validation.
+- [Tier 1](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/47157835552): **145 passed** — 110 Number entity/command-dispatch/JSON Patch tests and 35 Phase 5 transaction coordinator tests. Both jobs passed.
+- [Tier 2](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/47158117457): **539 passed, 1 skipped** — 250 general regression, 33 Phase 0 compatibility, 21 regression-gap, 233 Phase 1 WebSocket safety, and 2 TLS tests. Repeated Dirac stress was correctly skipped at this tier.
+- [Tier 3](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/47158455489): **767 passed, 1 skipped** — 250 general regression, 56 JSON Patch/compatibility, 15 BEQ/Sub1 routing, 7 state parsing, 33 Phase 0, 21 regression-gap, 233 WebSocket safety, 110 Number/command-dispatch, 35 Phase 5, and 2 TLS tests. The isolated Dirac stress test passed five repetitions, with 20 attempts per repetition (100 attempts total). The separate read-only upstream BEQ catalogue validation also passed.
 
-The Tier 2 stress-gating issue and Tier 3 provenance/printf issues were repaired before these successful runs. Non-blocking pytest-asyncio deprecation warnings remained. No ARM build, release, deployment, or publish occurred.
+The Tier 2 broader Ruff rule-family audit is diagnostic and non-blocking; it reported 632 findings. The required focused correctness lint passed. Treat those diagnostic findings as follow-up maintenance information, not as failed tests.
+
+### QA workflow infrastructure repair
+
+On 2026-12-03, GitHub rejected three reusable QA workflow definitions before creating jobs because `permissions: contents: read` had been placed under the `on:` key instead of at the YAML document root. The placement was corrected in `phase0-qa.yml`, `phase1-qa.yml`, and `implementation-qa.yml`. The corrected workflow files were verified to expose `workflow_call` only, with no `push` or `workflow_dispatch` triggers. The fork dispatcher remains the sole manual entry point and the only QA workflow with the automatic `feature-validation` push trigger.
+
+The final corrected QA workflow revision was exercised end-to-end by the successful Tier 1, Tier 2, and Tier 3 runs above. Earlier zero-job failures were workflow-definition failures during the repair sequence; no tests ran in those attempts. The latest successful runs confirm that the repaired workflows now start and execute their intended suites.
+
+No ARM build, release, deployment, or publish occurred. Automated QA does not replace physical Remote/HTP-1 acceptance.
 
 ### Upstream PR safety
 
