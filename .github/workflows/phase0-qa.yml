@@ -8,6 +8,12 @@ on:
       - ".github/workflows/phase0-qa.yml"
       - "tests/**"
       - "docs/PROJECT_HANDOFF.md"
+  workflow_call:
+    inputs:
+      source_ref:
+        description: "Candidate implementation branch, tag, or commit to validate"
+        required: true
+        type: string
   workflow_dispatch:
     inputs:
       source_ref:
@@ -26,6 +32,8 @@ jobs:
     steps:
       - name: Checkout QA and full-suite source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: tests-and-docs
 
       - name: Checkout Phase 0 implementation under test
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
