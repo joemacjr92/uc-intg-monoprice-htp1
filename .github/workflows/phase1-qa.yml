@@ -12,6 +12,7 @@ on:
         required: false
         type: boolean
         default: false
+permissions:
   contents: read
 
 jobs:
