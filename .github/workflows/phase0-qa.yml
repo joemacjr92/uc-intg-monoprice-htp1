@@ -7,6 +7,7 @@ on:
         description: "Candidate implementation branch, tag, or commit to validate"
         required: true
         type: string
+permissions:
   contents: read
 
 jobs:
