@@ -21,8 +21,8 @@ A passing focused run is not a full regression result. CI cannot prove physical 
 The current layout has useful pieces, but the boundaries between them are unclear:
 
 1. `.github/workflows/tests.yml` runs on every push to `tests-and-docs`. It runs focused Number/JSON Patch checks and the Phase 5 transaction tests against a hard-coded `feature-validation` ref. It is the closest thing to a fast feedback tier, but its name understates its scope and it cannot select the active feature branch.
-2. `phase0-qa.yml` and `phase1-qa.yml` both run the same broad existing regression suite, excluding Phase 0 and Phase 1, before running their own additional tests. This repeats work and creates two workflow entry points for what is effectively one broader regression tier.
-3. Both Phase 0 and Phase 1 workflows had stale manual defaults and fallback refs to the deleted `dev-number-entities` branch. The checkout failed before Python setup or test execution. Those refs are being corrected to `feature-validation`.
+2. `phase0-qa.yml` and `phase1-qa.yml` retain overlapping broad regression orchestration. The dispatcher selects only `phase1-qa.yml` for Tier 2; Phase 0 compatibility coverage is included there, so both workflows are not launched together.
+3. Both Phase 0 and Phase 1 workflows previously had stale refs to the deleted `dev-number-entities` branch. The stale refs were corrected to `feature-validation`; the earlier failures occurred before Python setup or test execution.
 4. `implementation-qa.yml` is a manually selected candidate-ref workflow and is the closest thing to a final QA gate. It runs a broad suite plus separate phase-specific suites, focused Number and transaction suites, TLS tests, repeated Dirac stress, and a read-only external BEQ catalogue validation. Several of those test groups overlap with the general regression suite and with each other.
 5. Workflow names and boundaries still reflect historical implementation phases (Phase 0–5) rather than the decisions a developer needs to make: “Did my change work?”, “Did I break adjacent behavior?”, and “Is this candidate ready for final review?”
 
@@ -95,7 +95,7 @@ The main problem is not that there are too many tests. It is that the same tests
 |---|---|---|
 | `tests.yml` | Focused Number + transaction checks | Tier 1 focused checks; reusable by the default-branch dispatcher with a selected implementation ref |
 | `phase0-qa.yml` | Broad common regression + Phase 0 | Retained as a standalone compatibility workflow; not selected by the dispatcher |
-| `phase1-qa.yml` | Same broad common regression + Phase 1/stress/TLS | Fold into the same Tier 2 workflow; keep only distinct checks |
+| `phase1-qa.yml` | Common regression + Phase 0 compatibility + regression-gap + Phase 1/TLS checks | Tier 2 broader regression; dispatcher disables the repeated Dirac stress loop at this tier |
 | `implementation-qa.yml` | Comprehensive candidate QA + BEQ catalogue validation | Tier 3 final gate; reusable by the dispatcher |
 | `build.yml` | Production build/release workflow on `main` | Keep separate; never use as a QA tier |
 
@@ -107,7 +107,7 @@ The dispatcher maps Tier 1 to `tests.yml`, Tier 2 to `phase1-qa.yml` (which alre
 2. Defaults for ordinary regression against the current baseline should be `feature-validation`, never a historical/deleted development branch.
 3. For a feature branch, dispatch with its exact commit SHA when practical. A branch name can move during a run; an SHA makes the result reproducible.
 4. The workflow summary should print both the resolved implementation SHA and the QA branch SHA.
-5. Test code, fixtures, reusable QA workflows, and QA documentation stay on `tests-and-docs`. The only exception is the minimal fork-only dispatcher `.github/workflows/qa-dispatcher.yml` on the default `feature-validation` branch. It contains no test logic and must never be copied, cherry-picked, or included in an upstream PR to MaSe. The implementation is checked out separately. Never merge the QA branch into production or upstream.
+5. Test code, fixtures, reusable QA workflows, and QA documentation stay on `tests-and-docs`. The only exception is the minimal fork-only dispatcher `.github/workflows/qa-dispatcher.yml` on the default `feature-validation` branch. It contains no test logic and must NEVER be copied, cherry-picked, or included in an upstream PR to MaSe. A production feature branch based on `feature-validation` may inherit the file; remove it from the upstream-PR head branch before opening the PR and confirm it is absent from the PR diff. The implementation is checked out separately. Never merge the QA branch into production or upstream.
 6. A test workflow failure before test execution (checkout, dependency setup, runner setup) is an infrastructure/configuration failure, not a test regression. Report the last completed step and distinguish “tests not run” from “tests failed.”
 
 ## Test organization and ownership
