@@ -15,15 +15,24 @@ This repository is the **Unfolded Circle integration for the Monoprice HTP-1**. 
 
 ## Current starting point
 
-At the last verified check (2026-12-03):
+At the last verified check (2026-12-03, after the QA trigger cleanup):
 
-- `main` and `feature-validation` were identical at `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57`.
+- `main` remains at `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57`; `feature-validation` is at `24cddb2f0a875c0d251d7047f72d8a17817d1351` and contains the fork-only dispatcher. The production implementation baseline is unchanged; the difference is the dispatcher commit.
 - That commit is the upstream PR #27 merge containing the 2.5.0 Number entity and device-hardening work.
-- `tests-and-docs` contains all tests, fixtures, reusable QA workflows, tiered testing strategy, and handoff documentation; verify its current head live.
+- `tests-and-docs` contains all tests, fixtures, reusable QA workflows, tiered testing strategy, and handoff documentation. The latest QA workflow cleanup removed duplicate push triggers and direct manual-dispatch triggers from reusable workflows; verify its current head live.
 - `feature-validation` is now the repository default branch and contains `.github/workflows/qa-dispatcher.yml`, the minimal fork-only manual entry point for all three QA tiers. It calls reusable workflows pinned to `tests-and-docs`.
 - The user chose to defer the architecture cleanup. No code changes were made during the review.
 
 These SHAs are a checkpoint, not a guarantee of current state. Verify live GitHub branches, commits, PRs, workflows, and relevant source before acting.
+
+## QA trigger rules — do not regress
+
+- `.github/workflows/qa-dispatcher.yml` on `feature-validation` is the only manual QA entry point. A push to `feature-validation` automatically runs Tier 1 against the exact pushed SHA.
+- Tier 2 and Tier 3 are manual-only through **Fork QA Dispatcher**.
+- Reusable QA workflows on `tests-and-docs` (`tests.yml`, `phase0-qa.yml`, `phase1-qa.yml`, and `implementation-qa.yml`) must remain `workflow_call`-only. Do not add `push` or `workflow_dispatch` triggers to them.
+- Tier 2 calls `phase1-qa.yml` with Dirac stress disabled; Tier 3 calls `implementation-qa.yml` with the complete final checks.
+- Do not create parallel push-triggered QA runs on `tests-and-docs`. Keep the dispatcher as the sole trigger/orchestration point and preserve implementation/QA SHA provenance.
+- The dispatcher is fork-only and must never be copied, cherry-picked, or included in an upstream PR to MaSe. Keep all tests, fixtures, reusable workflows, and QA docs on `tests-and-docs`.
 
 ## Copy-and-paste prompt
 
@@ -42,7 +51,7 @@ Read these documents on tests-and-docs first:
 Before doing any work:
 1. Verify live GitHub branch heads, recent commits, open PRs, workflow definitions/runs, and current source. Do not assume the handoff SHAs remain current.
 2. Confirm main and feature-validation relationship. main must remain a pure mirror of upstream. The intended production baseline is feature-validation, currently identical to main.
-3. Keep all tests, fixtures, reusable QA workflows, testing strategy, and handoff documentation exclusively on tests-and-docs. The only exception is `.github/workflows/qa-dispatcher.yml` on default branch `feature-validation`; it is a fork-only dispatch shim with no test logic. It must NEVER be copied, cherry-picked, or included in any upstream PR to MaSe. Follow the three-tier model in TEST_STRATEGY.md; candidate implementation refs are passed to reusable workflows.
+3. Follow the QA trigger rules above and TEST_STRATEGY.md exactly: feature-validation pushes run Tier 1 automatically; Tier 2/3 are manual through the dispatcher; reusable workflows on tests-and-docs remain workflow_call-only. Candidate implementation refs are passed to reusable workflows.
 4. Keep this repository separate from all CouchOS/Couch projects and the general UC simulator.
 5. Do not edit code, rewrite branches, merge, open/update upstream PRs, release, or deploy until I approve a specific plan.
 
