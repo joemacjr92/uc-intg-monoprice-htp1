@@ -34,11 +34,12 @@ You need an internet connection from the Remote or Docker host to use the hosted
 
 **Loading and clearing BEQ filters**
 
-- Selecting a BEQ loads it into the HTP-1's PEQ on the LFE channel. BEQ loading requires **PEQ Location** to be set to **Pre-Dirac**. The catalogue is unavailable when PEQ Location is set to Post-Dirac or the integration cannot confirm the Pre-Dirac setting.
-- Loading another BEQ replaces the previously loaded BEQ filters. Other PEQ bands are left alone.
+- BEQ routing follows **PEQ Location**. In **Pre-Dirac**, filters are applied to the LFE path (`sub1`) before Dirac. In **Post-Dirac**, the same filters are applied to every configured subwoofer output, but only when Dirac is Off or Bypassed.
+- The receiver must allow BEQ, and the Dirac calibration tool must not be connected. If the receiver state does not confirm that BEQ is safe for the current placement and Dirac state, the catalogue is unavailable.
+- Loading another BEQ replaces the previously loaded BEQ filters. User-configured PEQ bands are preserved; only unused neutral bands and bands belonging to the previous BEQ are reused.
 - The integration turns PEQ on when it loads a BEQ.
 - Clearing BEQ resets the bands marked as BEQ to neutral settings. It does not clear unrelated PEQ bands or turn PEQ off.
-- A BEQ can contain up to 16 filters. The HTP-1 must have enough available PEQ bands on the LFE channel. If there is not enough room, the new filter is not loaded and the existing BEQ is left in place.
+- A BEQ can contain up to 16 filters. Every target output must have enough available PEQ bands. If any output lacks capacity, the new BEQ is not loaded. Remove PEQ bands you no longer need if you want to free capacity.
 - Catalogue values are prepared for the HTP-1's supported PEQ ranges. The supported ranges are 10–20,000 Hz, -99 to +20 dB, and Q 0.1–10.
 
 ### Remote entity
