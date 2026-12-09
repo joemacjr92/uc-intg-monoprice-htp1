@@ -43,12 +43,13 @@ The three-tier model is implemented. The default branch is `feature-validation`;
 **Purpose:** Fast feedback during active feature development; run frequently, ideally after each meaningful development change.
 
 **What runs in the current dispatcher implementation:**
+- BEQ eligibility, Pre/Post channel routing, receiver permission and calibration-tool gates, exact-neutral PEQ allocation, user-filter preservation, per-channel capacity, and all-or-nothing operation construction.
 - Number entity, command-dispatch, and JSON Patch tests.
 - Phase 5 transaction coordinator checks and tests.
-- Focused correctness checks included by the reusable Tier 1 workflow.
+- Focused correctness lint for the BEQ implementation modules.
 - No repeated stress loops or external catalogue fetch.
 
-This is a deliberately narrow, fixed suite (currently 145 passing tests). It does not dynamically select tests based on changed files. For work outside Number/command-dispatch/JSON Patch or transaction coordination, identify and run the relevant focused tests in addition to Tier 1; do not treat Tier 1 alone as sufficient coverage.
+The BEQ suite is intentionally part of the fast Tier 1 feedback pass. It is hardware-free and uses the checked-out implementation plus QA-owned tests/fixtures. Tier 1 remains a deliberately selected fast suite and does not dynamically select tests based on changed files. For work outside its explicit coverage, identify and run the relevant focused tests in addition to Tier 1; do not treat Tier 1 alone as sufficient coverage.
 
 **How it runs:**
 - Local focused pytest commands while iterating.
@@ -101,7 +102,7 @@ This is a deliberately narrow, fixed suite (currently 145 passing tests). It doe
 
 | Current workflow | Current role | Proposed role |
 |---|---|---|
-| `tests.yml` | Focused Number + transaction checks | Tier 1 focused checks; reusable by the default-branch dispatcher with a selected implementation ref |
+| `tests.yml` | Focused BEQ + Number + transaction checks | Tier 1 fast feedback; reusable by the default-branch dispatcher with a selected implementation ref |
 | `phase0-qa.yml` | Broad common regression + Phase 0 | Retained as a standalone compatibility workflow; not selected by the dispatcher |
 | `phase1-qa.yml` | Common regression + Phase 0 compatibility + regression-gap + Phase 1/TLS checks | Tier 2 broader regression; dispatcher disables the repeated Dirac stress loop at this tier |
 | `implementation-qa.yml` | Comprehensive candidate QA + BEQ catalogue validation | Tier 3 final gate; reusable by the dispatcher |
