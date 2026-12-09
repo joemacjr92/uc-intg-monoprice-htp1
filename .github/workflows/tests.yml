@@ -7,6 +7,11 @@ on:
         description: "Implementation branch, tag, or commit to validate"
         required: true
         type: string
+      include_beq:
+        description: "Run BEQ tests (disable for automatic baseline-only push checks)"
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -70,6 +75,7 @@ jobs:
 
 
   beq-focused:
+    if: inputs.include_beq
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
