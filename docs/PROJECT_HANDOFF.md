@@ -13,13 +13,13 @@
 
 ## 2. Current verified repository state
 
-Verified from GitHub on 2026-12-03 after adding the QA dispatcher:
+Verified from GitHub on 2026-12-09 after correcting the QA dispatcher defaults:
 
 | Branch | Current purpose | Verified reference |
 |---|---|---|
 | `main` | Pristine mirror of upstream production | `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57` |
-| `feature-validation` | Default branch and integration/validation baseline; contains the fork-only QA dispatcher | `24cddb2f0a875c0d251d7047f72d8a17817d1351` |
-| `tests-and-docs` | QA tests, fixtures, reusable QA workflows, and documentation | QA revision used for latest validation: `9a322aeea52c185936d5a990546f32f022e2eb93`; verify live head before edits |
+| `feature-validation` | Default branch and integration/validation baseline; contains the fork-only QA dispatcher | `ad09d5d7c4dd6f54ef0e18c60fd24591ad384c0c` |
+| `tests-and-docs` | QA tests, fixtures, reusable QA workflows, and documentation | `b7aa979f66478b434dcd1bc1257c7fb507e0cdee` before this handoff update; verify live head before edits |
 
 `main` remains the clean upstream production mirror. `feature-validation` contains the same production baseline plus the one fork-only QA dispatcher commit; keep that dispatcher out of all upstream PRs.
 
@@ -58,7 +58,7 @@ This is a strict upstream-leak prevention policy:
 
 1. All automated tests, test helpers, fixtures, captured test data, snapshots, coverage configuration/reports, test-only scripts, and reusable QA workflows live only on `tests-and-docs`. The one approved exception is `.github/workflows/qa-dispatcher.yml` on `feature-validation`; it is a fork-only dispatcher with no test logic.
 2. Never copy, cherry-pick, merge, or temporarily place test assets or reusable QA workflow logic on `feature-validation`, production `feature/*` branches, or `main`. The dispatcher itself is allowed only on `feature-validation`. If a production feature branch inherits it from its base, remove it from the upstream-PR head branch before opening the PR.
-3. The default-branch dispatcher calls reusable workflows pinned to `tests-and-docs`; those workflows check out the selected implementation ref separately and run the QA-owned tests against it. The default implementation ref is `feature-validation`.
+3. The default-branch dispatcher calls reusable workflows pinned to `tests-and-docs`; those workflows check out the selected implementation ref separately and run the QA-owned tests against it. For manual dispatch, the Actions branch selector determines the implementation branch by default. The optional `implementation_ref` override is blank by default and is only for an explicit branch, tag, or immutable SHA override. Reusable workflows have no silent `feature-validation` fallback.
 4. Never merge `tests-and-docs` into a production branch. Never use it as the source branch for an upstream PR.
 5. Production workflows must not check out the QA suite or run pytest. Production CI and packaging are separate from QA test execution.
 6. Before an upstream PR, inspect the complete diff and GitHub changed-file list. Explicitly confirm there are no tests, fixtures, QA workflows (especially `.github/workflows/qa-dispatcher.yml`), handoff/validation documents, coverage artifacts, or test-only dependency changes. Because production feature branches may be based on `feature-validation`, remove the inherited dispatcher from the upstream-PR head branch before opening the PR; its absence matches upstream and should not create a deletion in the PR diff.
@@ -79,7 +79,7 @@ The operational three-tier design is documented in [TEST_STRATEGY.md](TEST_STRAT
 
 - `.github/workflows/qa-dispatcher.yml` on the default branch `feature-validation` is the **only manual QA entry point**. It is fork-only and must never be copied, cherry-picked, or included in an upstream PR to MaSe.
 - A push to `feature-validation` automatically runs **Tier 1** against the exact pushed commit SHA (`github.sha`).
-- The dispatcher also supports manual selection of Tier 1, Tier 2, or Tier 3, with an explicit implementation ref (branch, tag, or preferably immutable commit SHA).
+- The dispatcher also supports manual selection of Tier 1, Tier 2, or Tier 3. The Actions branch selector is the default implementation ref: leaving the optional override blank tests that selected branch's HEAD. An explicit branch, tag, or immutable SHA may be supplied only when intentionally overriding the selected branch.
 - **Tier 2 and Tier 3 are manual-only.** They never run automatically on a push.
 - The reusable workflows on `tests-and-docs` do not have `push` or `workflow_dispatch` triggers. They expose `workflow_call` only and are invoked by the dispatcher. This prevents duplicate push runs and bypasses of the tier policy.
 - The dispatcher calls reusable workflows pinned to `tests-and-docs`; those workflows check out the requested implementation ref separately. All tests, fixtures, and reusable QA logic remain on `tests-and-docs`.
@@ -104,8 +104,8 @@ The operational three-tier design is documented in [TEST_STRATEGY.md](TEST_STRAT
 3. Tier 2 is manually selected for substantial changes and completed milestones. It runs the broader regression suite, Phase 0 compatibility, regression-gap, Phase 1, TLS, and correctness-lint checks. The dispatcher passes `include_stress: false`; repeated Dirac stress is reserved for Tier 3.
 4. Tier 3 is manually selected as the final automated gate against an immutable candidate commit. It accounts for maintained automated tests, includes isolated high-risk stress checks and read-only BEQ catalogue validation, and never packages, releases, publishes, or deploys.
 5. Manual Tier 1/2/3 runs are started from Actions → **Fork QA Dispatcher**. Do not dispatch the reusable workflow files individually; they intentionally expose `workflow_call` only.
-6. Every implementation checkout must use the explicitly selected ref. On a `feature-validation` push, the dispatcher uses `github.sha`; for manual candidate validation, prefer the full immutable SHA.
-7. Record both the implementation SHA and QA SHA with the tier and suites executed. A branch name alone is not sufficient evidence when it can move.
+6. Every implementation checkout must use the selected ref. On a `feature-validation` push, the dispatcher uses the exact event SHA (`github.sha`). On manual dispatch, leaving the override blank uses `github.ref_name`, i.e. the HEAD of the branch selected in the Actions UI. An explicit SHA override remains available for reproducible historical testing.
+7. Record both the resolved implementation SHA and QA SHA with the tier and suites executed. The reusable workflows write the resolved checkout SHA to the job summary; a branch name alone is not sufficient evidence when it can move.
 8. A workflow that fails before pytest starts is an infrastructure/configuration failure, not a test regression. State clearly whether tests actually ran.
 9. Keep tests, fixtures, reusable QA workflows, and QA-only documentation exclusively on `tests-and-docs`. The minimal fork-only dispatcher on `feature-validation` is the sole exception and must NEVER enter an upstream PR. If inherited by a production feature branch, remove it from the upstream-PR head branch before opening the PR. Never merge `tests-and-docs` into production or upstream.
 10. Automated fake-receiver tests, simulator/probe checks, build results, and physical Remote/HTP-1 acceptance are separate evidence types; never claim one proves another.
