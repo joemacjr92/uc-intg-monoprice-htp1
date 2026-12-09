@@ -28,26 +28,40 @@ The hosted layout is versioned:
   The original filter values remain part of the legacy media-ID calculation.
   Malformed or non-finite source values still fail the build.
 
-BEQ application requires PEQ Pre placement. Pre PEQ operates on the
-decoded LFE channel before bass management and Dirac Live, not on individual
-subwoofer speaker outputs. This is also why Pre placement is compatible with
-Dirac calibration: the measurement signal is injected at the Dirac stage and
-does not pass through Pre PEQ. The integration therefore writes the BEQ filter
-set only to available zero-gain bands on the LFE PEQ channel. It does not
-duplicate the filters across physical subwoofer channels. Post placement is for
-speaker/output correction and cannot be used for BEQ.
+BEQ routing follows the receiver's current PEQ placement:
 
-The current Bass EQ guide still describes writing filters to subwoofer channels,
-which conflicts with the PEQ Placement and revised signal-flow documentation.
-This implementation follows the latter's explicit description of the current
-Pre signal path. Confirm the exact LFE channel key and resulting behavior on
-the target firmware during the planned HTP-1 device test before deployment.
+- **Pre:** Write the BEQ filter set to `sub1`, the HTP-1 LFE PEQ path. This
+  operates before Dirac and remains eligible regardless of whether Dirac is
+  On, Off, or Bypassed.
+- **Post:** When Dirac is explicitly Off or Bypassed, duplicate the same BEQ
+  filter set across every configured subwoofer output. The integration
+  discovers these outputs from `speakers.groups` entries named `subN` with
+  `present: true`; it does not assume a fixed subwoofer count. Post is refused
+  while Dirac is On or when its state is missing/unknown.
+
+The receiver must also permit BEQ: if `cal.allowBEQ` is present it must be
+`"yes"`, and loading is refused while `cal.caltoolconnected` is true. The
+catalogue browser and search use the same eligibility rules as the load
+transaction. The integration never changes `peq.location`.
+
+PEQ allocation is deliberately non-destructive. A band is reusable only when
+it is tagged `beq: true` (owned by a previous BEQ) or its complete coefficient
+tuple is exactly neutral: `Fc=100`, `gaindB=0`, `Q=1`, and
+`FilterType=0`. A zero-gain band with a non-default frequency, Q, or filter
+type is preserved as user configuration, including a possibly bypassed filter.
+The receiver's slot-level `valid` field is not used to determine whether a
+BEQ filter is populated.
+
+The integration plans allocations independently for every target channel and
+checks that all channels have enough capacity before sending anything. If one
+channel is full or malformed, the entire load is rejected; no partial BEQ
+writes are sent. Untagged/orphaned bands are not automatically cleaned up.
+Users can remove those filters manually if they need to free PEQ capacity.
 
 When clearing or replacing a BEQ, the integration resets only BEQ-marked bands;
-it does not restore their previous values, alter other PEQ bands, or switch PEQ
-off. Cleanup also recognizes legacy BEQ markers on subwoofer channels created
-by earlier integration versions, but new filters are never written to those
-channels.
+it does not alter unrelated PEQ bands or switch PEQ off. Cleanup recognizes
+legacy BEQ markers on channels used by earlier integration versions, while new
+filters follow the current Pre/Post routing policy.
 
 The integration verifies the index SHA-256 before using it and fetches an
 individual entry only when selected. It keeps a bounded 12-entry in-memory
