@@ -267,3 +267,99 @@ async def test_media_player_rejects_malformed_and_unknown_media_ids():
     assert await player._handle_play_media(None) == StatusCodes.BAD_REQUEST
     assert await player._handle_play_media({"media_id": ""}) == StatusCodes.BAD_REQUEST
     assert await player._handle_play_media({"media_id": "not-beq"}) == StatusCodes.NOT_IMPLEMENTED
+
+
+@pytest.mark.asyncio
+async def test_device_clear_refreshes_state_and_executes_tagged_band_cleanup(monkeypatch):
+    device = HTP1Device(
+        HTP1Config("test", "Test HTP-1", "127.0.0.1"),
+        loop=asyncio.get_running_loop(),
+    )
+    device._state = make_state()
+    device._state["peq"]["slots"][2]["channels"]["sub2"].update(
+        {"Fc": 42, "gaindB": 3, "Q": 1.2, "FilterType": 0, "beq": True}
+    )
+    refresh_calls = []
+    sent_operations = []
+
+    async def refresh():
+        refresh_calls.append(True)
+        return True
+
+    async def execute(operations):
+        sent_operations.extend(operations)
+        return True
+
+    monkeypatch.setattr(device, "_dirac_commands_blocked", lambda: False)
+    monkeypatch.setattr(device, "_refresh_state_locked", refresh)
+    monkeypatch.setattr(device, "_execute_transaction_locked", execute)
+
+    assert await device.clear_beq() is True
+    assert refresh_calls == [True]
+    assert "/peq/slots/2/channels/sub2/beq" in {
+        operation["path"]
+        for operation in sent_operations
+        if operation.get("op") == "remove"
+    }
+
+
+@pytest.mark.asyncio
+async def test_media_player_selected_entry_dispatches_validated_filters(monkeypatch):
+    entry_key = "0123456789abcdef"
+    entry = {
+        "title": "Example catalogue title",
+        "underlying": "Example underlying title",
+        "filters": [{"type": "PeakingEQ", "freq": 31, "gain": 3, "q": 1}],
+    }
+    loaded = []
+
+    async def get_entry(key):
+        assert key == entry_key
+        return entry
+
+    async def load_beq(title, filters):
+        loaded.append((title, filters))
+        return True
+
+    monkeypatch.setattr(browser, "get_beq_entry", get_entry)
+    player = object.__new__(HTP1MediaPlayer)
+    player._device = SimpleNamespace(load_beq=load_beq)
+
+    result = await player._handle_play_media({"media_id": f"beq:{entry_key}"})
+
+    assert result == StatusCodes.OK
+    assert loaded == [(entry["underlying"], entry["filters"])]
+
+
+@pytest.mark.asyncio
+async def test_media_player_reports_failed_entry_fetch_and_failed_load(monkeypatch):
+    player = object.__new__(HTP1MediaPlayer)
+    load_calls = []
+
+    async def missing_entry(key):
+        return None
+
+    monkeypatch.setattr(browser, "get_beq_entry", missing_entry)
+    player._device = SimpleNamespace()
+    assert await player._handle_play_media({"media_id": "beq:0123456789abcdef"}) == StatusCodes.BAD_REQUEST
+
+    async def empty_entry(key):
+        return {"underlying": "Empty", "filters": []}
+
+    monkeypatch.setattr(browser, "get_beq_entry", empty_entry)
+    assert await player._handle_play_media({"media_id": "beq:0123456789abcdef"}) == StatusCodes.BAD_REQUEST
+
+    async def valid_entry(key):
+        return {
+            "underlying": "Film",
+            "filters": [{"type": "PeakingEQ", "freq": 31, "gain": 3, "q": 1}],
+        }
+
+    async def failed_load(title, filters):
+        load_calls.append((title, filters))
+        return False
+
+    monkeypatch.setattr(browser, "get_beq_entry", valid_entry)
+    player._device = SimpleNamespace(load_beq=failed_load)
+    assert await player._handle_play_media({"media_id": "beq:0123456789abcdef"}) == StatusCodes.SERVER_ERROR
+    assert len(load_calls) == 1
