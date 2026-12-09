@@ -32,6 +32,15 @@ Other backup and safety branches are intentionally retained. Do not delete, repu
 
 The repository default branch is `feature-validation`; `main` remains the upstream mirror. The dispatcher is fork-maintenance infrastructure only and must never appear in an upstream PR to MaSe. There were no open PRs in the fork when this state was checked. Always recheck before future work.
 
+### Active BEQ Pre/Post routing work — 2026-12-09
+
+- Production candidate branch: `feature/beq-pre-post-routing`, created from the verified `feature-validation` baseline `24cddb2f0a875c0d251d7047f72d8a17817d1351`. Current implementation head: `fcfc713e5bf711751ea420fe370e1aadc22a8334`.
+- The production branch currently changes only `intg_monoprice_htp1/beq.py`, `browser.py`, and `device.py`. It contains no test assets.
+- QA branch `tests-and-docs` owns the expanded `tests/test_beq_operations.py`, updated Phase 1 BEQ placement/browser regression tests, updated BEQ fixtures as needed, and the reusable Tier 1 workflow. Current QA workflow head: `8395f2fcd75b4e6d880d2694d778043cb819453d`.
+- Tier 1 now includes a separate fast BEQ job for receiver eligibility, Pre/Post routing, PEQ preservation, per-channel capacity, all-or-nothing preflight, and focused correctness lint. This is a new test selection and has **not yet been run** against the candidate branch.
+- The production candidate inherits the fork-only QA dispatcher from `feature-validation`. It is allowed for fork validation but must be removed from the upstream-PR head branch before any future upstream PR, per the strict test-isolation policy.
+- No merge into `feature-validation` or `main`, upstream PR, release, deployment, or physical HTP-1 acceptance has occurred for this work.
+
 ## 3. Non-negotiable branch and contribution policies
 
 ### Branch ownership
@@ -82,7 +91,7 @@ The operational three-tier design is documented in [TEST_STRATEGY.md](TEST_STRAT
 | Workflow | Role | Trigger |
 |---|---|---|
 | `qa-dispatcher.yml` (`feature-validation`) | Sole manual tier selector; automatically routes pushes to Tier 1 | Push to `feature-validation`; manual dispatch for Tier 1/2/3 |
-| `tests.yml` (`tests-and-docs`) | Tier 1 focused Number/JSON Patch and Phase 5 transaction checks | `workflow_call` only |
+| `tests.yml` (`tests-and-docs`) | Tier 1 fast BEQ eligibility/routing/PEQ safety, Number/JSON Patch, and Phase 5 transaction checks | `workflow_call` only |
 | `phase0-qa.yml` (`tests-and-docs`) | Standalone Phase 0 compatibility workflow, callable when specifically needed | `workflow_call` only |
 | `phase1-qa.yml` (`tests-and-docs`) | Tier 2 broader regression, Phase 0 compatibility, regression-gap, Phase 1, TLS, and correctness checks | `workflow_call` only |
 | `implementation-qa.yml` (`tests-and-docs`) | Tier 3 comprehensive regression, subsystem suites, repeated Dirac stress, and read-only BEQ catalogue validation | `workflow_call` only |
