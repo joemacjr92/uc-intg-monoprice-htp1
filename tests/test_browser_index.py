@@ -318,3 +318,71 @@ def test_old_inflight_payload_is_not_cached_after_version_change(monkeypatch):
 
 
 
+
+
+@pytest.mark.parametrize("key", ["", "0123456789abcde", "0123456789abcdeg", "0123456789ABCDEF"])
+def test_entry_lookup_rejects_invalid_ids_before_fetch(monkeypatch, key):
+    from collections import OrderedDict
+
+    monkeypatch.setattr(browser, "_entry_cache", OrderedDict())
+    monkeypatch.setattr(browser, "_entry_locks", {})
+    monkeypatch.setattr(browser, "_manifest", {"version": "0123456789abcdef"})
+
+    async def load_index():
+        return True
+
+    async def unexpected_fetch(version, entry_key):
+        raise AssertionError("invalid entry IDs must not be fetched")
+
+    monkeypatch.setattr(browser, "_load_index", load_index)
+    monkeypatch.setattr(browser, "_fetch_entry_payload", unexpected_fetch)
+
+    assert asyncio.run(browser.get_beq_entry(key)) is None
+    assert browser._entry_locks == {}
+
+
+@pytest.mark.asyncio
+async def test_cancelled_entry_request_releases_lock_for_waiting_request(monkeypatch):
+    from collections import OrderedDict
+
+    monkeypatch.setattr(browser, "_entry_cache", OrderedDict())
+    monkeypatch.setattr(browser, "_entry_locks", {})
+    monkeypatch.setattr(browser, "_manifest", {"version": "0123456789abcdef"})
+    key = "0123456789abcdef"
+    first_fetch_started = asyncio.Event()
+    fetch_calls = 0
+
+    async def load_index():
+        return True
+
+    async def fetch(version, entry_key):
+        nonlocal fetch_calls
+        fetch_calls += 1
+        if fetch_calls == 1:
+            first_fetch_started.set()
+            await asyncio.Future()
+        return {
+            "title": "Film",
+            "underlying": "Film",
+            "filters": [{"type": "PeakingEQ", "freq": 100, "gain": 2, "q": 1}],
+        }
+
+    monkeypatch.setattr(browser, "_load_index", load_index)
+    monkeypatch.setattr(browser, "_fetch_entry_payload", fetch)
+
+    first = asyncio.create_task(browser.get_beq_entry(key))
+    await first_fetch_started.wait()
+    waiting = asyncio.create_task(browser.get_beq_entry(key))
+    await asyncio.sleep(0)
+
+    assert browser._entry_locks[("0123456789abcdef", key)].users == 2
+
+    first.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await first
+
+    result = await waiting
+
+    assert result["title"] == "Film"
+    assert fetch_calls == 2
+    assert browser._entry_locks == {}
