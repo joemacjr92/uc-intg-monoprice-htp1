@@ -168,6 +168,19 @@ def test_connected_dirac_calibration_tool_blocks_beq():
     assert error and "calibration tool" in error
 
 
+@pytest.mark.parametrize("connection_state", [None, "true", 1])
+def test_unknown_calibration_tool_state_fails_closed(connection_state):
+    state = make_state()
+    state["cal"]["caltoolconnected"] = connection_state
+
+    operations, error = beq.build_load_beq_ops(
+        state, "Unknown calibration state", [{"freq": 24, "gain": 2, "q": 1}]
+    )
+
+    assert operations is None
+    assert error and "state is unknown" in error
+
+
 def test_zero_gain_non_neutral_user_filter_is_never_reused():
     state = make_state()
     state["peq"]["slots"][0]["channels"]["sub1"].update(
