@@ -1663,7 +1663,7 @@ class HTP1Device(WebSocketDevice):
             return False
 
         # Cleanup and replacement remain one atomic transaction. The pure
-        # builder routes every newly loaded filter to the pre-Dirac sub1 path.
+        # builder preflights every target channel before any receiver writes.
         success = await self._execute_transaction_locked(operations)
         if success:
             self.beq_active = title.strip()
