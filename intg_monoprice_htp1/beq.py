@@ -12,7 +12,6 @@ from typing import Any
 FILTER_TYPE_MAP = {"PeakingEQ": 0, "LowShelf": 1, "HighShelf": 2}
 BEQ_SLOT_START = 0
 BEQ_SLOT_END = 15
-BEQ_CHANNELS = ("sub1",)
 NEUTRAL_FILTER = {"Fc": 100, "gaindB": 0, "Q": 1, "FilterType": 0}
 _SUB_CHANNEL_PATTERN = re.compile(r"^sub[0-9]+$", re.IGNORECASE)
 
