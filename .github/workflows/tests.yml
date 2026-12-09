@@ -134,11 +134,11 @@ jobs:
           raise SystemExit(pytest.main([
               "-q",
               "--import-mode=importlib",
-              "tests/test_beq_operations.py",
-              "tests/test_beq_integration.py",
-              "tests/test_beq_state_fixtures.py",
-              "tests/test_browser_index.py",
-              "tests/test_browser_tls.py",
+              "../tests/test_beq_operations.py",
+              "../tests/test_beq_integration.py",
+              "../tests/test_beq_state_fixtures.py",
+              "../tests/test_browser_index.py",
+              "../tests/test_browser_tls.py",
           ]))
           PY
 
