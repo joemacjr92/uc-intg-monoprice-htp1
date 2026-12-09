@@ -36,14 +36,14 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: joemacjr92/uc-intg-monoprice-htp1
-          ref: ${{ inputs.implementation_ref || 'feature-validation' }}
+          ref: ${{ inputs.implementation_ref }}
           path: implementation
           persist-credentials: false
 
       - name: Record tested revisions
         working-directory: implementation
         env:
-          IMPLEMENTATION_REF: ${{ inputs.implementation_ref || 'feature-validation' }}
+          IMPLEMENTATION_REF: ${{ inputs.implementation_ref }}
         run: |
           {
             printf '%s\n' "## QA provenance"
@@ -163,7 +163,7 @@ jobs:
       - name: Checkout implementation under test
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: ${{ inputs.implementation_ref || 'feature-validation' }}
+          ref: ${{ inputs.implementation_ref }}
           persist-credentials: false
 
       - name: Fetch upstream BEQ catalogue
