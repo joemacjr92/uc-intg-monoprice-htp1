@@ -247,7 +247,10 @@ async def test_device_does_not_change_active_title_when_transaction_fails(monkey
 
 @pytest.mark.asyncio
 async def test_media_player_clear_dispatch_returns_receiver_result():
-    device = SimpleNamespace(clear_beq=asyncio.coroutine(lambda: True))
+    async def clear_beq():
+        return True
+
+    device = SimpleNamespace(clear_beq=clear_beq)
     player = object.__new__(HTP1MediaPlayer)
     player._device = device
 
