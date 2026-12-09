@@ -1656,7 +1656,7 @@ class HTP1Device(WebSocketDevice):
             return await self._load_beq_locked(title, filters)
 
     async def _load_beq_locked(self, title: str, filters: list[dict]) -> bool:
-        """Build and apply one BEQ transaction while holding the transaction lock."""
+        """Preflight and apply one complete BEQ transaction under the transaction lock."""
         operations, error = build_load_beq_ops(self._state, title, filters)
         if operations is None:
             _LOG.warning("[%s] BEQ preflight failed: %s", self.log_id, error or "unknown validation error")
