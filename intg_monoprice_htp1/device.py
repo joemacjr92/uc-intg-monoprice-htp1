@@ -25,12 +25,12 @@ from intg_monoprice_htp1.json_patch import apply_json_patch
 from intg_monoprice_htp1.state_parser import parse_state
 from intg_monoprice_htp1.transactions import HTP1TransactionCoordinator
 from intg_monoprice_htp1.beq import (
-    BEQ_CHANNELS,
     BEQ_SLOT_START,
     build_clear_beq_ops,
     build_load_beq_ops,
     find_empty_peq_slot,
     get_peq_path,
+    resolve_beq_channels,
 )
 
 _LOG = logging.getLogger(__name__)
@@ -1611,8 +1611,9 @@ class HTP1Device(WebSocketDevice):
             return False
 
     def _get_sub_channels(self) -> list[str]:
-        """Return the HTP-1 pre-Dirac LFE PEQ channel used for BEQ."""
-        return list(BEQ_CHANNELS)
+        """Return the BEQ channels selected by the current PEQ placement."""
+        channels, _ = resolve_beq_channels(self._state)
+        return channels or []
 
     def _find_empty_peq_slot(self, start_slot: int = BEQ_SLOT_START, ch: str | None = None) -> int | None:
         """Compatibility wrapper for the pure BEQ slot-selection helper."""
