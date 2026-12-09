@@ -10,6 +10,7 @@ on:
   push:
     branches:
       - feature-validation
+      - feature/beq-pre-post-routing
   workflow_dispatch:
     inputs:
       tier:
@@ -36,7 +37,7 @@ jobs:
     uses: joemacjr92/uc-intg-monoprice-htp1/.github/workflows/tests.yml@tests-and-docs
     with:
       implementation_ref: ${{ (github.event_name == 'push' && github.sha) || github.ref_name }}
-      include_beq: ${{ github.event_name == 'workflow_dispatch' }}
+      include_beq: ${{ github.event_name == 'workflow_dispatch' || github.ref_name == 'feature/beq-pre-post-routing' }}
 
   tier2-regression:
     if: github.event_name == 'workflow_dispatch' && inputs.tier == 'tier2'
