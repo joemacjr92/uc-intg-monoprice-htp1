@@ -34,9 +34,9 @@ The repository default branch is `feature-validation`; `main` remains the upstre
 
 ### Active BEQ Pre/Post routing work — 2026-12-09
 
-- Production candidate branch: `feature/beq-pre-post-routing`, created from the verified `feature-validation` baseline `24cddb2f0a875c0d251d7047f72d8a17817d1351`. Current implementation head: `fcfc713e5bf711751ea420fe370e1aadc22a8334`.
-- The production branch currently changes only `intg_monoprice_htp1/beq.py`, `browser.py`, and `device.py`. It contains no test assets.
-- QA branch `tests-and-docs` owns the expanded `tests/test_beq_operations.py`, updated Phase 1 BEQ placement/browser regression tests, updated BEQ fixtures as needed, and the reusable Tier 1 workflow. Current QA workflow head: `8395f2fcd75b4e6d880d2694d778043cb819453d`.
+- Production candidate branch: `feature/beq-pre-post-routing`, created from the verified `feature-validation` baseline `24cddb2f0a875c0d251d7047f72d8a17817d1351`. Current implementation head: `1fe536ecb6b8d6bdbdfdf387feae2db30acff97e`.
+- The production branch currently changes only `README.md` (BEQ wording), `intg_monoprice_htp1/beq.py`, `browser.py`, and `device.py`. It contains no test assets.
+- QA branch `tests-and-docs` owns the expanded `tests/test_beq_operations.py`, updated Phase 1 BEQ placement/browser regression tests, updated BEQ fixtures as needed, and the reusable Tier 1 workflow. Current QA branch head: `b85cbd9cc65ba1644a0d403550cc127fd7e2a04b`.
 - Tier 1 now includes a separate fast BEQ job for receiver eligibility, Pre/Post routing, PEQ preservation, per-channel capacity, all-or-nothing preflight, and focused correctness lint. This is a new test selection and has **not yet been run** against the candidate branch.
 - The production candidate inherits the fork-only QA dispatcher from `feature-validation`. It is allowed for fork validation but must be removed from the upstream-PR head branch before any future upstream PR, per the strict test-isolation policy.
 - No merge into `feature-validation` or `main`, upstream PR, release, deployment, or physical HTP-1 acceptance has occurred for this work.
