@@ -1611,7 +1611,7 @@ class HTP1Device(WebSocketDevice):
             return False
 
     def _get_sub_channels(self) -> list[str]:
-        """Return the BEQ channels selected by the current PEQ placement."""
+        """Return the currently eligible PEQ channels from receiver state."""
         channels, _ = resolve_beq_channels(self._state)
         return channels or []
 
