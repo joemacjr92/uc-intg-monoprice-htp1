@@ -1631,7 +1631,7 @@ class HTP1Device(WebSocketDevice):
         return operations
 
     async def clear_beq(self) -> bool:
-        """Clear BEQ-tagged bands, including tags left on legacy sub channels."""
+        """Clear BEQ-tagged bands across all channels, including legacy tags."""
         if self._dirac_commands_blocked():
             return False
         async with self._transaction_lock:
