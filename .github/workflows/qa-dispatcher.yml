@@ -4,7 +4,7 @@
 
 name: Fork QA Dispatcher
 
-run-name: "QA ${{ inputs.tier || 'tier1' }} — ${{ inputs.implementation_ref || github.sha }}"
+run-name: "QA ${{ inputs.tier || 'tier1' }} — ${{ inputs.implementation_ref || github.ref_name }}"
 
 on:
   push:
@@ -22,16 +22,16 @@ on:
           - tier3
         default: tier1
       implementation_ref:
-        description: "Implementation branch, tag, or immutable commit SHA to validate"
-        required: true
+        description: "Optional exact branch, tag, or commit override. Leave blank to test the selected branch HEAD."
+        required: false
         type: string
-        default: feature-validation
+        default: ""
 
 permissions:
   contents: read
 
 concurrency:
-  group: fork-qa-${{ github.event_name }}-${{ inputs.tier || 'tier1' }}-${{ inputs.implementation_ref || github.sha }}
+  group: fork-qa-${{ github.event_name }}-${{ inputs.tier || 'tier1' }}-${{ inputs.implementation_ref || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -47,7 +47,7 @@ jobs:
     name: Tier 2 — broader regression checks
     uses: joemacjr92/uc-intg-monoprice-htp1/.github/workflows/phase1-qa.yml@tests-and-docs
     with:
-      source_ref: ${{ inputs.implementation_ref }}
+      source_ref: ${{ inputs.implementation_ref || github.ref_name }}
       include_stress: false
 
   tier3-final:
@@ -55,4 +55,4 @@ jobs:
     name: Tier 3 — full final regression gate
     uses: joemacjr92/uc-intg-monoprice-htp1/.github/workflows/implementation-qa.yml@tests-and-docs
     with:
-      implementation_ref: ${{ inputs.implementation_ref }}
+      implementation_ref: ${{ inputs.implementation_ref || github.ref_name }}
