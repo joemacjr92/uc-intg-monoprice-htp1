@@ -334,6 +334,7 @@ async def test_media_player_selected_entry_dispatches_validated_filters(monkeypa
 @pytest.mark.asyncio
 async def test_media_player_reports_failed_entry_fetch_and_failed_load(monkeypatch):
     player = object.__new__(HTP1MediaPlayer)
+    player.id = "media_player.test"
     load_calls = []
 
     async def missing_entry(key):
