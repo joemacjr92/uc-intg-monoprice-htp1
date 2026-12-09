@@ -119,11 +119,11 @@ jobs:
             implementation/intg_monoprice_htp1/browser.py \
             implementation/intg_monoprice_htp1/device.py \
             implementation/intg_monoprice_htp1/media_player.py \
-            ../tests/test_beq_operations.py \
-            ../tests/test_beq_integration.py \
-            ../tests/test_beq_state_fixtures.py \
-            ../tests/test_browser_index.py \
-            ../tests/test_browser_tls.py
+            tests/test_beq_operations.py \
+            tests/test_beq_integration.py \
+            tests/test_beq_state_fixtures.py \
+            tests/test_browser_index.py \
+            tests/test_browser_tls.py
 
       - name: Run BEQ browser, device, dispatch, and PEQ safety tests
         working-directory: implementation
@@ -137,11 +137,11 @@ jobs:
           raise SystemExit(pytest.main([
               "-q",
               "--import-mode=importlib",
-              "../tests/test_beq_operations.py",
-              "../tests/test_beq_integration.py",
-              "../tests/test_beq_state_fixtures.py",
-              "../tests/test_browser_index.py",
-              "../tests/test_browser_tls.py",
+              "tests/test_beq_operations.py",
+              "tests/test_beq_integration.py",
+              "tests/test_beq_state_fixtures.py",
+              "tests/test_browser_index.py",
+              "tests/test_browser_tls.py",
           ]))
           PY
 
