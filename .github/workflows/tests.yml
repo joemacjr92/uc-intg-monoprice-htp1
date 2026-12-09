@@ -109,9 +109,6 @@ jobs:
       - name: Install implementation dependencies and test plugins
         run: python -m pip install -r implementation/requirements.txt pytest pytest-asyncio ruff
 
-      - name: Run focused BEQ correctness lint
-        run: ruff check --select F implementation/intg_monoprice_htp1/beq.py implementation/intg_monoprice_htp1/browser.py implementation/intg_monoprice_htp1/device.py
-
       - name: Run BEQ lint, browser, device, dispatch, and PEQ safety tests
         run: |
           ruff check --select F \
