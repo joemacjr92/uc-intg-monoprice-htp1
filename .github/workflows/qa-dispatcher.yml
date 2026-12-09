@@ -40,7 +40,7 @@ jobs:
     name: Tier 1 — focused development checks
     uses: joemacjr92/uc-intg-monoprice-htp1/.github/workflows/tests.yml@tests-and-docs
     with:
-      implementation_ref: ${{ inputs.implementation_ref || github.sha }}
+      implementation_ref: ${{ inputs.implementation_ref || github.ref_name }}
 
   tier2-regression:
     if: github.event_name == 'workflow_dispatch' && inputs.tier == 'tier2'
