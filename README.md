@@ -34,7 +34,7 @@ You need an internet connection from the Remote or Docker host to use the hosted
 
 **Loading and clearing BEQ filters**
 
-- BEQ routing follows **PEQ Location**. In **Pre-Dirac**, filters are applied to the LFE path (`sub1`) before Dirac. In **Post-Dirac**, the same filters are applied to every configured subwoofer output, but only when Dirac is Off or Bypassed.
+- BEQ routing follows **PEQ Location**. In **Pre-Dirac**, filters are applied to the LFE path (`sub1`) before Dirac, regardless of the Dirac active state. In **Post-Dirac**, the same filters are applied to every configured subwoofer output, but only when Dirac is Off or Bypassed.
 - The receiver must allow BEQ, and the Dirac calibration tool must not be connected. If the receiver state does not confirm that BEQ is safe for the current placement and Dirac state, the catalogue is unavailable.
 - Loading another BEQ replaces the previously loaded BEQ filters. User-configured PEQ bands are preserved; only unused neutral bands and bands belonging to the previous BEQ are reused.
 - The integration turns PEQ on when it loads a BEQ.
