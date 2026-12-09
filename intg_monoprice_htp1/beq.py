@@ -1,8 +1,8 @@
 """Pure BEQ validation and HTP-1 PEQ JSON Patch construction.
 
-BEQ uses the LFE PEQ channel (sub1) before Dirac. In Post placement it is
-replicated across every configured subwoofer output, but only while Dirac is
-off or bypassed. This module performs no receiver I/O.
+Pre placement uses the LFE PEQ channel (sub1) before Dirac. Post placement
+replicates filters across every configured subwoofer output, but only while
+Dirac is Off or Bypassed. This module performs no receiver I/O.
 """
 
 import math
