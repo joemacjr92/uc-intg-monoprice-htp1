@@ -123,7 +123,16 @@ def test_pre_placement_does_not_require_dirac_to_be_off():
     assert channels == ["sub1"]
 
 
-@pytest.mark.parametrize("permission", ["no", "false", False, "", "unexpected"])
+def test_post_placement_requires_at_least_one_present_subwoofer():
+    state = make_state(location="post", dirac="off", subwoofer_channels=())
+
+    channels, error = beq.resolve_beq_channels(state)
+
+    assert channels is None
+    assert error == "Post PEQ has no configured subwoofer outputs"
+
+
+@pytest.mark.parametrize("permission", ["no", "false", False, None, "", "unexpected"])
 def test_receiver_beq_permission_denial_fails_before_any_operations(permission):
     state = make_state()
     state["cal"]["allowBEQ"] = permission
