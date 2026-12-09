@@ -163,12 +163,16 @@ The Remote UI stepper issue was traced to the Remote UI rather than this integra
 ### BEQ placement and routing
 
 - Never write `/peq/location` as part of BEQ load/clear.
-- BEQ is allowed only when current receiver state explicitly confirms `peq.location == "pre"`. Post, missing, malformed, stale/unconfirmed, or unknown placement fails closed.
-- When unavailable, browser/search must not expose playable catalogue entries; display the informational **BEQ Unavailable** state with the reason that PEQ Location must be Pre-Dirac. If a BEQ is already active, preserve the Clear BEQ action.
-- BEQ filters are written only to available zero-gain bands on the LFE PEQ channel, on the Pre-Dirac path. Do not duplicate filters onto independent physical subwoofer outputs or post-Dirac channels.
+- Never write `/peq/location` as part of BEQ load/clear. The integration must respect the receiver's current placement.
+- Receiver permission: if `cal.allowBEQ` is present, it must equal `"yes"`; a missing field remains compatible/allowed. Refuse BEQ while `cal.caltoolconnected` is true.
+- **Pre placement:** target only `sub1`, the HTP-1 LFE PEQ path. Pre remains eligible while Dirac is On, Off, or Bypassed because this path is before Dirac.
+- **Post placement:** target every configured subwoofer output identified by `speakers.groups` entries named `subN` with `present: true`. Post is eligible only when `cal.diracactive` explicitly reports `"off"` or `"bypass"`; Dirac On, missing, malformed, or unknown states fail closed.
+- Browser/search availability must use the same permission, calibration-tool, placement, and Dirac gates as loading. When unavailable, show **BEQ Unavailable** with the actual reason and preserve the Clear BEQ action if a BEQ is active.
+- PEQ bands are reusable only when tagged `beq: true` (prior BEQ owned) or when the complete coefficient tuple is exactly neutral: `Fc=100`, `gaindB=0`, `Q=1`, and `FilterType=0`. A zero-gain band with any other coefficient is protected as user-configured, including a potentially bypassed filter. The receiver's slot-level `valid` flag is not a reliable indicator of populated BEQ filters.
+- Allocate independently on each target channel and verify that every channel has enough capacity before creating the transaction. If any target channel is full or malformed, reject the whole load without sending partial writes. Do not automatically clean untagged/orphaned filters; users can remove them if they intentionally want to free capacity.
 - Maximum 16 filters. Current mapped filter types are PeakingEQ, LowShelf, and HighShelf. Unsupported filter types and excessive filter counts are excluded/reported by the hosted catalogue pipeline.
 - Normalize values to the HTP-1 BEQ application limits (frequency 10–20,000 Hz, gain −99 to +20 dB, Q 0.1–10) as documented in `docs/beq-catalogue.md`; malformed/non-finite source values fail validation.
-- Clearing/replacing BEQ resets only BEQ-marked bands. Do not change unrelated PEQ bands or switch PEQ off. Legacy BEQ markers may be cleaned up, but new filters must not be written to legacy subwoofer paths.
+- Clearing/replacing BEQ resets only BEQ-marked bands. Do not change unrelated PEQ bands or switch PEQ off. Legacy BEQ markers may be cleaned up across older channels, but new filters must follow the current Pre/Post channel selection.
 
 ### Dirac lifecycle and deferred volume
 
