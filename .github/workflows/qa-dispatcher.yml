@@ -4,7 +4,7 @@
 
 name: Fork QA Dispatcher
 
-run-name: "QA ${{ inputs.tier || 'tier1' }} — ${{ inputs.implementation_ref || github.ref_name }}"
+run-name: "QA ${{ inputs.tier || 'tier1' }} — ${{ inputs.implementation_ref || (github.event_name == 'push' && github.sha) || github.ref_name }}"
 
 on:
   push:
@@ -31,7 +31,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: fork-qa-${{ github.event_name }}-${{ inputs.tier || 'tier1' }}-${{ inputs.implementation_ref || github.ref_name }}
+  group: fork-qa-${{ github.event_name }}-${{ inputs.tier || 'tier1' }}-${{ inputs.implementation_ref || (github.event_name == 'push' && github.sha) || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -40,14 +40,14 @@ jobs:
     name: Tier 1 — focused development checks
     uses: joemacjr92/uc-intg-monoprice-htp1/.github/workflows/tests.yml@tests-and-docs
     with:
-      implementation_ref: ${{ inputs.implementation_ref || github.ref_name }}
+      implementation_ref: ${{ inputs.implementation_ref || (github.event_name == 'push' && github.sha) || github.ref_name }}
 
   tier2-regression:
     if: github.event_name == 'workflow_dispatch' && inputs.tier == 'tier2'
     name: Tier 2 — broader regression checks
     uses: joemacjr92/uc-intg-monoprice-htp1/.github/workflows/phase1-qa.yml@tests-and-docs
     with:
-      source_ref: ${{ inputs.implementation_ref || github.ref_name }}
+      source_ref: ${{ inputs.implementation_ref || (github.event_name == 'push' && github.sha) || github.ref_name }}
       include_stress: false
 
   tier3-final:
@@ -55,4 +55,4 @@ jobs:
     name: Tier 3 — full final regression gate
     uses: joemacjr92/uc-intg-monoprice-htp1/.github/workflows/implementation-qa.yml@tests-and-docs
     with:
-      implementation_ref: ${{ inputs.implementation_ref || github.ref_name }}
+      implementation_ref: ${{ inputs.implementation_ref || (github.event_name == 'push' && github.sha) || github.ref_name }}
