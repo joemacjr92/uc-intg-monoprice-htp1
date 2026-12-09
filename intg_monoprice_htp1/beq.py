@@ -79,6 +79,8 @@ def get_beq_eligibility(state: dict[str, Any] | None) -> tuple[list[str] | None,
         return None, "BEQ is disabled by the receiver (cal.allowBEQ is not 'yes')"
     if cal.get("caltoolconnected") is True:
         return None, "BEQ cannot be loaded while the Dirac calibration tool is connected"
+    if "caltoolconnected" in cal and cal["caltoolconnected"] is not False:
+        return None, "receiver calibration-tool connection state is unknown"
 
     return resolve_beq_channels(state)
 
