@@ -75,7 +75,7 @@ def get_beq_eligibility(state: dict[str, Any] | None) -> tuple[list[str] | None,
 
     cal = _as_dict(state.get("cal"))
     allow_beq = cal.get("allowBEQ")
-    if allow_beq is not None and allow_beq != "yes":
+    if "allowBEQ" in cal and allow_beq != "yes":
         return None, "BEQ is disabled by the receiver (cal.allowBEQ is not 'yes')"
     if cal.get("caltoolconnected") is True:
         return None, "BEQ cannot be loaded while the Dirac calibration tool is connected"
