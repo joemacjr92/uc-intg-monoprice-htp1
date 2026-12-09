@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-beq = pytest.importorskip("intg_monoprice_htp1.beq")
+from intg_monoprice_htp1 import beq
 
 
 def make_state(location="pre", dirac="off", subwoofer_channels=("sub1", "sub2", "sub3")):
