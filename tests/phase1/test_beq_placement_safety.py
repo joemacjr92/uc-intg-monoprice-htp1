@@ -159,6 +159,42 @@ def test_beq_load_in_post_placement_is_rejected_while_dirac_is_on():
     asyncio.run(exercise())
 
 
+def test_beq_load_with_insufficient_capacity_on_one_post_channel_sends_no_write():
+    async def exercise():
+        device = make_device("post", dirac="off")
+        for slot in device._state["peq"]["slots"]:
+            slot["channels"]["sub2"].update(
+                {"Fc": 40, "gaindB": 2, "Q": 1, "FilterType": 0}
+            )
+        captured = _capture_transaction(device)
+        assert not await device.load_beq(
+            "Post capacity test",
+            [{"type": "PeakingEQ", "freq": 25, "gain": 3.5, "q": 1.2}],
+        )
+        assert captured == []
+
+    asyncio.run(exercise())
+
+
+@pytest.mark.parametrize(
+    ("permission", "connected"),
+    [("no", False), ("yes", True)],
+)
+def test_beq_load_receiver_safety_gates_send_no_write(permission, connected):
+    async def exercise():
+        device = make_device("pre", dirac="on")
+        device._state["cal"]["allowBEQ"] = permission
+        device._state["cal"]["caltoolconnected"] = connected
+        captured = _capture_transaction(device)
+        assert not await device.load_beq(
+            "Receiver gate test",
+            [{"type": "PeakingEQ", "freq": 25, "gain": 3.5, "q": 1.2}],
+        )
+        assert captured == []
+
+    asyncio.run(exercise())
+
+
 @pytest.mark.parametrize("location", [None, "unknown", ""])
 def test_beq_load_with_unknown_placement_fails_closed_without_write(location):
     async def exercise():
