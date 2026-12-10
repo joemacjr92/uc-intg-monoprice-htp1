@@ -352,3 +352,46 @@ def test_realistic_mso_fixture_keeps_pre_beq_operations_on_sub1():
     assert len(new_beq_tag_paths(operations)) == 1
     assert new_beq_tag_paths(operations)[0].endswith("/channels/sub1/beq")
     assert all("/channels/sub1/" in path for path in channel_paths(operations))
+
+
+def test_bypassed_neutral_band_is_not_reused():
+    state = make_state()
+    state["peq"]["slots"][0]["channels"]["sub1"]["bypass"] = True
+
+    assert beq.find_empty_peq_slot(state, 0, "sub1") == 1
+
+    operations, error = beq.build_load_beq_ops(
+        state, "Skip bypassed neutral band", [{"freq": 24, "gain": 2, "q": 1}]
+    )
+
+    assert error is None and operations is not None
+    assert new_beq_tag_paths(operations) == ["/peq/slots/1/channels/sub1/beq"]
+
+
+def test_bypassed_tagged_beq_band_is_not_reused():
+    state = make_state()
+    state["peq"]["slots"][0]["channels"]["sub1"].update(
+        {"Fc": 31, "gaindB": 2, "Q": 1, "FilterType": 0, "beq": True, "bypass": True}
+    )
+
+    assert beq.find_empty_peq_slot(state, 0, "sub1") == 1
+
+    operations, error = beq.build_load_beq_ops(
+        state, "Skip bypassed tagged band", [{"freq": 24, "gain": 2, "q": 1}]
+    )
+
+    assert error is None and operations is not None
+    assert new_beq_tag_paths(operations) == ["/peq/slots/1/channels/sub1/beq"]
+
+
+def test_bypassed_bands_do_not_count_toward_beq_capacity():
+    state = make_state()
+    for slot in state["peq"]["slots"]:
+        slot["channels"]["sub1"]["bypass"] = True
+
+    operations, error = beq.build_load_beq_ops(
+        state, "No active PEQ slots", [{"freq": 24, "gain": 2, "q": 1}]
+    )
+
+    assert operations is None
+    assert error and "sub1" in error
