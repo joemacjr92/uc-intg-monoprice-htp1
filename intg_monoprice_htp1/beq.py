@@ -130,6 +130,10 @@ def find_empty_peq_slot(
         channel_data = _as_dict(_as_dict(slot.get("channels")).get(channel))
         if not _valid_peq_record(channel_data):
             continue
+        # A bypassed band is not an active PEQ slot and must never be
+        # selected for BEQ, even when it is tagged as a previous BEQ band.
+        if channel_data.get("bypass"):
+            continue
         if channel_data.get("beq") is True or _is_unused_peq_record(channel_data):
             return index
 
