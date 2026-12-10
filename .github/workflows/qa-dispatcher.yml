@@ -1,6 +1,6 @@
 # Fork-only QA entry point.
 # DO NOT copy, cherry-pick, or include this workflow in any upstream PR to MaSe.
-# The reusable QA workflows and all tests/fixtures remain on tests-and-docs.
+# The reusable QA workflows and all tests/fixtures remain on tests-and-docs
 
 name: Fork QA Dispatcher
 
@@ -31,7 +31,7 @@ concurrency:
 
 jobs:
   tier1-focused:
-    if: github.event_name == 'push' || inputs.tier == 'tier1'
+    if: github.event_name == 'push' || inputs.tier == 'tier1' || inputs.tier == 'tier2' || inputs.tier == 'tier3'
     name: Tier 1 — focused development checks
     uses: joemacjr92/uc-intg-monoprice-htp1/.github/workflows/tests.yml@tests-and-docs
     with:
@@ -39,7 +39,8 @@ jobs:
       include_beq: ${{ github.event_name == 'workflow_dispatch' }}
 
   tier2-regression:
-    if: github.event_name == 'workflow_dispatch' && inputs.tier == 'tier2'
+    needs: tier1-focused
+    if: github.event_name == 'workflow_dispatch' && (inputs.tier == 'tier2' || inputs.tier == 'tier3')
     name: Tier 2 — broader regression checks
     uses: joemacjr92/uc-intg-monoprice-htp1/.github/workflows/phase1-qa.yml@tests-and-docs
     with:
@@ -47,6 +48,7 @@ jobs:
       include_stress: false
 
   tier3-final:
+    needs: tier2-regression
     if: github.event_name == 'workflow_dispatch' && inputs.tier == 'tier3'
     name: Tier 3 — full final regression gate
     uses: joemacjr92/uc-intg-monoprice-htp1/.github/workflows/implementation-qa.yml@tests-and-docs
