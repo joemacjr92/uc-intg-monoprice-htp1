@@ -20,6 +20,8 @@ A passing focused run is not a full regression result. CI cannot prove physical 
 
 The three-tier model is implemented. The default branch is `feature-validation`; it is the canonical runtime source and contains the fork-only dispatcher. `tests-and-docs` owns the tests, fixtures, reusable workflows, and QA documentation, and carries a byte-identical runtime mirror for reproducible QA snapshots. The mirror is not a production development base; production changes originate from `feature-validation`.
 
+The latest complete Tier 3 run before the 2026-12-18 mirror reconciliation is [run 48452169927](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/48452169927), completed successfully on 2026-12-10 against implementation SHA `905529dcc51f393e52148f605a65f3072551c41f`. All six jobs passed. This is Tier 3 evidence only, not a new three-tier validation set, and it predates the latest QA-branch reconciliation.
+
 - `.github/workflows/qa-dispatcher.yml` on `feature-validation` is the sole manual entry point. It is fork-only and must never be included in an upstream PR to MaSe.
 - A push to `feature-validation` automatically invokes Tier 1 and passes the exact pushed commit SHA (`github.sha`) as the implementation ref.
 - Manual dispatch through **Fork QA Dispatcher** selects Tier 1, Tier 2, or Tier 3 and accepts a candidate implementation ref. Use a full commit SHA for reproducible milestone/final validation.

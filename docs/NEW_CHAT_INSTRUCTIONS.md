@@ -17,11 +17,11 @@ This repository is the **Unfolded Circle integration for the Monoprice HTP-1**. 
 
 Verified from GitHub on 2026-12-18:
 
-- \`main\`: \`7c0a9a0cd24b34c5d673b9eff33e3d66e9674e0\` — clean upstream production mirror.
-- \`feature-validation\`: \`905529dcc51f393e52148f605a65f3072551c41f\` — canonical runtime implementation and fork-only QA dispatcher.
-- \`tests-and-docs\`: \`7f60cfdeaa24239acfef26f9a0eabbaa986ce213\` — QA/docs authority, plus a runtime mirror verified byte-identical to \`feature-validation\` across 25 paths.
-- BEQ Pre/Post routing is integrated into \`feature-validation\`; \`feature/beq-pre-post-routing\` is historical/superseded, not an active candidate.
-- Tier 3 run [48452169927](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/48452169927) passed against the current \`feature-validation\` runtime on 2026-12-10. It predates the latest QA-branch reconciliation; rerun Tier 3 before claiming the reconciled branch is freshly validated.
+- `main`: `7c0a9a0cd24b34c5d673b9eff33e3d66e9674e0` — clean upstream production mirror.
+- `feature-validation`: `905529dcc51f393e52148f605a65f3072551c41f` — canonical runtime implementation and fork-only QA dispatcher.
+- `tests-and-docs`: verify the live branch head — QA/docs authority, plus a runtime mirror synced from `feature-validation` in commit `0efbd97e923a1055e8b4ba5d2bff945b0c0ab28a` and verified byte-identical across 25 paths.
+- BEQ Pre/Post routing is integrated into `feature-validation`; `feature/beq-pre-post-routing` is historical/superseded, not an active candidate.
+- Tier 3 run [48452169927](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/48452169927) passed against the current `feature-validation` runtime on 2026-12-10. It predates the latest QA-branch reconciliation; rerun Tier 3 before claiming the reconciled branch is freshly validated.
 - The scheduled catalogue publish workflow's deployment stage has been failing; the latest known run is [50285175723](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/50285175723). Exact cause remains unconfirmed.
 
 These references are verified checkpoints, not substitutes for checking live GitHub state before future work.

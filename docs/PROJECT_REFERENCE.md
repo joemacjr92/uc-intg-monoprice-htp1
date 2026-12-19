@@ -3,7 +3,7 @@
 **Repository:** [joemacjr92/uc-intg-monoprice-htp1](https://github.com/joemacjr92/uc-intg-monoprice-htp1)  
 **Upstream:** [mase1981/uc-intg-monoprice-htp1](https://github.com/mase1981/uc-intg-monoprice-htp1)  
 **Documentation home:** `tests-and-docs` branch, `docs/`  
-**Reference last updated:** 15 December 2026
+**Reference last updated:** 18 December 2026
 
 This document is the concise project map for future ChatGPT sessions. The canonical detailed status and policies remain in [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md), with QA design in [TEST_STRATEGY.md](TEST_STRATEGY.md) and deferred architecture findings in [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md). Always recheck live GitHub state before acting; this snapshot is not a substitute for verifying branches, commits, workflows, pull requests and source.
 
@@ -20,16 +20,16 @@ This repository is the **Unfolded Circle Remote 2/3 integration for the Monopric
 
 ## 2. Branch ownership and repository policy
 
-The live GitHub branch heads checked on 15 December 2026:
+The live GitHub branch heads checked on 18 December 2026:
 
-| Branch | Purpose | Live head at reference creation |
+| Branch | Purpose | Reference |
 |---|---|---|
-| `main` | Pristine mirror of upstream production | `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57` |
-| `feature-validation` | Integration/validation baseline; default branch; includes fork-only QA dispatcher | `905529dcc51f393e52148f605a65f3072551c41f` |
-| `tests-and-docs` | All QA implementation, tests, fixtures, reusable QA workflows and engineering documentation | `eb1cff9c0e735b65fc77875af5b437c1225a3692` |
-| `feature/beq-pre-post-routing` | Focused BEQ Pre/Post routing production candidate | `296778eb18cc96eae0a81b3b48b6e83ce3a98293` |
+| `main` | Clean mirror of upstream production | `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57` |
+| `feature-validation` | Canonical runtime implementation; default branch; includes fork-only QA dispatcher | `905529dcc51f393e52148f605a65f3072551c41f` |
+| `tests-and-docs` | QA tests/docs authority plus byte-identical runtime mirror | Live head — verify before work |
+| `feature/beq-pre-post-routing` | Historical/superseded BEQ routing branch; do not merge without fresh review | Verify live state before any action |
 
-These SHAs are a dated checkpoint. Recheck before every action.
+The runtime mirror on `tests-and-docs` was synchronized from `feature-validation` in commit `0efbd97e923a1055e8b4ba5d2bff945b0c0ab28a`; all 25 mirrored paths were verified identical. These SHAs are dated checkpoints. Recheck before every action.
 
 ### Required branch rules
 
@@ -50,21 +50,21 @@ Verified from GitHub on 2026-12-18:
 
 | Branch | Role | Reference |
 |---|---|---|
-| \`main\` | Clean upstream production mirror | \`7c0a9a0cd24b34c5d673b9eff33e3d66e9674e0\` |
-| \`feature-validation\` | Canonical runtime implementation and fork QA dispatcher | \`905529dcc51f393e52148f605a65f3072551c41f\` |
-| \`tests-and-docs\` | QA/docs authority plus byte-identical runtime mirror | \`7f60cfdeaa24239acfef26f9a0eabbaa986ce213\` |
+| `main` | Clean upstream production mirror | `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57` |
+| `feature-validation` | Canonical runtime implementation and fork QA dispatcher | `905529dcc51f393e52148f605a65f3072551c41f` |
+| `tests-and-docs` | QA/docs authority plus byte-identical runtime mirror | Live head — verify before work |
 
 ### Runtime and QA ownership
 
-- \`feature-validation\` is the canonical runtime source. Production code changes belong there or on a focused production branch based on it.
-- \`tests-and-docs\` is authoritative for tests, fixtures, reusable QA workflows, test strategy, project handoff, and validation records.
-- The QA branch mirrors runtime files from \`feature-validation\` to keep its test snapshot coherent. The mirror is not a production development base.
-- The 2026-12-18 reconciliation copied 25 runtime/build/dependency paths from \`feature-validation\`; tree comparison confirmed every mirrored blob is identical. QA tests/docs/workflows were preserved, and the fork-only dispatcher remains absent from \`tests-and-docs\`.
-- QA workflows check out the implementation ref separately. Never merge \`tests-and-docs\` into production or use it for upstream PRs.
+- `feature-validation` is the canonical runtime source. Production code changes belong there or on a focused production branch based on it.
+- `tests-and-docs` is authoritative for tests, fixtures, reusable QA workflows, test strategy, project handoff, and validation records.
+- The QA branch mirrors runtime files from `feature-validation` to keep its test snapshot coherent. The mirror is not a production development base.
+- The 2026-12-18 reconciliation commit `0efbd97e923a1055e8b4ba5d2bff945b0c0ab28a` copied 25 runtime/build/dependency paths from `feature-validation`; tree comparison confirmed every mirrored blob is identical. QA tests/docs/workflows were preserved, and the fork-only dispatcher remains absent from `tests-and-docs`.
+- QA workflows check out the implementation ref separately. Never merge `tests-and-docs` into production or use it for upstream PRs.
 
 ### BEQ Pre/Post routing — integrated
 
-BEQ Pre/Post routing is integrated into \`feature-validation\`; \`feature/beq-pre-post-routing\` is a historical/superseded branch, not the active candidate. Do not merge it without a fresh ancestry and diff review.
+BEQ Pre/Post routing is integrated into `feature-validation`; `feature/beq-pre-post-routing` is a historical/superseded branch, not the active candidate. Do not merge it without a fresh ancestry and diff review.
 
 ## 4. BEQ safety and placement contract
 

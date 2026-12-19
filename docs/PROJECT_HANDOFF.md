@@ -17,30 +17,30 @@ Verified from GitHub on 2026-12-18:
 
 | Branch | Current purpose | Verified reference |
 |---|---|---|
-| \`main\` | Clean upstream production mirror; leave unchanged without explicit approval | \`7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57\` |
-| \`feature-validation\` | Canonical production runtime and integration/validation baseline; contains the fork-only QA dispatcher | \`905529dcc51f393e52148f605a65f3072551c41f\` |
-| \`tests-and-docs\` | QA tests, fixtures, QA workflows, engineering documentation, and a byte-identical runtime mirror of \`feature-validation\` | \`7f60cfdeaa24239acfef26f9a0eabbaa986ce213\` |
+| `main` | Clean upstream production mirror; leave unchanged without explicit approval | `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57` |
+| `feature-validation` | Canonical production runtime and integration/validation baseline; contains the fork-only QA dispatcher | `905529dcc51f393e52148f605a65f3072551c41f` |
+| `tests-and-docs` | QA tests, fixtures, QA workflows, engineering documentation, and a byte-identical runtime mirror of `feature-validation` | Live head — verify before work |
 
 The ownership split is deliberate:
 
-- **Runtime implementation authority:** \`feature-validation\`. Production code changes are made there or on a focused production feature branch based on it.
-- **QA and engineering-documentation authority:** \`tests-and-docs\`. Tests, fixtures, reusable QA workflows, test strategy, handoff documents, and validation records are maintained here.
-- **Runtime mirror on the QA branch:** runtime files and production dependency/build metadata are mirrored from \`feature-validation\` so QA has a coherent implementation snapshot. This mirror is not a second production source of truth and must not be used as the base for production changes.
-- QA workflows check out the selected implementation ref separately and run the QA-owned tests against that implementation. Never merge \`tests-and-docs\` into production or use it as an upstream PR source.
+- **Runtime implementation authority:** `feature-validation`. Production code changes are made there or on a focused production feature branch based on it.
+- **QA and engineering-documentation authority:** `tests-and-docs`. Tests, fixtures, reusable QA workflows, test strategy, handoff documents, and validation records are maintained here.
+- **Runtime mirror on the QA branch:** runtime files and production dependency/build metadata are mirrored from `feature-validation` so QA has a coherent implementation snapshot. This mirror is not a second production source of truth and must not be used as the base for production changes.
+- QA workflows check out the selected implementation ref separately and run the QA-owned tests against that implementation. Never merge `tests-and-docs` into production or use it as an upstream PR source.
 
-The runtime mirror was reconciled in commit \`7f60cfdeaa24239acfef26f9a0eabbaa986ce213\`. A tree-level comparison verified all 25 mirrored paths—including every file under \`intg_monoprice_htp1/\`, \`driver.json\`, \`pyproject.toml\`, \`requirements.txt\`, \`.gitignore\`, the production build workflow, and the BEQ catalogue builder—are byte-identical to \`feature-validation\`. The 58 QA/documentation/workflow assets remained on \`tests-and-docs\`; the fork-only \`qa-dispatcher.yml\` remains absent from that branch.
+The runtime mirror was reconciled in commit `0efbd97e923a1055e8b4ba5d2bff945b0c0ab28a`. A tree-level comparison verified all 25 mirrored paths—including every file under `intg_monoprice_htp1/`, `driver.json`, `pyproject.toml`, `requirements.txt`, `.gitignore`, the production build workflow, and the BEQ catalogue builder—are byte-identical to `feature-validation`. The 58 QA/documentation/workflow assets remained on `tests-and-docs`; the fork-only `qa-dispatcher.yml` remains absent from that branch.
 
-The repository default branch is \`feature-validation\`; \`main\` remains the upstream mirror. Do not change either branch without explicit approval. Preserve backup/safety branches; do not delete, repurpose, force-push, or rewrite branch history.
+The repository default branch is `feature-validation`; `main` remains the upstream mirror. Do not change either branch without explicit approval. Preserve backup/safety branches; do not delete, repurpose, force-push, or rewrite branch history.
 
 ### BEQ Pre/Post routing status — integrated
 
-BEQ Pre/Post routing is now part of the \`feature-validation\` implementation baseline, not an active candidate waiting to be merged. The former \`feature/beq-pre-post-routing\` branch is historical/superseded; inspect its current ancestry and diff before taking any action on it. Do not merge it into the current baseline.
+BEQ Pre/Post routing is now part of the `feature-validation` implementation baseline, not an active candidate waiting to be merged. The former `feature/beq-pre-post-routing` branch is historical/superseded; inspect its current ancestry and diff before taking any action on it. Do not merge it into the current baseline.
 
-The current behavior contract is documented in section 6 and in [PROJECT_REFERENCE.md](PROJECT_REFERENCE.md): Pre-Dirac targets \`sub1\`; Post-Dirac targets all configured/present subwoofer channels and is permitted only when Dirac is explicitly Off or Bypassed. Eligibility fails closed when required state or receiver permissions cannot be confirmed. Capacity is preflighted across all target channels before writes, and user-owned PEQ bands are preserved.
+The current behavior contract is documented in section 6 and in [PROJECT_REFERENCE.md](PROJECT_REFERENCE.md): Pre-Dirac targets `sub1`; Post-Dirac targets all configured/present subwoofer channels and is permitted only when Dirac is explicitly Off or Bypassed. Eligibility fails closed when required state or receiver permissions cannot be confirmed. Capacity is preflighted across all target channels before writes, and user-owned PEQ bands are preserved.
 
 ### Current QA and deployment evidence
 
-- Tier 3 run [48452169927](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/48452169927) completed successfully on 2026-12-10 against \`feature-validation\` SHA \`905529dcc51f393e52148f605a65f3072551c41f\`. All six jobs passed, including focused BEQ, Number, transaction, broader regression, and read-only catalogue validation.
+- Tier 3 run [48452169927](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/48452169927) completed successfully on 2026-12-10 against `feature-validation` SHA `905529dcc51f393e52148f605a65f3072551c41f`. All six jobs passed, including focused BEQ, Number, transaction, broader regression, and read-only catalogue validation.
 - This successful run predates the 2026-12-18 runtime-mirror reconciliation. Run Tier 3 again against the current QA branch before treating the reconciled QA snapshot as freshly validated.
 - Scheduled BEQ catalogue publishing has repeatedly failed in the GitHub Pages deployment stage after catalogue build, validation, and artifact upload succeeded. The most recent observed run is [50285175723](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/50285175723). The exact deployment failure cause has not yet been established; inspect the deployment job/environment permissions and logs before changing catalogue-generation code.
 - A physical HTP-1 transaction mismatch warning during deferred-volume handling remains an unresolved investigation item. Keep automated test evidence separate from physical hardware acceptance.
