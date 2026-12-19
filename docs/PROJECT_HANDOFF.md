@@ -19,7 +19,7 @@ Verified from GitHub on 2026-12-18:
 |---|---|---|
 | \`main\` | Clean upstream production mirror; leave unchanged without explicit approval | \`7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57\` |
 | \`feature-validation\` | Canonical production runtime and integration/validation baseline; contains the fork-only QA dispatcher | \`905529dcc51f393e52148f605a65f3072551c41f\` |
-| \`tests-and-docs\` | QA tests, fixtures, QA workflows, engineering documentation, and a byte-identical runtime mirror of \`feature-validation\` | \`ec0e22a12890b4aaf8cd1ad64409ee7bec1ef5c2\` |
+| \`tests-and-docs\` | QA tests, fixtures, QA workflows, engineering documentation, and a byte-identical runtime mirror of \`feature-validation\` | \`7f60cfdeaa24239acfef26f9a0eabbaa986ce213\` |
 
 The ownership split is deliberate:
 
@@ -28,7 +28,7 @@ The ownership split is deliberate:
 - **Runtime mirror on the QA branch:** runtime files and production dependency/build metadata are mirrored from \`feature-validation\` so QA has a coherent implementation snapshot. This mirror is not a second production source of truth and must not be used as the base for production changes.
 - QA workflows check out the selected implementation ref separately and run the QA-owned tests against that implementation. Never merge \`tests-and-docs\` into production or use it as an upstream PR source.
 
-The runtime mirror was reconciled in commit \`ec0e22a12890b4aaf8cd1ad64409ee7bec1ef5c2\`. A tree-level comparison verified all 25 mirrored paths—including every file under \`intg_monoprice_htp1/\`, \`driver.json\`, \`pyproject.toml\`, \`requirements.txt\`, \`.gitignore\`, the production build workflow, and the BEQ catalogue builder—are byte-identical to \`feature-validation\`. The 58 QA/documentation/workflow assets remained on \`tests-and-docs\`; the fork-only \`qa-dispatcher.yml\` remains absent from that branch.
+The runtime mirror was reconciled in commit \`7f60cfdeaa24239acfef26f9a0eabbaa986ce213\`. A tree-level comparison verified all 25 mirrored paths—including every file under \`intg_monoprice_htp1/\`, \`driver.json\`, \`pyproject.toml\`, \`requirements.txt\`, \`.gitignore\`, the production build workflow, and the BEQ catalogue builder—are byte-identical to \`feature-validation\`. The 58 QA/documentation/workflow assets remained on \`tests-and-docs\`; the fork-only \`qa-dispatcher.yml\` remains absent from that branch.
 
 The repository default branch is \`feature-validation\`; \`main\` remains the upstream mirror. Do not change either branch without explicit approval. Preserve backup/safety branches; do not delete, repurpose, force-push, or rewrite branch history.
 
