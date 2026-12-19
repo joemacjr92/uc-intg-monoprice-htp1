@@ -606,6 +606,9 @@ async def test_late_matching_patch_does_not_relax_non_volume_transaction_verific
     result = await device._execute_transaction_locked(
         [{"op": "replace", "path": "/mute", "value": True}]
     )
+    # The non-volume transaction has already failed before this late patch is
+    # processed; the event may still reconcile the device cache afterward.
+    await asyncio.sleep(0.005)
 
     assert result is False
     assert device._state["mute"] is True
