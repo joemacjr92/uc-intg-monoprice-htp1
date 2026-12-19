@@ -21,7 +21,13 @@ except ImportError:
     )
 
 
-def make_device(state=None, *, refresh_timeout=0.02, convergence_timeout=0.01):
+def make_device(
+    state=None,
+    *,
+    refresh_timeout=0.02,
+    convergence_timeout=0.01,
+    post_readback_convergence_timeout=0.02,
+):
     """Build a lightweight device without starting framework/WebSocket services."""
     device = HTP1Device.__new__(HTP1Device)
     device._device_config = HTP1Config("test", "Test HTP-1", "127.0.0.1")
@@ -37,6 +43,7 @@ def make_device(state=None, *, refresh_timeout=0.02, convergence_timeout=0.01):
         device,
         state_refresh_timeout=refresh_timeout,
         write_convergence_timeout=convergence_timeout,
+        post_readback_convergence_timeout=post_readback_convergence_timeout,
     )
     device._transaction_lock = device._transactions.lock
     device._state_update_event = device._transactions.state_update_event
@@ -454,21 +461,28 @@ def prepare_message_handling(device):
 
 
 @pytest.mark.asyncio
-async def test_late_volume_patch_arriving_after_stale_full_snapshot_does_not_rewrite_result():
-    """A delayed live echo can reconcile cache after the transaction already failed."""
-    device = make_device({"volume": -20}, convergence_timeout=0.001)
+async def test_late_volume_patch_after_stale_full_snapshot_confirms_convergence():
+    """A matching live echo after stale getmso readback confirms the volume write."""
+    device = make_device(
+        {"volume": -20},
+        convergence_timeout=0.001,
+        post_readback_convergence_timeout=0.05,
+    )
     prepare_message_handling(device)
-    authoritative_state = {"volume": -20}
     messages = []
+
+    async def deliver_late_update():
+        await asyncio.sleep(0.005)
+        await device.handle_message(
+            'msoupdate [{"op":"replace","path":"/volume","value":-15}]'
+        )
 
     async def send(message):
         messages.append(message)
-        if message.startswith("changemso "):
-            # The receiver applies the write, but its live event is delayed.
-            authoritative_state["volume"] = -15
-        elif message == "getmso":
-            # The full-state response is a stale snapshot from before the write.
+        if message == "getmso":
+            # The full-state response is stale; the live echo follows it.
             await device.handle_message('mso {"volume": -20}')
+            asyncio.create_task(deliver_late_update())
         return True
 
     device.send_message = AsyncMock(side_effect=send)
@@ -477,38 +491,74 @@ async def test_late_volume_patch_arriving_after_stale_full_snapshot_does_not_rew
         [{"op": "replace", "path": "/volume", "value": -15}]
     )
 
-    # Existing behavior is intentionally unchanged: one stale authoritative
-    # readback makes this transaction fail; no retry or second write occurs.
-    assert result is False
-    assert device._state == {"volume": -20}
+    assert result is True
+    assert device._state == {"volume": -15}
     assert messages == [
         'changemso [{"op":"replace","path":"/volume","value":-15}]',
         "getmso",
     ]
     assert sum(message.startswith("changemso ") for message in messages) == 1
-    assert authoritative_state["volume"] == -15
 
-    # The receiver's delayed live event is still applied to the device cache,
-    # but it cannot retroactively change the already-returned transaction result.
-    await device.handle_message(
-        'msoupdate [{"op":"replace","path":"/volume","value":-15}]'
+
+@pytest.mark.parametrize(
+    "late_update",
+    [
+        'msoupdate [{"op":"replace","path":"/volume","value":-14}]',
+        'msoupdate [{"op":"replace","path":"/mute","value":true}]',
+    ],
+    ids=["wrong-volume-value", "unrelated-path"],
+)
+@pytest.mark.asyncio
+async def test_late_nonconvergent_or_unrelated_patch_does_not_confirm_volume_write(late_update):
+    """A late patch must touch volume and leave the requested value in receiver state."""
+    device = make_device(
+        {"volume": -20, "mute": False},
+        convergence_timeout=0.001,
+        post_readback_convergence_timeout=0.01,
     )
-    assert device._state == {"volume": -15}
+    prepare_message_handling(device)
+    messages = []
+
+    async def deliver_late_update():
+        await asyncio.sleep(0.002)
+        await device.handle_message(late_update)
+
+    async def send(message):
+        messages.append(message)
+        if message == "getmso":
+            await device.handle_message('mso {"volume": -20, "mute": false}')
+            asyncio.create_task(deliver_late_update())
+        return True
+
+    device.send_message = AsyncMock(side_effect=send)
+
+    result = await device._execute_transaction_locked(
+        [{"op": "replace", "path": "/volume", "value": -15}]
+    )
+
     assert result is False
+    assert device._state["volume"] != -15
+    assert messages == [
+        'changemso [{"op":"replace","path":"/volume","value":-15}]',
+        "getmso",
+    ]
     assert sum(message.startswith("changemso ") for message in messages) == 1
 
 
 @pytest.mark.asyncio
 async def test_genuinely_unapplied_volume_write_remains_failed_without_retry():
     """A receiver that never applies the requested value must remain a failure."""
-    device = make_device({"volume": -20}, convergence_timeout=0.001)
+    device = make_device(
+        {"volume": -20},
+        convergence_timeout=0.001,
+        post_readback_convergence_timeout=0.005,
+    )
     prepare_message_handling(device)
     messages = []
 
     async def send(message):
         messages.append(message)
         if message == "getmso":
-            # The receiver's authoritative state never changed.
             await device.handle_message('mso {"volume": -20}')
         return True
 
@@ -525,6 +575,44 @@ async def test_genuinely_unapplied_volume_write_remains_failed_without_retry():
         "getmso",
     ]
     assert sum(message.startswith("changemso ") for message in messages) == 1
+
+
+@pytest.mark.asyncio
+async def test_late_matching_patch_does_not_relax_non_volume_transaction_verification():
+    """Late convergence remains volume-only; other paths keep strict readback."""
+    device = make_device(
+        {"mute": False},
+        convergence_timeout=0.001,
+        post_readback_convergence_timeout=0.05,
+    )
+    prepare_message_handling(device)
+    messages = []
+
+    async def deliver_late_update():
+        await asyncio.sleep(0.002)
+        await device.handle_message(
+            'msoupdate [{"op":"replace","path":"/mute","value":true}]'
+        )
+
+    async def send(message):
+        messages.append(message)
+        if message == "getmso":
+            await device.handle_message('mso {"mute": false}')
+            asyncio.create_task(deliver_late_update())
+        return True
+
+    device.send_message = AsyncMock(side_effect=send)
+
+    result = await device._execute_transaction_locked(
+        [{"op": "replace", "path": "/mute", "value": True}]
+    )
+
+    assert result is False
+    assert device._state["mute"] is True
+    assert messages == [
+        'changemso [{"op":"replace","path":"/mute","value":true}]',
+        "getmso",
+    ]
 
 
 @pytest.mark.asyncio
