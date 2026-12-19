@@ -36,7 +36,10 @@ You need an internet connection from the Remote or Docker host to use the hosted
 
 **Loading and clearing BEQ filters**
 
-- Selecting a BEQ loads it into the HTP-1's PEQ on the LFE channel. BEQ loading requires **PEQ Location** to be set to **Pre-Dirac**. The catalogue is unavailable when PEQ Location is set to Post-Dirac or the integration cannot confirm the Pre-Dirac setting.
+- The integration supports both **Pre-Dirac** and **Post-Dirac** BEQ placement, using the HTP-1's current **PEQ Location** setting. It does not change PEQ Location for you.
+- **Pre-Dirac:** BEQ filters are loaded into the LFE PEQ channel (Sub 1), before Dirac processing.
+- **Post-Dirac:** BEQ filters are replicated across every configured, present subwoofer output so the correction is applied after Dirac. For safety, Post-Dirac loading is available only when Dirac is explicitly **Off** or **Bypassed**. It is unavailable while Dirac is active, its state is unknown, or no configured subwoofer outputs are detected.
+- **Important:** Changing the HTP-1's PEQ Location can erase saved Dirac filters. Do not switch this setting casually; confirm your calibration is backed up and follow the HTP-1/Dirac guidance before changing it. The integration only reads the current setting and will not switch it.
 - Loading another BEQ replaces the previously loaded BEQ filters. Other PEQ bands are left alone.
 - The integration turns PEQ on when it loads a BEQ.
 - Clearing BEQ resets the bands marked as BEQ to neutral settings. It does not clear unrelated PEQ bands or turn PEQ off.
