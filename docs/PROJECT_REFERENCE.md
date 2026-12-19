@@ -52,7 +52,7 @@ Verified from GitHub on 2026-12-18:
 |---|---|---|
 | \`main\` | Clean upstream production mirror | \`7c0a9a0cd24b34c5d673b9eff33e3d66e9674e0\` |
 | \`feature-validation\` | Canonical runtime implementation and fork QA dispatcher | \`905529dcc51f393e52148f605a65f3072551c41f\` |
-| \`tests-and-docs\` | QA/docs authority plus byte-identical runtime mirror | \`0efbd97e923a1055e8b4ba5d2bff945b0c0ab28a\` |
+| \`tests-and-docs\` | QA/docs authority plus byte-identical runtime mirror | \`ec0e22a12890b4aaf8cd1ad64409ee7bec1ef5c2\` |
 
 ### Runtime and QA ownership
 

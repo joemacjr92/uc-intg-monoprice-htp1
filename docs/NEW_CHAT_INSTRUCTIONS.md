@@ -19,7 +19,7 @@ Verified from GitHub on 2026-12-18:
 
 - \`main\`: \`7c0a9a0cd24b34c5d673b9eff33e3d66e9674e0\` — clean upstream production mirror.
 - \`feature-validation\`: \`905529dcc51f393e52148f605a65f3072551c41f\` — canonical runtime implementation and fork-only QA dispatcher.
-- \`tests-and-docs\`: \`0efbd97e923a1055e8b4ba5d2bff945b0c0ab28a\` — QA/docs authority, plus a runtime mirror verified byte-identical to \`feature-validation\` across 25 paths.
+- \`tests-and-docs\`: \`ec0e22a12890b4aaf8cd1ad64409ee7bec1ef5c2\` — QA/docs authority, plus a runtime mirror verified byte-identical to \`feature-validation\` across 25 paths.
 - BEQ Pre/Post routing is integrated into \`feature-validation\`; \`feature/beq-pre-post-routing\` is historical/superseded, not an active candidate.
 - Tier 3 run [48452169927](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/48452169927) passed against the current \`feature-validation\` runtime on 2026-12-10. It predates the latest QA-branch reconciliation; rerun Tier 3 before claiming the reconciled branch is freshly validated.
 - The scheduled catalogue publish workflow's deployment stage has been failing; the latest known run is [50285175723](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/50285175723). Exact cause remains unconfirmed.
