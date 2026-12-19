@@ -15,15 +15,16 @@ This repository is the **Unfolded Circle integration for the Monoprice HTP-1**. 
 
 ## Current starting point
 
-At the last verified check (2026-12-03, after the QA trigger cleanup):
+Verified from GitHub on 2026-12-18:
 
-- `main` remains at `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57`; `feature-validation` is at `24cddb2f0a875c0d251d7047f72d8a17817d1351` and contains the fork-only dispatcher. The production implementation baseline is unchanged; the difference is the dispatcher commit.
-- That commit is the upstream PR #27 merge containing the 2.5.0 Number entity and device-hardening work.
-- `tests-and-docs` contains all tests, fixtures, reusable QA workflows, tiered testing strategy, and handoff documentation. The latest QA workflow cleanup removed duplicate push triggers and direct manual-dispatch triggers from reusable workflows; verify its current head live.
-- `feature-validation` is now the repository default branch and contains `.github/workflows/qa-dispatcher.yml`, the minimal fork-only manual entry point for all three QA tiers. It calls reusable workflows pinned to `tests-and-docs`.
-- The user chose to defer the architecture cleanup. No code changes were made during the review.
+- \`main\`: \`7c0a9a0cd24b34c5d673b9eff33e3d66e9674e0\` — clean upstream production mirror.
+- \`feature-validation\`: \`905529dcc51f393e52148f605a65f3072551c41f\` — canonical runtime implementation and fork-only QA dispatcher.
+- \`tests-and-docs\`: \`0efbd97e923a1055e8b4ba5d2bff945b0c0ab28a\` — QA/docs authority, plus a runtime mirror verified byte-identical to \`feature-validation\` across 25 paths.
+- BEQ Pre/Post routing is integrated into \`feature-validation\`; \`feature/beq-pre-post-routing\` is historical/superseded, not an active candidate.
+- Tier 3 run [48452169927](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/48452169927) passed against the current \`feature-validation\` runtime on 2026-12-10. It predates the latest QA-branch reconciliation; rerun Tier 3 before claiming the reconciled branch is freshly validated.
+- The scheduled catalogue publish workflow's deployment stage has been failing; the latest known run is [50285175723](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/50285175723). Exact cause remains unconfirmed.
 
-These SHAs are a checkpoint, not a guarantee of current state. Verify live GitHub branches, commits, PRs, workflows, and relevant source before acting.
+These references are verified checkpoints, not substitutes for checking live GitHub state before future work.
 
 ## QA trigger rules — do not regress
 

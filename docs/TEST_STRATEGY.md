@@ -1,7 +1,7 @@
 # QA Testing Strategy — HTP-1 Integration
 
 **Status:** Implemented operating model — authoritative QA trigger policy  
-**Reviewed:** 2026-12-03  
+**Reviewed:** 2026-12-18  
 **Scope:** QA workflow orchestration across `feature-validation` and `tests-and-docs`; all test code, fixtures, and reusable QA workflows remain on `tests-and-docs`.
 
 ## Goals
@@ -18,13 +18,13 @@ A passing focused run is not a full regression result. CI cannot prove physical 
 
 ## Current operating structure
 
-The three-tier model is implemented. The default branch is `feature-validation`; `tests-and-docs` contains the tests, fixtures, reusable workflows, and QA documentation.
+The three-tier model is implemented. The default branch is `feature-validation`; it is the canonical runtime source and contains the fork-only dispatcher. `tests-and-docs` owns the tests, fixtures, reusable workflows, and QA documentation, and carries a byte-identical runtime mirror for reproducible QA snapshots. The mirror is not a production development base; production changes originate from `feature-validation`.
 
 - `.github/workflows/qa-dispatcher.yml` on `feature-validation` is the sole manual entry point. It is fork-only and must never be included in an upstream PR to MaSe.
 - A push to `feature-validation` automatically invokes Tier 1 and passes the exact pushed commit SHA (`github.sha`) as the implementation ref.
 - Manual dispatch through **Fork QA Dispatcher** selects Tier 1, Tier 2, or Tier 3 and accepts a candidate implementation ref. Use a full commit SHA for reproducible milestone/final validation.
 - Tier 2 and Tier 3 are manual-only; neither is triggered by a push.
-- `tests.yml`, `phase0-qa.yml`, `phase1-qa.yml`, and `implementation-qa.yml` on `tests-and-docs` are reusable workflows with `workflow_call` only. They intentionally have no `push` or `workflow_dispatch` triggers. Do not add independent triggers that duplicate the dispatcher or bypass tier selection.
+- `tests.yml`, `phase0-qa.yml`, `phase1-qa.yml`, and `implementation-qa.yml` on `tests-and-docs` are reusable workflows with `workflow_call` only. They intentionally have no `push` or `workflow_dispatch` triggers. `validate-beq-catalogue.yml` is a separate, manual-only live compatibility check (`workflow_dispatch` only). Do not add independent push triggers that duplicate the dispatcher or bypass tier selection.
 - Tier 2 calls `phase1-qa.yml` with `include_stress: false`. Tier 3 calls `implementation-qa.yml` and retains the repeated Dirac stress and read-only BEQ catalogue validation.
 - `phase0-qa.yml` remains callable for targeted compatibility-only needs, but it is not a fourth tier and is not launched in parallel with Tier 2. Tier 2 already includes Phase 0 compatibility tests.
 - Production build/release automation is separate from this QA system.

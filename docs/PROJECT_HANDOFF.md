@@ -13,33 +13,37 @@
 
 ## 2. Current verified repository state
 
-Verified from GitHub on 2026-12-09 after correcting the QA dispatcher defaults:
+Verified from GitHub on 2026-12-18:
 
 | Branch | Current purpose | Verified reference |
 |---|---|---|
-| `main` | Pristine mirror of upstream production | `7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57` |
-| `feature-validation` | Default branch and integration/validation baseline; contains the fork-only QA dispatcher | `ad09d5d7c4dd6f54ef0e18c60fd24591ad384c0c` |
-| `tests-and-docs` | QA tests, fixtures, reusable QA workflows, and documentation | `b7aa979f66478b434dcd1bc1257c7fb507e0cdee` before this handoff update; verify live head before edits |
+| \`main\` | Clean upstream production mirror; leave unchanged without explicit approval | \`7c0a9a0cd24b34c5d673b9eff33f65fca8ca2f57\` |
+| \`feature-validation\` | Canonical production runtime and integration/validation baseline; contains the fork-only QA dispatcher | \`905529dcc51f393e52148f605a65f3072551c41f\` |
+| \`tests-and-docs\` | QA tests, fixtures, QA workflows, engineering documentation, and a byte-identical runtime mirror of \`feature-validation\` | \`0efbd97e923a1055e8b4ba5d2bff945b0c0ab28a\` |
 
-`main` remains the clean upstream production mirror. `feature-validation` contains the same production baseline plus the one fork-only QA dispatcher commit; keep that dispatcher out of all upstream PRs.
+The ownership split is deliberate:
 
-The production commit is the merge of upstream PR [#27](https://github.com/mase1981/uc-intg-monoprice-htp1/pull/27), titled **HTP-1 integration: add Number entities and harden device handling**. It was merged on 2026-12-02. The PR contained 16 production files and excluded fork-only QA workflows and tests.
+- **Runtime implementation authority:** \`feature-validation\`. Production code changes are made there or on a focused production feature branch based on it.
+- **QA and engineering-documentation authority:** \`tests-and-docs\`. Tests, fixtures, reusable QA workflows, test strategy, handoff documents, and validation records are maintained here.
+- **Runtime mirror on the QA branch:** runtime files and production dependency/build metadata are mirrored from \`feature-validation\` so QA has a coherent implementation snapshot. This mirror is not a second production source of truth and must not be used as the base for production changes.
+- QA workflows check out the selected implementation ref separately and run the QA-owned tests against that implementation. Never merge \`tests-and-docs\` into production or use it as an upstream PR source.
 
-A safety backup was created before resetting `feature-validation`:
-- `backup/feature-validation-pre-reset` preserves the former feature-validation head `119c9b8a4cbecf1a85cf7d5d94d8e7ccf4e3873f`.
+The runtime mirror was reconciled in commit \`0efbd97e923a1055e8b4ba5d2bff945b0c0ab28a\`. A tree-level comparison verified all 25 mirrored paths—including every file under \`intg_monoprice_htp1/\`, \`driver.json\`, \`pyproject.toml\`, \`requirements.txt\`, \`.gitignore\`, the production build workflow, and the BEQ catalogue builder—are byte-identical to \`feature-validation\`. The 58 QA/documentation/workflow assets remained on \`tests-and-docs\`; the fork-only \`qa-dispatcher.yml\` remains absent from that branch.
 
-Other backup and safety branches are intentionally retained. Do not delete, repurpose, or rewrite them without the user's explicit approval.
+The repository default branch is \`feature-validation\`; \`main\` remains the upstream mirror. Do not change either branch without explicit approval. Preserve backup/safety branches; do not delete, repurpose, force-push, or rewrite branch history.
 
-The repository default branch is `feature-validation`; `main` remains the upstream mirror. The dispatcher is fork-maintenance infrastructure only and must never appear in an upstream PR to MaSe. There were no open PRs in the fork when this state was checked. Always recheck before future work.
+### BEQ Pre/Post routing status — integrated
 
-### Active BEQ Pre/Post routing work — 2026-12-09
+BEQ Pre/Post routing is now part of the \`feature-validation\` implementation baseline, not an active candidate waiting to be merged. The former \`feature/beq-pre-post-routing\` branch is historical/superseded; inspect its current ancestry and diff before taking any action on it. Do not merge it into the current baseline.
 
-- Production candidate branch: `feature/beq-pre-post-routing`, created from the verified `feature-validation` baseline `24cddb2f0a875c0d251d7047f72d8a17817d1351`. Current implementation head: `712b0c33d78863340a770f46283668efa1aaabc2`.
-- The production branch currently changes only `README.md` (BEQ wording), `intg_monoprice_htp1/beq.py`, `browser.py`, and `device.py`. It contains no test assets.
-- QA branch `tests-and-docs` owns the expanded `tests/test_beq_operations.py`, updated Phase 1 BEQ placement/browser regression tests using the existing MSO fixture, and the reusable Tier 1 workflow. Verify the live `tests-and-docs` head before subsequent QA edits; the QA branch owns the expanded tests and Tier 1 workflow.
-- Tier 1 now includes a separate fast BEQ job for receiver eligibility, Pre/Post routing, PEQ preservation, per-channel capacity, all-or-nothing preflight, and focused correctness lint. The fast BEQ test module completed an isolated local run with **42 passed** against a local copy of the candidate implementation and a representative MSO fixture. This is not a GitHub Actions run or full regression result; dispatch Tier 1 against the candidate SHA before treating CI as validated.
-- The production candidate inherits the fork-only QA dispatcher from `feature-validation`. It is allowed for fork validation but must be removed from the upstream-PR head branch before any future upstream PR, per the strict test-isolation policy.
-- No merge into `feature-validation` or `main`, upstream PR, release, deployment, or physical HTP-1 acceptance has occurred for this work.
+The current behavior contract is documented in section 6 and in [PROJECT_REFERENCE.md](PROJECT_REFERENCE.md): Pre-Dirac targets \`sub1\`; Post-Dirac targets all configured/present subwoofer channels and is permitted only when Dirac is explicitly Off or Bypassed. Eligibility fails closed when required state or receiver permissions cannot be confirmed. Capacity is preflighted across all target channels before writes, and user-owned PEQ bands are preserved.
+
+### Current QA and deployment evidence
+
+- Tier 3 run [48452169927](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/48452169927) completed successfully on 2026-12-10 against \`feature-validation\` SHA \`905529dcc51f393e52148f605a65f3072551c41f\`. All six jobs passed, including focused BEQ, Number, transaction, broader regression, and read-only catalogue validation.
+- This successful run predates the 2026-12-18 runtime-mirror reconciliation. Run Tier 3 again against the current QA branch before treating the reconciled QA snapshot as freshly validated.
+- Scheduled BEQ catalogue publishing has repeatedly failed in the GitHub Pages deployment stage after catalogue build, validation, and artifact upload succeeded. The most recent observed run is [50285175723](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/50285175723). The exact deployment failure cause has not yet been established; inspect the deployment job/environment permissions and logs before changing catalogue-generation code.
+- A physical HTP-1 transaction mismatch warning during deferred-volume handling remains an unresolved investigation item. Keep automated test evidence separate from physical hardware acceptance.
 
 ## 3. Non-negotiable branch and contribution policies
 
@@ -48,7 +52,7 @@ The repository default branch is `feature-validation`; `main` remains the upstre
 - **`main` is a pure copy of upstream.** Never develop on it, add fork-only workflows to it, or use it as a scratch branch.
 - **`feature-validation` is the integration/validation branch.** Keep it aligned with the production baseline and use it to validate integrated production changes.
 - **Focused production work belongs on a new `feature/*` branch created from the verified `feature-validation` baseline**, unless the user explicitly directs otherwise. Do not start implementation directly on `main` or `tests-and-docs`.
-- **`tests-and-docs` owns all QA implementation and documentation.** It owns test suites, fixtures, reusable QA workflows, test-only configuration, coverage assets, handoff documents, and validation records. The sole exception is the minimal manual-dispatch entry point `.github/workflows/qa-dispatcher.yml` on default branch `feature-validation`; it contains no tests or fixtures.
+- **`tests-and-docs` owns QA implementation and engineering documentation.** It owns test suites, fixtures, reusable QA workflows, test-only configuration, coverage assets, handoff documents, and validation records. It also carries a runtime mirror copied from `feature-validation` for QA reproducibility; `feature-validation` remains the canonical runtime source. The sole QA-dispatcher exception is `.github/workflows/qa-dispatcher.yml` on `feature-validation`; it contains no tests or fixtures.
 - Do not infer branch state from old handoff SHAs. Check GitHub before creating, updating, merging, deleting, or comparing branches.
 - Do not force-push, reset, delete, repurpose, or rewrite branch history without explicit user approval. Preserve safety branches.
 

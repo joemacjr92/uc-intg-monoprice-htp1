@@ -1,13 +1,6 @@
 name: Validate published BEQ catalogue compatibility
 
 on:
-  push:
-    branches:
-      - tests-and-docs
-    paths:
-      - ".github/workflows/validate-beq-catalogue.yml"
-      - "intg_monoprice_htp1/browser.py"
-      - "tests/test_live_beq_catalogue.py"
   workflow_dispatch:
 
 permissions:

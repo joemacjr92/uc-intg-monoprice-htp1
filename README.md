@@ -23,11 +23,14 @@ You need an internet connection from the Remote or Docker host to use the hosted
 
 **Loading and clearing BEQ filters**
 
-- Selecting a BEQ loads it into the HTP-1's PEQ on the LFE channel. BEQ loading is available only when the receiver explicitly confirms **PEQ Location** is **Pre-Dirac**. The catalogue is unavailable when PEQ Location is Post-Dirac or the integration cannot confirm the Pre-Dirac setting.
-- Loading another BEQ replaces the previously loaded BEQ filters. Other PEQ bands are left alone.
+- Selecting a BEQ loads it according to the receiver's confirmed **PEQ Location**:
+  - **Pre-Dirac:** filters are loaded onto the LFE (`sub1`) PEQ channel. This placement is available regardless of whether Dirac is On, Off, or Bypassed.
+  - **Post-Dirac:** filters are replicated across every configured and present subwoofer PEQ channel. This placement is available only when Dirac is explicitly **Off** or **Bypassed**.
+- BEQ browsing/loading is unavailable if the integration cannot confirm PEQ Location or Dirac state, if the receiver denies BEQ, or if the calibration tool is connected. Post-Dirac is also unavailable while Dirac is active.
+- Loading another BEQ replaces the previously loaded BEQ filters on the target channels. Unrelated PEQ bands are preserved.
 - The integration turns PEQ on when it loads a BEQ.
-- Clearing BEQ resets the bands marked as BEQ to neutral settings. It does not clear unrelated PEQ bands or turn PEQ off.
-- A BEQ can contain up to 16 filters. The HTP-1 must have enough available PEQ bands on the LFE channel. If there is not enough room, the new filter is not loaded and the existing BEQ is left in place.
+- Clearing BEQ resets BEQ-tagged bands to neutral settings, including legacy BEQ tags across older channels. It does not clear unrelated PEQ bands or turn PEQ off.
+- A BEQ can contain up to 16 filters per target channel. Capacity is checked on every target channel before any write is made. If any channel lacks sufficient space or has invalid state, the load is rejected without partial application and the existing BEQ is left in place.
 - Catalogue values are prepared for the HTP-1's supported PEQ ranges. The supported ranges are 10–20,000 Hz, -99 to +20 dB, and Q 0.1–10.
 
 ### Remote entity

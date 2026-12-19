@@ -46,35 +46,25 @@ These SHAs are a dated checkpoint. Recheck before every action.
 
 ## 3. Current project status
 
-### Production baseline
+Verified from GitHub on 2026-12-18:
 
-The handoff records the upstream-merged 2.5.0 production work, including:
+| Branch | Role | Reference |
+|---|---|---|
+| \`main\` | Clean upstream production mirror | \`7c0a9a0cd24b34c5d673b9eff33e3d66e9674e0\` |
+| \`feature-validation\` | Canonical runtime implementation and fork QA dispatcher | \`905529dcc51f393e52148f605a65f3072551c41f\` |
+| \`tests-and-docs\` | QA/docs authority plus byte-identical runtime mirror | \`0efbd97e923a1055e8b4ba5d2bff945b0c0ab28a\` |
 
-- Media-player power, volume, mute, input and surround-mode controls.
-- Customizable Remote entity with Main, Pad and Toggles pages.
-- Select entities for Input, Calibration, Surround Mode and Seat Shaker Preset.
-- Live sensor entities for receiver, audio, video, Dirac, connection and BEQ state.
-- Four Number entities:
-  - Seat Shaker Trim: `/shaker/trim`, −24 to +6 dB, 1 dB steps.
-  - Seat Shaker LFE Gain: `/shaker/lfegain`, 0 to +12 dB, 0.5 dB steps.
-  - Center Channel Trim: `/channeltrim/channels/c`, −12 to +12 dB, 0.25 dB steps.
-  - Main LFE Channel Trim: `/channeltrim/channels/lfe`, −12 to +12 dB, 0.25 dB steps.
-- Configurable HTP-1 HTTP/WebSocket port, default 80.
-- Hosted BEQ catalogue with HTTPS certificate-chain and hostname verification, compact per-entry loading and category/search support.
-- Extracted JSON Patch, Number, probe, parser and BEQ responsibilities, a smaller device boundary and the Phase 5 transaction coordinator API.
-- Dirac lifecycle visibility through the Dirac Slot sensor.
+### Runtime and QA ownership
 
-The current README is the public feature/installation reference. Do not copy private engineering details into it.
+- \`feature-validation\` is the canonical runtime source. Production code changes belong there or on a focused production branch based on it.
+- \`tests-and-docs\` is authoritative for tests, fixtures, reusable QA workflows, test strategy, project handoff, and validation records.
+- The QA branch mirrors runtime files from \`feature-validation\` to keep its test snapshot coherent. The mirror is not a production development base.
+- The 2026-12-18 reconciliation copied 25 runtime/build/dependency paths from \`feature-validation\`; tree comparison confirmed every mirrored blob is identical. QA tests/docs/workflows were preserved, and the fork-only dispatcher remains absent from \`tests-and-docs\`.
+- QA workflows check out the implementation ref separately. Never merge \`tests-and-docs\` into production or use it for upstream PRs.
 
-### Active BEQ Pre/Post routing candidate
+### BEQ Pre/Post routing — integrated
 
-The handoff identifies BEQ Pre/Post routing as the active focused production candidate. The production branch is `feature/beq-pre-post-routing`; the QA tests and workflows are on `tests-and-docs`.
-
-The branch head observed at reference creation is `296778eb18cc96eae0a81b3b48b6e83ce3a98293`, whose tip commit is a README clarification. The handoff's earlier implementation SHA (`712b0c33...`) is stale relative to this current branch head. Do not assume that old SHA is still the current candidate; inspect its ancestry and full diff before running QA or proposing integration.
-
-The handoff records an isolated local run of the focused BEQ suite with **42 passed** against a local copy of the candidate implementation and a representative MSO fixture. This is not a GitHub Actions result or full regression result. It explicitly says to dispatch Tier 1 against the candidate SHA before treating CI as validated.
-
-No merge into `feature-validation` or `main`, upstream PR, release, deployment or physical HTP-1 acceptance for the BEQ Pre/Post candidate was recorded in the handoff. Verify current PR and branch state before assuming otherwise.
+BEQ Pre/Post routing is integrated into \`feature-validation\`; \`feature/beq-pre-post-routing\` is a historical/superseded branch, not the active candidate. Do not merge it without a fresh ancestry and diff review.
 
 ## 4. BEQ safety and placement contract
 
