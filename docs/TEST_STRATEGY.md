@@ -226,3 +226,28 @@ The Phase 5 transaction coordinator now has a narrowly scoped post-readback conv
 The tests exercise the delayed matching volume echo, wrong-value and unrelated late patches, a genuinely unapplied write, and preservation of strict verification for non-volume transactions. All tests use a fake receiver and the normal message handler; no physical HTP-1 operations are involved.
 
 **Protocol limitation:** The HTP-1 update protocol does not provide a transaction ID that correlates an `msoupdate` to a particular `changemso`. A matching late update therefore establishes observed state convergence after the readback request, not causal proof that this specific command produced the state. The bounded wait and exact path/value checks limit the acceptance rule; they cannot eliminate that protocol-level ambiguity.
+
+
+## Latest three-tier validation — deferred volume readback correction — 2026-12-19
+
+The full Tier 3 dispatcher run [50493740940](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/50493740940) completed successfully. All six jobs passed.
+
+- **Implementation branch/SHA:** `feature-validation` / `e0900374f938b0c2383b62be42698a867d29cf70`
+- **QA workflow branch/SHA:** `tests-and-docs` / `f64a5d342f0b044388623a254a1916dd49316854`
+- **Dispatcher:** Tier 3, run number 41, attempt 1.
+- **Overall result:** success; all six jobs completed successfully.
+
+| Tier/job | Result | Coverage |
+|---|---:|---|
+| Tier 1 — `phase5-transactions` | Passed | Focused transaction coordinator checks and Phase 5 tests |
+| Tier 1 — `number-tests` | Passed | Number entity, command dispatch and JSON Patch |
+| Tier 1 — `beq-focused` | Passed | BEQ lint, browser/device/dispatch and PEQ safety |
+| Tier 2 — `full-qa` | Passed | Focused Ruff correctness checks, complete general regression, Phase 0 compatibility, regression-gap tests, Phase 1 tests and verified TLS |
+| Tier 3 — full regression and compatibility matrix | Passed | General regression, Phase 2 JSON Patch/compatibility, Phase 3 BEQ/Sub1 routing, Phase 4 state parsing, Phase 0, regression-gap, full Phase 1 WebSocket safety, Number/dispatch, Phase 5 transactions, verified TLS and repeated Dirac concurrency stress |
+| Tier 3 — read-only upstream BEQ catalogue validation | Passed | Fetched upstream catalogue, built and structurally validated it, and uploaded validation reports; no publishing/deployment |
+
+Tier 2 intentionally skipped its isolated Dirac acceptance stress step. Tier 3 ran the repeated Dirac concurrency stress test successfully. The Tier 3 run's separate read-only BEQ catalogue validation also passed.
+
+The dispatcher loaded reusable workflows from `tests-and-docs` at QA SHA `f64a5d342f0b044388623a254a1916dd49316854` and tested the immutable implementation SHA shown above. The focused Tier 1 transaction suite had already passed separately in [run 50432586826](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/50432586826), with 40 transaction tests passing.
+
+**Evidence boundary:** These are automated CI/fake-receiver results. The repeated Dirac concurrency test and BEQ validation are software checks, not physical receiver acceptance. No physical HTP-1 test was performed for this change. No Dirac filters or PEQ routing were changed. Do not infer physical Remote/HTP-1 validation from these results.
