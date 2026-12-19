@@ -27,7 +27,9 @@ build/
 *.spec
 *.tar.gz
 
-# Local testing artifacts
+# Testing files (keep local only)
+tests/
+docs/
 simulator/
 
 # IDE / Editor
