@@ -865,3 +865,16 @@ Add QA coverage on `tests-and-docs` and run it against the selected production b
 - Both tests assert exactly one `changemso` and no automatic retry.
 - The late event is delivered through the normal device message handler, demonstrating that it reconciles cached state without retroactively changing the transaction result.
 - No production code, physical receiver, Dirac/PEQ state, workflow configuration, release, or upstream branch was changed.
+
+
+## Deferred volume transaction readback race — production correction — 2026-12-18
+
+**Status:** Bounded post-readback convergence implemented on `feature-validation`; mirrored runtime, regression tests, and documentation updated on `tests-and-docs`.
+
+- Added monotonic receiver-update sequencing and per-path update versions to the transaction coordinator.
+- When a volume-only transaction receives a stale `getmso` snapshot, the coordinator now waits up to 1.5 seconds for a relevant later patch and verifies that the current cached state matches the expected transaction state.
+- A wrong-value patch, unrelated patch, receiver error, invalid/disconnected state, or timeout remains a failure.
+- No second `changemso` is sent. Non-volume transactions retain strict full-snapshot verification.
+- Added fake-receiver coverage for late matching convergence, wrong-value and unrelated patches, genuinely unapplied writes, and non-volume verification.
+- Documented the protocol limitation: without transaction IDs, a matching late update confirms observed state convergence but cannot prove causal association with the original command.
+- No physical HTP-1 testing, Dirac filter changes, PEQ routing changes, release, tag, or main-branch promotion was performed.
