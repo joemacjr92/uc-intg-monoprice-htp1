@@ -211,11 +211,18 @@ The run's referenced reusable workflows (`phase1-qa.yml`, `tests.yml`, and `impl
 **Evidence boundary:** This is a successful automated CI/fake-receiver regression result. It does not establish new physical Unfolded Circle Remote or HTP-1 hardware acceptance. Record physical validation separately with build, Remote version, HTP-1 firmware, actions and observed results.
 
 
-## Deferred volume transaction readback race regression
+## Deferred volume transaction readback race
 
-The Phase 5 transaction suite now includes two deterministic fake-receiver cases:
+The Phase 5 transaction coordinator now has a narrowly scoped post-readback convergence window for transactions that write only `/volume`.
 
-- `test_late_volume_patch_arriving_after_stale_full_snapshot_does_not_rewrite_result` models a write that is applied by the receiver, followed by a stale `getmso` response and a delayed matching `msoupdate`. It records the current behavior: the transaction returns `False` on the stale full snapshot, while the later event reconciles the integration cache. It also asserts that no retry or second `changemso` is sent.
-- `test_genuinely_unapplied_volume_write_remains_failed_without_retry` models a receiver that never applies the requested value. The transaction must remain failed and must not retry.
+- The coordinator records a monotonically increasing sequence for receiver patch notifications and the latest sequence associated with each JSON Pointer path.
+- Immediately before requesting the authoritative `getmso` snapshot, it captures the current update sequence.
+- If the full snapshot does not match the expected volume, it waits up to `POST_READBACK_CONVERGENCE_TIMEOUT` (1.5 seconds by default) for a relevant `msoupdate` received after that capture.
+- A late patch confirms success only when it overlaps `/volume` and the current cached receiver state matches the complete expected transaction state.
+- An unrelated patch, a wrong volume value, a receiver error, a lost/invalid state, or timeout leaves the transaction failed.
+- The coordinator never resends `changemso`; there is no automatic write retry.
+- This relaxation applies only to transactions whose operations all target exactly `/volume`. Other transaction paths retain strict full-snapshot verification.
 
-These are regression-characterization tests, not a production fix. They deliberately preserve the current transaction verdict and verification policy while making the suspected event ordering reproducible. They use no physical HTP-1 operations. Any later verification-policy change must retain the genuinely-unapplied-write safety assertion and separately address the protocol's lack of transaction IDs.
+The tests exercise the delayed matching volume echo, wrong-value and unrelated late patches, a genuinely unapplied write, and preservation of strict verification for non-volume transactions. All tests use a fake receiver and the normal message handler; no physical HTP-1 operations are involved.
+
+**Protocol limitation:** The HTP-1 update protocol does not provide a transaction ID that correlates an `msoupdate` to a particular `changemso`. A matching late update therefore establishes observed state convergence after the readback request, not causal proof that this specific command produced the state. The bounded wait and exact path/value checks limit the acceptance rule; they cannot eliminate that protocol-level ambiguity.
