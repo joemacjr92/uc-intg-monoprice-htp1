@@ -854,3 +854,14 @@ Add QA coverage on `tests-and-docs` and run it against the selected production b
 3. Inspect the published UC framework versions and official Number/Button entity support before selecting the entity implementation.
 4. Present the proposed file-level implementation plan and confirm the production/QA branch split before making code changes.
 5. Keep all tests and fixtures on `tests-and-docs`; production code only on an explicitly approved production feature branch. Do not run workflows until the user asks.
+
+
+## Deferred volume transaction readback race — 2026-12-18
+
+**Status:** Regression characterization added on `tests-and-docs`; no production implementation change.
+
+- Added deterministic transaction tests for a receiver-applied volume write whose full-state readback is stale and whose matching live update arrives only after the transaction has returned `False`.
+- Added a companion test proving a genuinely unapplied write remains failed.
+- Both tests assert exactly one `changemso` and no automatic retry.
+- The late event is delivered through the normal device message handler, demonstrating that it reconciles cached state without retroactively changing the transaction result.
+- No production code, physical receiver, Dirac/PEQ state, workflow configuration, release, or upstream branch was changed.

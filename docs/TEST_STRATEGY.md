@@ -209,3 +209,13 @@ The Tier 2 isolated Dirac stress step was intentionally skipped because Tier 2 d
 The run's referenced reusable workflows (`phase1-qa.yml`, `tests.yml`, and `implementation-qa.yml`) were loaded from `tests-and-docs` at the QA SHA above. The implementation checkout matched the then-current `feature-validation` SHA exactly. This confirms automated QA for that immutable implementation revision.
 
 **Evidence boundary:** This is a successful automated CI/fake-receiver regression result. It does not establish new physical Unfolded Circle Remote or HTP-1 hardware acceptance. Record physical validation separately with build, Remote version, HTP-1 firmware, actions and observed results.
+
+
+## Deferred volume transaction readback race regression
+
+The Phase 5 transaction suite now includes two deterministic fake-receiver cases:
+
+- `test_late_volume_patch_arriving_after_stale_full_snapshot_does_not_rewrite_result` models a write that is applied by the receiver, followed by a stale `getmso` response and a delayed matching `msoupdate`. It records the current behavior: the transaction returns `False` on the stale full snapshot, while the later event reconciles the integration cache. It also asserts that no retry or second `changemso` is sent.
+- `test_genuinely_unapplied_volume_write_remains_failed_without_retry` models a receiver that never applies the requested value. The transaction must remain failed and must not retry.
+
+These are regression-characterization tests, not a production fix. They deliberately preserve the current transaction verdict and verification policy while making the suspected event ordering reproducible. They use no physical HTP-1 operations. Any later verification-policy change must retain the genuinely-unapplied-write safety assertion and separately address the protocol's lack of transaction IDs.

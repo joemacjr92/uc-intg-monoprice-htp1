@@ -442,6 +442,91 @@ async def test_concurrent_callers_serialize_through_the_shared_device_lock():
 
 
 
+def prepare_message_handling(device):
+    """Initialize the device fields used by handle_message in coordinator tests."""
+    device._volume_state_timestamps = {}
+    device._clock = lambda: 1.0
+    device._dirac_update_event = asyncio.Event()
+    device._dirac_request_id = None
+    device._dirac_request_slot = None
+    device._parse_state = Mock()
+    device.push_update = Mock()
+
+
+@pytest.mark.asyncio
+async def test_late_volume_patch_arriving_after_stale_full_snapshot_does_not_rewrite_result():
+    """A delayed live echo can reconcile cache after the transaction already failed."""
+    device = make_device({"volume": -20}, convergence_timeout=0.001)
+    prepare_message_handling(device)
+    authoritative_state = {"volume": -20}
+    messages = []
+
+    async def send(message):
+        messages.append(message)
+        if message.startswith("changemso "):
+            # The receiver applies the write, but its live event is delayed.
+            authoritative_state["volume"] = -15
+        elif message == "getmso":
+            # The full-state response is a stale snapshot from before the write.
+            await device.handle_message('mso {"volume": -20}')
+        return True
+
+    device.send_message = AsyncMock(side_effect=send)
+
+    result = await device._execute_transaction_locked(
+        [{"op": "replace", "path": "/volume", "value": -15}]
+    )
+
+    # Existing behavior is intentionally unchanged: one stale authoritative
+    # readback makes this transaction fail; no retry or second write occurs.
+    assert result is False
+    assert device._state == {"volume": -20}
+    assert messages == [
+        'changemso [{"op":"replace","path":"/volume","value":-15}]',
+        "getmso",
+    ]
+    assert sum(message.startswith("changemso ") for message in messages) == 1
+    assert authoritative_state["volume"] == -15
+
+    # The receiver's delayed live event is still applied to the device cache,
+    # but it cannot retroactively change the already-returned transaction result.
+    await device.handle_message(
+        'msoupdate [{"op":"replace","path":"/volume","value":-15}]'
+    )
+    assert device._state == {"volume": -15}
+    assert result is False
+    assert sum(message.startswith("changemso ") for message in messages) == 1
+
+
+@pytest.mark.asyncio
+async def test_genuinely_unapplied_volume_write_remains_failed_without_retry():
+    """A receiver that never applies the requested value must remain a failure."""
+    device = make_device({"volume": -20}, convergence_timeout=0.001)
+    prepare_message_handling(device)
+    messages = []
+
+    async def send(message):
+        messages.append(message)
+        if message == "getmso":
+            # The receiver's authoritative state never changed.
+            await device.handle_message('mso {"volume": -20}')
+        return True
+
+    device.send_message = AsyncMock(side_effect=send)
+
+    result = await device._execute_transaction_locked(
+        [{"op": "replace", "path": "/volume", "value": -15}]
+    )
+
+    assert result is False
+    assert device._state == {"volume": -20}
+    assert messages == [
+        'changemso [{"op":"replace","path":"/volume","value":-15}]',
+        "getmso",
+    ]
+    assert sum(message.startswith("changemso ") for message in messages) == 1
+
+
 @pytest.mark.asyncio
 async def test_default_transaction_requires_authoritative_full_snapshot_match():
     device = make_device({"volume": -30})
