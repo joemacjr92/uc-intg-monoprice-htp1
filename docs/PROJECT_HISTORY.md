@@ -878,3 +878,34 @@ Add QA coverage on `tests-and-docs` and run it against the selected production b
 - Added fake-receiver coverage for late matching convergence, wrong-value and unrelated patches, genuinely unapplied writes, and non-volume verification.
 - Documented the protocol limitation: without transaction IDs, a matching late update confirms observed state convergence but cannot prove causal association with the original command.
 - No physical HTP-1 testing, Dirac filter changes, PEQ routing changes, release, tag, or main-branch promotion was performed.
+
+
+## Deferred volume transaction readback race — full automated validation — 2026-12-19
+
+**Status:** Production correction on `feature-validation` passed Tier 1, Tier 2, and Tier 3 automated QA. This is not a hardware-acceptance record or release approval.
+
+### Implementation under test
+
+- Production commit: [`e0900374f938b0c2383b62be42698a867d29cf70`](https://github.com/joemacjr92/uc-intg-monoprice-htp1/commit/e0900374f938b0c2383b62be42698a867d29cf70) — `fix: confirm late volume convergence after stale readback`.
+- Production branch: `feature-validation`.
+- Runtime change is confined to `intg_monoprice_htp1/transactions.py`.
+- QA branch head used by the final run: `tests-and-docs` / `f64a5d342f0b044388623a254a1916dd49316854`.
+- QA branch contains the byte-identical runtime mirror, regression tests, and documentation.
+
+### Validation evidence
+
+- [Tier 1 automatic QA run 50432586826](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/50432586826): passed; Ruff passed and all 40 Phase 5 transaction tests passed.
+- [Tier 3 dispatcher run 50493740940](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/50493740940): overall success; all six jobs passed.
+  - Tier 1 transaction coordinator, Number/command/JSON Patch, and BEQ focused jobs passed.
+  - Tier 2 full regression/compatibility job passed, including Ruff correctness, general regression, Phase 0, regression-gap, Phase 1 and TLS coverage.
+  - Tier 3 full regression/compatibility matrix passed, including JSON Patch, BEQ/Sub1 routing, state parsing, Phase 0, regression-gap, full WebSocket safety, Number/dispatch, transaction coordinator, TLS, and repeated Dirac concurrency stress.
+  - Tier 3 read-only upstream BEQ catalogue fetch/build/structural validation passed and uploaded its validation reports. It did not publish or deploy anything.
+- Tier 2's separate Dirac stress step was intentionally skipped; the repeated stress test ran in Tier 3 and passed.
+
+### Safety and scope
+
+- Automated tests use CI/fake-receiver infrastructure; they do not constitute physical HTP-1 or Remote acceptance.
+- No physical HTP-1 test was performed for this change.
+- No Dirac filters or PEQ routing were changed.
+- No release, tag, main-branch promotion, upstream PR, or deployment was performed or authorized.
+- `main` remains unchanged. Continue to treat `remote is king`; verify live refs before any future branch operation.
