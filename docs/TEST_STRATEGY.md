@@ -186,3 +186,26 @@ These results confirm the original failures were stale-ref checkout failures, no
 - Added path filters to `tests.yml` while it still had a direct push trigger. That push trigger has since been removed; the reusable workflow is now `workflow_call`-only.
 - No production source, production branches, test assertions, fixtures, or release workflows were changed.
 - The default branch is now `feature-validation`. A fork-only dispatcher at `.github/workflows/qa-dispatcher.yml` provides the manual Tier 1/2/3 entry point and calls reusable workflows pinned to `tests-and-docs`. The reusable workflows accept an explicit implementation branch, tag, or commit SHA. The dispatcher is a fork-maintenance exception only: it must never be copied, cherry-picked, or included in an upstream PR to MaSe. Before every upstream PR, inspect the complete diff and changed-file list and confirm this dispatcher is absent. Future production feature branches may inherit this file from `feature-validation`; remove it from any upstream-PR head branch before opening the PR. All tests, fixtures, and reusable QA logic remain on `tests-and-docs`.
+
+## Latest Tier 3 final regression validation — 2026-12-18
+
+The complete Tier 3 run [50429531594](https://github.com/joemacjr92/uc-intg-monoprice-htp1/actions/runs/50429531594) completed successfully on 2026-12-18 (local date; GitHub timestamps are 2026-12-19 UTC).
+
+- **Implementation branch/SHA:** `feature-validation` / `905529dcc51f393e52148f605a65f3072551c41f`
+- **QA workflow branch/SHA:** `tests-and-docs` / `3d9a319f7b503c505a32ccae262355190c889985`
+- **Overall result:** success; all 6 jobs completed successfully.
+
+| Tier/job | Result | Coverage |
+|---|---:|---|
+| Tier 1 — `phase5-transactions` | Passed | Focused transaction coordinator checks and Phase 5 tests |
+| Tier 1 — `number-tests` | Passed | Number entity, command dispatch and JSON Patch |
+| Tier 1 — `beq-focused` | Passed | BEQ lint, browser/device/dispatch and PEQ safety |
+| Tier 2 — `full-qa` | Passed | Focused Ruff checks, general regression, Phase 0 compatibility, regression-gap, Phase 1/WebSocket safety and verified TLS |
+| Tier 3 — read-only upstream BEQ catalogue validation | Passed | Fetched upstream catalogue, built and structurally validated it, uploaded validation reports; no publishing/deployment |
+| Tier 3 — full regression and compatibility matrix | Passed | General regression, Phase 2 JSON Patch/compatibility, Phase 3 BEQ/Sub1 routing, Phase 4 state parsing, Phase 0, regression-gap, full Phase 1 WebSocket safety, Number/dispatch, Phase 5 transactions, verified TLS and repeated Dirac concurrency stress |
+
+The Tier 2 isolated Dirac stress step was intentionally skipped because Tier 2 disables repeated stress; Tier 3 ran the repeated Dirac concurrency stress test successfully. This is not a failed or omitted Tier 3 check.
+
+The run's referenced reusable workflows (`phase1-qa.yml`, `tests.yml`, and `implementation-qa.yml`) were loaded from `tests-and-docs` at the QA SHA above. The implementation checkout matched the then-current `feature-validation` SHA exactly. This confirms automated QA for that immutable implementation revision.
+
+**Evidence boundary:** This is a successful automated CI/fake-receiver regression result. It does not establish new physical Unfolded Circle Remote or HTP-1 hardware acceptance. Record physical validation separately with build, Remote version, HTP-1 firmware, actions and observed results.
