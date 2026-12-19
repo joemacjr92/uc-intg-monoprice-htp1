@@ -26,6 +26,8 @@ Control your Monoprice HTP-1 from an Unfolded Circle Remote. The integration pro
 
 The volume slider maps to the volume range reported by your HTP-1. To help prevent sudden changes, a single slider update is limited to a maximum 5 dB change.
 
+Volume changes are verified against the receiver's reported state. If the HTP-1 briefly returns an older full-state readback, the integration allows a short additional window for a matching live volume update before treating the change as unsuccessful. It does not resend the volume command when confirmation is delayed.
+
 ### BEQ catalogue
 
 Browse and search the hosted BEQ catalogue from the Remote. Search matches both titles and authors. The catalogue listing is kept separate from the filter data, so the integration downloads a filter when you select it rather than downloading the entire catalogue to the Remote.
